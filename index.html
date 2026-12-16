@@ -3,240 +3,553 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="TechLab — practical PC tools, hardware guides and tech projects.">
-  <title>TechLab — Your technology lab</title>
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="TechLab — practical PC tools, clear hardware guides and hands-on technology projects.">
+  <title>TechLab — Understand your tech. Build what's next.</title>
   <style>
     :root {
-      --bg: #080d17;
-      --panel: #111a2a;
-      --panel2: #172338;
-      --line: #25334a;
-      --text: #eef4ff;
-      --muted: #9aabc4;
+      color-scheme: dark;
+      --bg: #070b12;
+      --bg-2: #0b111c;
+      --panel: rgba(15, 24, 38, .82);
+      --panel-2: #101b2a;
+      --line: rgba(152, 187, 220, .14);
+      --text: #edf5ff;
+      --muted: #91a2b9;
+      --muted-2: #687b94;
+      --cyan: #31e5dc;
       --blue: #66a8ff;
-      --cyan: #62e0d0;
-      --radius: 18px;
+      --violet: #9f8cff;
+      --green: #83f0bd;
+      --danger: #ff8c9f;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0,0,0,.32);
+      --max: 1180px;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body {
-      margin: 0; color: var(--text);
-      background: radial-gradient(ellipse at 75% -10%, #1b3760 0, transparent 38%), var(--bg);
-      font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, Segoe UI, sans-serif;
+      margin: 0; min-height: 100vh; color: var(--text);
+      background:
+        radial-gradient(ellipse at 75% 4%, rgba(35, 202, 202, .10), transparent 34rem),
+        radial-gradient(ellipse at 5% 38%, rgba(88, 125, 255, .09), transparent 35rem),
+        var(--bg);
+      font: 15px/1.6 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+    }
+    body::before {
+      content: ""; position: fixed; inset: 0; pointer-events: none; z-index: -1;
+      background-image: linear-gradient(rgba(141,178,215,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(141,178,215,.025) 1px, transparent 1px);
+      background-size: 46px 46px; mask-image: linear-gradient(to bottom, black, transparent 78%);
     }
     a { color: inherit; text-decoration: none; }
-    button, input { font: inherit; }
-    .wrap { width: min(1120px, calc(100% - 36px)); margin: auto; }
-    header {
-      position: sticky; top: 0; z-index: 5; backdrop-filter: blur(16px);
-      background: #080d17d9; border-bottom: 1px solid #ffffff12;
+    button, input, select { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(var(--max), calc(100% - 44px)); margin: 0 auto; }
+    .top-glow { position: absolute; width: 420px; height: 420px; top: 170px; right: 3%; border-radius: 50%; background: rgba(25, 211, 210, .08); filter: blur(100px); pointer-events:none; }
+    .site-header { position: sticky; top: 0; z-index: 20; border-bottom: 1px solid rgba(151,185,220,.10); background: rgba(7,11,18,.78); backdrop-filter: blur(18px); }
+    .nav { min-height: 76px; display:flex; align-items:center; justify-content:space-between; gap: 24px; }
+    .brand { display:flex; align-items:center; gap:11px; font-size: 18px; font-weight: 850; letter-spacing:-.04em; }
+    .brand-mark { width: 34px; height: 34px; border-radius: 11px; display:grid; place-items:center; color:#061116; font-weight:950; background: linear-gradient(135deg,var(--cyan),#67a8ff); box-shadow: 0 0 28px rgba(49,229,220,.24); }
+    .brand span:last-child { color: var(--text); }
+    .nav-links { display:flex; align-items:center; gap: 8px; padding: 5px; border:1px solid transparent; border-radius: 999px; }
+    .nav-link { border:0; color:var(--muted); background:transparent; padding: 9px 16px; border-radius:999px; font-size:13px; font-weight:700; transition:.2s; }
+    .nav-link:hover, .nav-link.active { color:var(--text); background:rgba(141,179,221,.10); }
+    .nav-link.active { box-shadow: inset 0 0 0 1px rgba(49,229,220,.14); }
+    .nav-actions { display:flex; align-items:center; gap:10px; }
+    .mobile-toggle { display:none; }
+    .btn { border:1px solid var(--line); display:inline-flex; align-items:center; justify-content:center; gap:9px; border-radius: 13px; padding: 11px 16px; color:var(--text); background:rgba(255,255,255,.035); font-size:13px; font-weight:800; transition:transform .2s, border-color .2s, background .2s, box-shadow .2s; }
+    .btn:hover { transform:translateY(-2px); border-color:rgba(49,229,220,.42); background:rgba(49,229,220,.08); }
+    .btn.primary { color:#041316; border-color:transparent; background:linear-gradient(110deg,var(--cyan),#80dfff); box-shadow:0 10px 28px rgba(49,229,220,.15); }
+    .btn.primary:hover { box-shadow:0 14px 36px rgba(49,229,220,.25); }
+    .btn.small { padding:8px 12px; font-size:12px; border-radius:10px; }
+    .btn.ghost { background:transparent; }
+    .icon { width:17px; height:17px; display:inline-block; flex:none; }
+    main { min-height:75vh; }
+    .view { display:none; animation: pageIn .45s ease both; }
+    .view.active { display:block; }
+    @keyframes pageIn { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:translateY(0); } }
+    .hero { position:relative; padding: 83px 0 38px; min-height: 510px; display:grid; grid-template-columns: 1.05fr .95fr; align-items:center; gap:50px; }
+    .eyebrow { display:inline-flex; align-items:center; gap:9px; color:var(--cyan); text-transform:uppercase; letter-spacing:.16em; font-weight:900; font-size:10px; }
+    .dot { width:7px; height:7px; border-radius:50%; background:var(--green); box-shadow:0 0 0 5px rgba(131,240,189,.10), 0 0 16px var(--green); }
+    h1,h2,h3,p { margin-top:0; }
+    h1 { max-width:650px; margin:18px 0 18px; font-size: clamp(42px,6.3vw,76px); line-height:.99; letter-spacing:-.065em; font-weight:900; }
+    .gradient-text { background:linear-gradient(100deg,#d9f9ff 4%, var(--cyan) 48%, #9daaff 100%); color:transparent; -webkit-background-clip:text; background-clip:text; }
+    .hero-copy { max-width:520px; color:#a5b6ca; font-size:16px; line-height:1.75; }
+    .hero-actions { display:flex; gap:11px; flex-wrap:wrap; margin-top:28px; }
+    .hero-meta { display:flex; align-items:center; gap:20px; margin-top:25px; color:var(--muted-2); font-size:11px; font-weight:700; }
+    .hero-meta span { display:flex; align-items:center; gap:7px; }
+    .hero-meta b { color:#d7e8f7; }
+    .dashboard-shell { position:relative; perspective:1000px; }
+    .dashboard { position:relative; padding:22px; border-radius:25px; border:1px solid rgba(137,190,224,.25); background:linear-gradient(145deg,rgba(19,35,52,.95),rgba(8,15,25,.94)); box-shadow:var(--shadow), 0 0 70px rgba(49,229,220,.07); transform:rotateY(-7deg) rotateX(2deg); animation:floatPanel 6s ease-in-out infinite; overflow:hidden; }
+    .dashboard::before { content:""; position:absolute; inset:-1px; border-radius:inherit; background:linear-gradient(130deg,rgba(49,229,220,.16),transparent 36%,rgba(159,140,255,.12)); opacity:.8; pointer-events:none; }
+    @keyframes floatPanel { 0%,100% { transform:translateY(0) rotateY(-7deg) rotateX(2deg); } 50% { transform:translateY(-10px) rotateY(-4deg) rotateX(1deg); } }
+    .dash-top { position:relative; display:flex; justify-content:space-between; align-items:center; gap:10px; font-size:10px; color:#9fb2c8; letter-spacing:.12em; font-weight:900; }
+    .live-pill { display:inline-flex; align-items:center; gap:6px; padding:5px 8px; color:var(--green); border:1px solid rgba(131,240,189,.18); border-radius:99px; background:rgba(131,240,189,.06); letter-spacing:.08em; font-size:9px; }
+    .dash-bars { position:relative; display:grid; gap:17px; margin:28px 0 22px; }
+    .bar-head { display:flex; justify-content:space-between; color:#dce8f4; font-size:11px; font-weight:750; margin-bottom:7px; }
+    .bar-head small { color:var(--muted); font-size:10px; }
+    .track { height:7px; border-radius:20px; background:#1b2a3c; overflow:hidden; }
+    .fill { height:100%; width:var(--w); border-radius:20px; background:linear-gradient(90deg,#1fbcbf,var(--cyan),#8bcfff); box-shadow:0 0 16px rgba(49,229,220,.35); transform-origin:left; animation:barIn 1.5s cubic-bezier(.2,.8,.2,1) both; }
+    @keyframes barIn { from { transform:scaleX(.08); } to { transform:scaleX(1); } }
+    .dash-specs { position:relative; display:grid; grid-template-columns:repeat(3,1fr); gap:9px; }
+    .spec { padding:12px; border:1px solid var(--line); border-radius:13px; background:rgba(4,10,17,.32); }
+    .spec strong { display:block; font-size:20px; letter-spacing:-.04em; }
+    .spec span { display:block; margin-top:3px; color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.1em; }
+    .dash-caption { margin:13px 0 0; color:var(--muted-2); font-size:10px; text-align:center; }
+    .float-chip { position:absolute; z-index:2; padding:10px 13px; border:1px solid rgba(152,187,220,.2); border-radius:12px; background:rgba(13,23,36,.94); box-shadow:0 12px 30px rgba(0,0,0,.25); font-size:10px; color:#a8b9cc; animation:chipFloat 4s ease-in-out infinite; }
+    .float-chip strong { display:block; font-size:13px; color:var(--text); }
+    .chip-one { top:-22px; right:-12px; } .chip-two { bottom:16px; left:-26px; animation-delay:-2s; }
+    @keyframes chipFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
+    .signal { position:relative; overflow:hidden; margin:26px 0 65px; padding:14px 0; border-top:1px solid rgba(49,229,220,.18); border-bottom:1px solid rgba(49,229,220,.18); background:linear-gradient(90deg,rgba(49,229,220,.025),rgba(102,168,255,.045),rgba(49,229,220,.025)); }
+    .signal::before,.signal::after { content:""; position:absolute; z-index:2; top:0; bottom:0; width:90px; pointer-events:none; }
+    .signal::before { left:0; background:linear-gradient(90deg,var(--bg),transparent); } .signal::after { right:0; background:linear-gradient(270deg,var(--bg),transparent); }
+    .signal-track { display:flex; width:max-content; animation:marquee 33s linear infinite; }
+    .signal:hover .signal-track { animation-play-state:paused; }
+    @keyframes marquee { to { transform:translateX(-50%); } }
+    .signal-group { display:flex; align-items:center; gap:28px; padding-right:28px; white-space:nowrap; color:#b6c8d9; font-size:11px; font-weight:800; letter-spacing:.14em; text-transform:uppercase; }
+    .signal-group i { width:5px; height:5px; border-radius:50%; background:var(--cyan); box-shadow:0 0 12px var(--cyan); }
+    .section { padding:20px 0 75px; }
+    .section-head { display:flex; align-items:end; justify-content:space-between; gap:20px; margin-bottom:25px; }
+    .section-kicker { color:var(--cyan); font-size:10px; letter-spacing:.16em; font-weight:900; text-transform:uppercase; }
+    h2 { margin:8px 0 0; font-size:clamp(28px,4vw,42px); line-height:1.08; letter-spacing:-.05em; }
+    .section-desc { max-width:490px; color:var(--muted); margin:9px 0 0; font-size:13px; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
+    .grid-2 { display:grid; grid-template-columns:repeat(2,1fr); gap:16px; }
+    .card { position:relative; overflow:hidden; border:1px solid var(--line); border-radius:var(--radius); background:linear-gradient(145deg,rgba(17,29,44,.88),rgba(10,17,28,.88)); box-shadow:0 12px 35px rgba(0,0,0,.12); transition:transform .22s,border-color .22s,background .22s; }
+    .card:hover { transform:translateY(-4px); border-color:rgba(49,229,220,.34); background:linear-gradient(145deg,rgba(20,37,53,.96),rgba(10,18,29,.94)); }
+    .tool-card { padding:21px; min-height:205px; display:flex; flex-direction:column; }
+    .card-icon { width:42px; height:42px; display:grid; place-items:center; border-radius:14px; color:var(--cyan); border:1px solid rgba(49,229,220,.19); background:rgba(49,229,220,.075); font-size:19px; }
+    .card h3 { margin:17px 0 7px; font-size:17px; letter-spacing:-.03em; }
+    .card p { margin:0; color:var(--muted); font-size:12px; line-height:1.65; }
+    .card-bottom { display:flex; align-items:center; justify-content:space-between; gap:10px; margin-top:auto; padding-top:20px; }
+    .tag { color:#9cb4c9; font-size:10px; font-weight:800; padding:5px 8px; border-radius:99px; background:rgba(150,180,215,.075); border:1px solid rgba(150,180,215,.10); }
+    .text-link { border:0; color:var(--cyan); background:transparent; font-size:11px; font-weight:900; padding:5px 0; }
+    .text-link:hover { color:#b2ffff; }
+    .feature-band { padding:26px; display:grid; grid-template-columns:1fr auto; align-items:center; gap:20px; border-radius:var(--radius); border:1px solid rgba(113,169,221,.19); background:radial-gradient(circle at 85% 50%,rgba(74,113,255,.13),transparent 25rem),linear-gradient(110deg,rgba(16,31,47,.95),rgba(12,21,34,.95)); }
+    .feature-band h3 { margin:0 0 5px; font-size:19px; letter-spacing:-.04em; } .feature-band p { margin:0; color:var(--muted); font-size:12px; }
+    .page-hero { padding:68px 0 30px; }
+    .page-hero h1 { font-size:clamp(38px,5vw,58px); margin:14px 0 12px; }
+    .page-hero p { color:var(--muted); max-width:670px; font-size:14px; }
+    .toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 22px; }
+    .tabs { display:flex; gap:7px; flex-wrap:wrap; padding:5px; background:rgba(12,20,31,.72); border:1px solid var(--line); border-radius:14px; }
+    .tab { border:0; color:var(--muted); padding:9px 13px; border-radius:10px; background:transparent; font-size:11px; font-weight:850; }
+    .tab.active { color:var(--text); background:rgba(49,229,220,.11); box-shadow:inset 0 0 0 1px rgba(49,229,220,.18); }
+    .tool-panel { display:none; padding:24px; } .tool-panel.active { display:block; animation:pageIn .25s ease both; }
+    .tool-panel h3 { margin:0 0 6px; font-size:20px; letter-spacing:-.04em; } .tool-panel > p { color:var(--muted); font-size:12px; margin-bottom:22px; }
+    .form-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .field { display:flex; flex-direction:column; gap:6px; }
+    .field label { color:#a9bacd; font-size:10px; font-weight:850; letter-spacing:.04em; }
+    .field input,.field select,.search-input { min-width:0; width:100%; border:1px solid rgba(151,185,220,.17); border-radius:11px; padding:11px 12px; color:var(--text); background:#0a1320; outline:none; font-size:13px; transition:border .2s,box-shadow .2s; }
+    .field input:focus,.field select:focus,.search-input:focus { border-color:rgba(49,229,220,.6); box-shadow:0 0 0 3px rgba(49,229,220,.08); }
+    .field input::placeholder,.search-input::placeholder { color:#566982; }
+    .result-box { display:flex; align-items:center; justify-content:space-between; gap:18px; margin-top:20px; padding:19px 21px; border:1px solid rgba(49,229,220,.22); border-radius:16px; background:linear-gradient(100deg,rgba(49,229,220,.085),rgba(102,168,255,.06)); }
+    .result-label { color:#a5bbce; font-size:10px; font-weight:850; text-transform:uppercase; letter-spacing:.13em; }
+    .result-value { color:var(--cyan); font-size:clamp(24px,4vw,36px); font-weight:950; letter-spacing:-.05em; }
+    .result-note { color:var(--muted); font-size:10px; margin-top:3px; }
+    .result-side { text-align:right; color:#b6c8d8; font-size:11px; }
+    .tool-actions { display:flex; flex-wrap:wrap; gap:9px; margin-top:14px; }
+    .note { color:var(--muted-2); font-size:10px; margin-top:12px; }
+    .split { display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+    .guide-list { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .guide-card { padding:20px; min-height:210px; cursor:pointer; }
+    .guide-meta { display:flex; gap:8px; align-items:center; color:var(--muted-2); font-size:10px; font-weight:800; }
+    .guide-card h3 { margin:15px 0 7px; font-size:17px; letter-spacing:-.03em; }
+    .guide-card .text-link { margin-top:18px; }
+    .search-wrap { position:relative; width:min(330px,100%); }
+    .search-wrap .search-input { padding-left:37px; }
+    .search-icon { position:absolute; left:13px; top:50%; transform:translateY(-50%); color:var(--muted-2); }
+    .filter-row { display:flex; gap:7px; flex-wrap:wrap; margin:4px 0 20px; }
+    .filter-btn { border:1px solid var(--line); background:rgba(255,255,255,.02); color:var(--muted); padding:7px 11px; border-radius:99px; font-size:10px; font-weight:850; }
+    .filter-btn.active { color:var(--cyan); border-color:rgba(49,229,220,.3); background:rgba(49,229,220,.07); }
+    .project-card { padding:20px; min-height:220px; }
+    .project-card .project-num { color:rgba(49,229,220,.56); font-size:11px; letter-spacing:.14em; font-weight:900; }
+    .project-card h3 { margin:14px 0 8px; font-size:18px; }
+    .project-card p { min-height:58px; }
+    .roadmap { padding:22px; }
+    .roadmap-item { display:grid; grid-template-columns:34px 1fr; gap:12px; padding:10px 0; }
+    .roadmap-item + .roadmap-item { border-top:1px solid var(--line); }
+    .step-num { width:30px; height:30px; display:grid; place-items:center; border-radius:10px; background:rgba(49,229,220,.09); border:1px solid rgba(49,229,220,.16); color:var(--cyan); font-size:11px; font-weight:900; }
+    .roadmap-item strong { display:block; font-size:12px; } .roadmap-item span { display:block; color:var(--muted); font-size:11px; margin-top:2px; }
+    .footer { margin-top:50px; border-top:1px solid var(--line); background:rgba(5,9,15,.55); }
+    .footer-inner { min-height:100px; display:flex; justify-content:space-between; align-items:center; gap:20px; color:var(--muted-2); font-size:11px; }
+    .footer-links { display:flex; gap:16px; flex-wrap:wrap; } .footer-links button { border:0; background:none; color:var(--muted); font-size:11px; } .footer-links button:hover { color:var(--cyan); }
+    .modal-backdrop { display:none; position:fixed; z-index:50; inset:0; padding:20px; background:rgba(1,5,10,.78); backdrop-filter:blur(10px); align-items:center; justify-content:center; }
+    .modal-backdrop.open { display:flex; }
+    .modal { width:min(650px,100%); max-height:min(80vh,760px); overflow:auto; position:relative; padding:26px; border-radius:23px; border:1px solid rgba(145,188,225,.22); background:linear-gradient(145deg,#132237,#0a121e); box-shadow:0 30px 100px rgba(0,0,0,.55); animation:pageIn .25s ease both; }
+    .modal-close { position:absolute; top:15px; right:15px; width:34px; height:34px; border-radius:10px; color:var(--muted); border:1px solid var(--line); background:rgba(255,255,255,.04); font-size:18px; }
+    .modal h2 { font-size:27px; padding-right:36px; margin:12px 0; } .modal p,.modal li { color:#a9bacd; font-size:13px; } .modal h3 { margin:20px 0 8px; font-size:15px; }
+    .empty-state { display:none; grid-column:1/-1; padding:28px; text-align:center; border:1px dashed var(--line); border-radius:18px; color:var(--muted); font-size:12px; }
+    .mobile-panel { display:none; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns:1fr; gap:45px; padding-top:65px; }
+      .hero-copy { max-width:620px; }
+      .dashboard-shell { width:min(570px,90%); margin:0 auto 15px; }
+      .grid-3,.guide-list { grid-template-columns:repeat(2,1fr); }
+      .form-grid { grid-template-columns:repeat(2,1fr); }
     }
-    .nav { min-height: 72px; display:flex; align-items:center; justify-content:space-between; gap:20px; }
-    .brand { display:flex; align-items:center; gap:11px; font-weight:800; letter-spacing:.2px; font-size:19px; }
-    .logo {
-      width:36px; height:36px; border-radius:11px; display:grid; place-items:center;
-      color:#07111d; font-weight:900; background:linear-gradient(135deg,var(--blue),var(--cyan));
-      box-shadow:0 6px 24px #62aaff35;
+    @media (max-width: 650px) {
+      .wrap { width:min(100% - 30px,var(--max)); }
+      .nav { min-height:67px; }
+      .nav-actions > .btn { display:none; }
+      .mobile-toggle { display:inline-flex; width:39px; height:39px; padding:0; align-items:center; justify-content:center; border:1px solid var(--line); border-radius:11px; color:var(--text); background:rgba(255,255,255,.04); font-size:19px; }
+      .nav-links { display:none; position:absolute; top:66px; left:15px; right:15px; padding:10px; flex-direction:column; align-items:stretch; border:1px solid var(--line); border-radius:16px; background:rgba(9,16,26,.98); box-shadow:var(--shadow); }
+      .nav-links.open { display:flex; }
+      .nav-link { text-align:left; }
+      .hero { padding-top:54px; min-height:auto; gap:42px; }
+      h1 { font-size:clamp(42px,13vw,60px); }
+      .hero-copy { font-size:14px; }
+      .dashboard { padding:17px; transform:none; animation:none; }
+      .chip-one { right:-8px; } .chip-two { left:-12px; }
+      .signal { margin:24px 0 46px; }
+      .section { padding-bottom:55px; }
+      .section-head { align-items:start; flex-direction:column; }
+      .grid-3,.grid-2,.guide-list,.split { grid-template-columns:1fr; }
+      .feature-band { grid-template-columns:1fr; padding:21px; }
+      .page-hero { padding:48px 0 22px; }
+      .form-grid { grid-template-columns:1fr 1fr; }
+      .tool-panel { padding:18px; }
+      .result-box { align-items:flex-start; flex-direction:column; }
+      .result-side { text-align:left; }
+      .footer-inner { padding:24px 0; align-items:flex-start; flex-direction:column; }
+      .float-chip { font-size:9px; }
     }
-    nav { display:flex; gap:22px; color:var(--muted); font-size:14px; }
-    nav a:hover, nav a:focus { color:var(--text); }
-    .nav-cta, .primary {
-      border:0; border-radius:11px; padding:10px 15px; color:#07111d; font-weight:750;
-      background:linear-gradient(110deg,var(--blue),var(--cyan)); cursor:pointer;
-    }
-    .hero { padding:82px 0 58px; display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; }
-    .eyebrow { color:var(--cyan); text-transform:uppercase; letter-spacing:2px; font-size:11px; font-weight:800; }
-    h1 { font-size:clamp(38px,6vw,65px); line-height:1.04; letter-spacing:-2.5px; margin:15px 0 20px; }
-    .gradient { background:linear-gradient(100deg,#fff 15%,#83c2ff 60%,#62e0d0); color:transparent; background-clip:text; }
-    .hero p { color:var(--muted); max-width:580px; font-size:17px; }
-    .hero-actions { display:flex; gap:12px; margin-top:27px; flex-wrap:wrap; }
-    .secondary { border:1px solid var(--line); background:#ffffff08; color:var(--text); border-radius:11px; padding:10px 15px; font-weight:700; }
-    .visual {
-      min-height:310px; padding:22px; border:1px solid #6aaeff38; border-radius:25px;
-      background:linear-gradient(145deg,#172943,#0d1625 72%); box-shadow:0 24px 80px #0007;
-      position:relative; overflow:hidden;
-    }
-    .visual:before { content:""; position:absolute; width:230px; height:230px; border-radius:50%; background:#4ba7ff24; filter:blur(35px); right:-55px; top:-55px; }
-    .screen { position:relative; border:1px solid #49617e; border-radius:15px; background:#0a1220; padding:17px; }
-    .screen-top { display:flex; justify-content:space-between; color:var(--muted); font-size:11px; }
-    .bars { display:grid; gap:12px; margin-top:22px; }
-    .bar-label { display:flex; justify-content:space-between; color:#c9d7ea; font-size:12px; margin-bottom:5px; }
-    .track { height:8px; border-radius:9px; background:#24334a; overflow:hidden; }
-    .fill { height:100%; border-radius:9px; background:linear-gradient(90deg,var(--blue),var(--cyan)); }
-    .stat-row { display:grid; grid-template-columns:repeat(3,1fr); gap:9px; margin-top:20px; }
-    .stat { background:#ffffff08; border:1px solid #ffffff12; padding:12px; border-radius:12px; }
-    .stat strong { display:block; font-size:17px; }
-    .stat span { color:var(--muted); font-size:10px; }
-    section { padding:45px 0; }
-    .section-head { display:flex; justify-content:space-between; align-items:end; gap:18px; margin-bottom:22px; }
-    h2 { font-size:29px; letter-spacing:-.8px; margin:5px 0; }
-    .sub { color:var(--muted); margin:0; }
-    .grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
-    .card { background:linear-gradient(145deg,#141f31,#0f1725); border:1px solid var(--line); border-radius:var(--radius); padding:20px; }
-    .card-icon { width:42px; height:42px; border-radius:12px; display:grid; place-items:center; background:#63aaff18; color:var(--blue); font-size:20px; margin-bottom:14px; }
-    .card h3 { margin:0 0 7px; font-size:17px; }
-    .card p { margin:0; color:var(--muted); font-size:13px; }
-    .tool-layout { display:grid; grid-template-columns:1fr .8fr; gap:16px; }
-    .tool-card { background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); padding:22px; }
-    label { display:block; color:#cbd8e9; font-size:13px; margin:13px 0 6px; }
-    input {
-      width:100%; background:#0a1220; border:1px solid var(--line); color:var(--text);
-      border-radius:10px; padding:11px 12px; outline:none;
-    }
-    input:focus { border-color:var(--blue); box-shadow:0 0 0 3px #66a8ff18; }
-    .result { margin-top:18px; padding:17px; border-radius:13px; background:#62e0d00d; border:1px solid #62e0d033; }
-    .result small { color:var(--muted); }
-    .result strong { display:block; font-size:28px; color:var(--cyan); }
-    .note { color:var(--muted); font-size:12px; }
-    .guide-list { display:grid; gap:10px; }
-    .guide { display:flex; gap:12px; align-items:flex-start; padding:13px; border-radius:12px; background:#ffffff06; border:1px solid #ffffff0d; }
-    .guide b { display:block; font-size:14px; }
-    .guide span { color:var(--muted); font-size:12px; }
-    .search { max-width:280px; }
-    .article-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:15px; }
-    .article { padding:18px; border:1px solid var(--line); border-radius:15px; background:#111a2a; }
-    .tag { color:var(--cyan); font-size:10px; font-weight:800; letter-spacing:1px; text-transform:uppercase; }
-    .article h3 { font-size:16px; margin:7px 0; }
-    .article p { color:var(--muted); font-size:13px; margin:0; }
-    .empty { color:var(--muted); display:none; padding:15px; }
-    footer { border-top:1px solid #ffffff12; margin-top:45px; padding:25px 0 35px; color:var(--muted); font-size:12px; }
-    .footer-row { display:flex; justify-content:space-between; gap:15px; flex-wrap:wrap; }
-    @media (max-width:800px) {
-      nav { display:none; }
-      .hero { grid-template-columns:1fr; padding-top:55px; }
-      .visual { min-height:270px; }
-      .grid,.article-grid { grid-template-columns:1fr 1fr; }
-      .tool-layout { grid-template-columns:1fr; }
-    }
-    @media (max-width:540px) {
-      .grid,.article-grid { grid-template-columns:1fr; }
-      .section-head { align-items:flex-start; flex-direction:column; }
-      .search { max-width:none; width:100%; }
-      h1 { letter-spacing:-1.6px; }
-      .stat-row { grid-template-columns:1fr 1fr 1fr; }
-    }
+    @media (max-width: 390px) { .form-grid { grid-template-columns:1fr; } .hero-actions .btn { width:100%; } }
+    @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
   </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#home"><span class="logo">T</span> TechLab</a>
-    <nav aria-label="Main navigation">
-      <a href="#tools">Tools</a><a href="#guides">Guides</a><a href="#articles">Explore</a>
-    </nav>
-    <a class="nav-cta" href="#tools">Try a tool ↗</a>
-  </div>
-</header>
-
-<main>
-  <div class="wrap hero" id="home">
-    <div>
-      <div class="eyebrow">Technology made practical</div>
-      <h1>Understand your tech.<br><span class="gradient">Build what's next.</span></h1>
-      <p>Practical PC tools, clear hardware guides and hands-on projects. No confusing jargon — just useful technology.</p>
-      <div class="hero-actions">
-        <a class="primary" href="#tools">Explore tools</a>
-        <a class="secondary" href="#guides">Read the guides</a>
+  <div class="top-glow"></div>
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" aria-label="TechLab home"><span class="brand-mark">T</span><span>TechLab</span></a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-link active" data-route="home">Home</button>
+        <button class="nav-link" data-route="tools">Tools</button>
+        <button class="nav-link" data-route="guides">Guides</button>
+        <button class="nav-link" data-route="explore">Explore</button>
+      </nav>
+      <div class="nav-actions">
+        <button class="btn primary small" data-route="tools" data-open-tool="budget">Try a tool <span aria-hidden="true">↗</span></button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
     </div>
-    <div class="visual" aria-label="Illustration of a PC performance dashboard">
-      <div class="screen">
-        <div class="screen-top"><span>TECHLAB / SYSTEM OVERVIEW</span><span>● DEMO</span></div>
-        <div class="bars">
-          <div><div class="bar-label"><span>Processor</span><b>72%</b></div><div class="track"><div class="fill" style="width:72%"></div></div></div>
-          <div><div class="bar-label"><span>Graphics</span><b>58%</b></div><div class="track"><div class="fill" style="width:58%"></div></div></div>
-          <div><div class="bar-label"><span>Memory</span><b>64%</b></div><div class="track"><div class="fill" style="width:64%"></div></div></div>
+  </header>
+
+  <main>
+    <!-- HOME -->
+    <section class="view active" id="view-home" aria-labelledby="home-title">
+      <div class="wrap">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Technology made practical</div>
+            <h1 id="home-title">Understand your tech.<br><span class="gradient-text">Build what's next.</span></h1>
+            <p class="hero-copy">Practical PC tools, clear hardware guides and hands-on projects. No confusing jargon — just useful technology.</p>
+            <div class="hero-actions">
+              <button class="btn primary" data-route="tools">Explore tools <span>↗</span></button>
+              <button class="btn" data-route="guides">Read the guides <span>→</span></button>
+            </div>
+            <div class="hero-meta">
+              <span><b>03</b> browser tools</span><span><b>06</b> starter guides</span><span><b>100%</b> free to use</span>
+            </div>
+          </div>
+          <div class="dashboard-shell">
+            <div class="float-chip chip-one"><strong>165 Hz</strong> smooth display</div>
+            <div class="dashboard">
+              <div class="dash-top"><span>TECHLAB / SYSTEM OVERVIEW</span><span class="live-pill"><span class="dot"></span> DEMO</span></div>
+              <div class="dash-bars">
+                <div><div class="bar-head"><span>Processor</span><small>72%</small></div><div class="track"><div class="fill" style="--w:72%"></div></div></div>
+                <div><div class="bar-head"><span>Graphics</span><small>58%</small></div><div class="track"><div class="fill" style="--w:58%;animation-delay:.15s"></div></div></div>
+                <div><div class="bar-head"><span>Memory</span><small>64%</small></div><div class="track"><div class="fill" style="--w:64%;animation-delay:.3s"></div></div></div>
+              </div>
+              <div class="dash-specs"><div class="spec"><strong>165</strong><span>Display Hz</span></div><div class="spec"><strong>16 GB</strong><span>Memory</span></div><div class="spec"><strong>NVMe</strong><span>Storage</span></div></div>
+              <p class="dash-caption">Illustrative dashboard — not live hardware readings.</p>
+            </div>
+            <div class="float-chip chip-two"><strong>BUILD / LEARN / CREATE</strong> Your tech workspace</div>
+          </div>
         </div>
-        <div class="stat-row">
-          <div class="stat"><strong>165</strong><span>DISPLAY HZ</span></div>
-          <div class="stat"><strong>16 GB</strong><span>MEMORY</span></div>
-          <div class="stat"><strong>NVMe</strong><span>STORAGE</span></div>
+
+        <div class="signal" aria-label="TechLab topics animation">
+          <div class="signal-track">
+            <div class="signal-group"><i></i> PC BUILDING <i></i> HARDWARE EXPLAINED <i></i> PRACTICAL TOOLS <i></i> SMART UPGRADES <i></i> DIY PROJECTS <i></i> TECH WITHOUT THE JARGON <i></i></div>
+            <div class="signal-group" aria-hidden="true"><i></i> PC BUILDING <i></i> HARDWARE EXPLAINED <i></i> PRACTICAL TOOLS <i></i> SMART UPGRADES <i></i> DIY PROJECTS <i></i> TECH WITHOUT THE JARGON <i></i></div>
+          </div>
         </div>
+
+        <section class="section">
+          <div class="section-head"><div><div class="section-kicker">The toolbox</div><h2>Useful tools. Zero downloads.</h2><p class="section-desc">Small utilities that run right here in your browser. Your inputs stay on your device.</p></div><button class="btn ghost small" data-route="tools">View all tools ↗</button></div>
+          <div class="grid-3">
+            <article class="card tool-card"><div class="card-icon">⌗</div><h3>PC Build Budget</h3><p>Add component prices and see your build total update instantly. Export your parts list as a CSV.</p><div class="card-bottom"><span class="tag">PC building</span><button class="text-link" data-route="tools" data-open-tool="budget">Open tool ↗</button></div></article>
+            <article class="card tool-card"><div class="card-icon">⇄</div><h3>Storage Converter</h3><p>Convert between KB, MB, GB and TB with clear decimal unit calculations.</p><div class="card-bottom"><span class="tag">Quick conversion</span><button class="text-link" data-route="tools" data-open-tool="storage">Open tool ↗</button></div></article>
+            <article class="card tool-card"><div class="card-icon">ϟ</div><h3>Power Planner</h3><p>Estimate a sensible power-supply capacity from your CPU, GPU and other component draws.</p><div class="card-bottom"><span class="tag">PC planning</span><button class="text-link" data-route="tools" data-open-tool="power">Open tool ↗</button></div></article>
+          </div>
+        </section>
+
+        <section class="section">
+          <div class="section-head"><div><div class="section-kicker">Learn at your pace</div><h2>Make hardware make sense.</h2><p class="section-desc">Straightforward explanations for the parts inside your computer and the choices around them.</p></div><button class="btn ghost small" data-route="guides">All guides ↗</button></div>
+          <div class="grid-3">
+            <article class="card tool-card"><div class="card-icon">▦</div><h3>RAM explained</h3><p>What memory does, what capacity means, and when more RAM actually helps.</p><div class="card-bottom"><span class="tag">4 min read</span><button class="text-link" data-guide="ram">Read guide →</button></div></article>
+            <article class="card tool-card"><div class="card-icon">◈</div><h3>SSD vs HDD</h3><p>Understand storage speed, capacity and what makes an upgrade worthwhile.</p><div class="card-bottom"><span class="tag">5 min read</span><button class="text-link" data-guide="storage">Read guide →</button></div></article>
+            <article class="card tool-card"><div class="card-icon">⌁</div><h3>PC airflow basics</h3><p>Learn how fans move air and why a clean path matters for temperatures.</p><div class="card-bottom"><span class="tag">6 min read</span><button class="text-link" data-guide="airflow">Read guide →</button></div></article>
+          </div>
+        </section>
+        <section class="section"><div class="feature-band"><div><h3>Your next project starts with one idea.</h3><p>Explore beginner-friendly builds, desk upgrades and home tech experiments.</p></div><button class="btn primary" data-route="explore">Explore projects ↗</button></div></section>
       </div>
-      <p class="note" style="position:relative;margin:13px 2px 0">Illustrative dashboard — not live hardware readings.</p>
-    </div>
-  </div>
+    </section>
 
-  <section class="wrap" id="tools">
-    <div class="section-head">
-      <div><div class="eyebrow">Useful utilities</div><h2>Tools that get things done.</h2><p class="sub">Start with a simple budget calculator for your next PC build.</p></div>
-    </div>
-    <div class="tool-layout">
-      <div class="tool-card">
-        <div class="eyebrow">PC build budget</div>
-        <h3 style="margin:5px 0 0">Add up your components</h3>
-        <p class="sub" style="font-size:13px">Enter prices in lei. Leave a field at zero if you haven't chosen that part.</p>
-        <div class="grid" style="grid-template-columns:1fr 1fr;gap:0 12px">
-          <div><label for="cpu">CPU (lei)</label><input id="cpu" type="number" min="0" step="1" value="0"></div>
-          <div><label for="gpu">GPU (lei)</label><input id="gpu" type="number" min="0" step="1" value="0"></div>
-          <div><label for="ram">RAM (lei)</label><input id="ram" type="number" min="0" step="1" value="0"></div>
-          <div><label for="storage">Storage (lei)</label><input id="storage" type="number" min="0" step="1" value="0"></div>
-          <div><label for="board">Motherboard (lei)</label><input id="board" type="number" min="0" step="1" value="0"></div>
-          <div><label for="other">Other parts (lei)</label><input id="other" type="number" min="0" step="1" value="0"></div>
+    <!-- TOOLS -->
+    <section class="view" id="view-tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="page-hero"><div class="eyebrow"><span class="dot"></span> TechLab utilities</div><h1 id="tools-title">Tools that do the math<br><span class="gradient-text">so you can build.</span></h1><p>Practical PC planning utilities. Change a value and see the result update — no account, downloads or backend required.</p></div>
+        <div class="toolbar"><div class="tabs" role="tablist" aria-label="Choose a tool"><button class="tab active" data-tool-tab="budget" role="tab" aria-selected="true">Build budget</button><button class="tab" data-tool-tab="storage" role="tab" aria-selected="false">Storage converter</button><button class="tab" data-tool-tab="power" role="tab" aria-selected="false">Power planner</button></div><span class="tag">Runs locally in your browser</span></div>
+
+        <div class="card tool-panel active" id="tool-budget" role="tabpanel">
+          <h3>PC Build Budget Calculator</h3><p>Enter the price of each part in Romanian lei (RON). The total updates as you type.</p>
+          <div class="form-grid">
+            <div class="field"><label for="cpuCost">CPU (RON)</label><input id="cpuCost" type="number" min="0" step="1" value="900"></div>
+            <div class="field"><label for="gpuCost">GPU (RON)</label><input id="gpuCost" type="number" min="0" step="1" value="1800"></div>
+            <div class="field"><label for="boardCost">Motherboard (RON)</label><input id="boardCost" type="number" min="0" step="1" value="550"></div>
+            <div class="field"><label for="ramCost">RAM (RON)</label><input id="ramCost" type="number" min="0" step="1" value="300"></div>
+            <div class="field"><label for="storageCost">Storage (RON)</label><input id="storageCost" type="number" min="0" step="1" value="250"></div>
+            <div class="field"><label for="psuCost">Power supply (RON)</label><input id="psuCost" type="number" min="0" step="1" value="350"></div>
+            <div class="field"><label for="caseCost">Case / cooling (RON)</label><input id="caseCost" type="number" min="0" step="1" value="300"></div>
+            <div class="field"><label for="otherCost">Other (RON)</label><input id="otherCost" type="number" min="0" step="1" value="0"></div>
+            <div class="field"><label for="budgetLimit">Your budget limit (RON)</label><input id="budgetLimit" type="number" min="0" step="1" value="5000"></div>
+          </div>
+          <div class="result-box"><div><div class="result-label">Estimated build total</div><div class="result-value" id="budgetTotal">4,450 RON</div><div class="result-note" id="budgetStatus">550 RON under your budget</div></div><div class="result-side"><strong id="budgetParts">8</strong> priced categories<br><span class="note">Estimate only. Check current retailer prices.</span></div></div>
+          <div class="tool-actions"><button class="btn primary small" id="exportBudget">Export parts list ↓</button><button class="btn small" id="resetBudget">Reset example</button></div>
         </div>
-        <div class="result"><small>Estimated component total</small><strong id="total">0 lei</strong><span class="note">A budget estimate only. Check compatibility and current prices separately.</span></div>
-      </div>
-      <div class="tool-card" id="guides">
-        <div class="eyebrow">Quick knowledge</div>
-        <h3 style="margin:5px 0 15px">PC basics worth knowing</h3>
-        <div class="guide-list">
-          <div class="guide"><span>01</span><div><b>CPU vs GPU</b><span>The CPU handles general processing; the GPU is designed for highly parallel graphics and compute tasks.</span></div></div>
-          <div class="guide"><span>02</span><div><b>RAM capacity</b><span>More memory helps when your apps and games need more working space. Speed and compatibility matter too.</span></div></div>
-          <div class="guide"><span>03</span><div><b>SSD storage</b><span>An SSD can make booting and loading apps feel much faster than an older hard drive.</span></div></div>
-          <div class="guide"><span>04</span><div><b>Cooling</b><span>Good airflow and clean vents help a computer manage heat. Check the device maker's temperature guidance.</span></div></div>
+
+        <div class="card tool-panel" id="tool-storage" role="tabpanel">
+          <h3>Storage Unit Converter</h3><p>Convert storage values using decimal units: 1 TB = 1,000 GB and 1 GB = 1,000 MB.</p>
+          <div class="split">
+            <div class="field"><label for="storageAmount">Amount</label><input id="storageAmount" type="number" min="0" step="any" value="512"></div>
+            <div class="field"><label for="storageFrom">From</label><select id="storageFrom"><option value="KB">Kilobytes (KB)</option><option value="MB">Megabytes (MB)</option><option value="GB" selected>Gigabytes (GB)</option><option value="TB">Terabytes (TB)</option></select></div>
+            <div class="field"><label for="storageTo">To</label><select id="storageTo"><option value="KB">Kilobytes (KB)</option><option value="MB">Megabytes (MB)</option><option value="GB">Gigabytes (GB)</option><option value="TB" selected>Terabytes (TB)</option></select></div>
+          </div>
+          <div class="result-box"><div><div class="result-label">Converted value</div><div class="result-value" id="storageResult">0.512 TB</div><div class="result-note">Decimal storage units (base 1,000)</div></div><div class="result-side">512 GB = 0.512 TB<br><span class="note">A drive's usable space can appear lower because of formatting and system differences.</span></div></div>
+          <div class="tool-actions"><button class="btn small" id="swapStorage">Swap units ⇄</button><button class="btn small" id="resetStorage">Reset</button></div>
         </div>
+
+        <div class="card tool-panel" id="tool-power" role="tabpanel">
+          <h3>Power Supply Planner</h3><p>Enter approximate component power draw. The planner adds 25% headroom and suggests the next common PSU capacity.</p>
+          <div class="form-grid">
+            <div class="field"><label for="cpuWatts">CPU draw (watts)</label><input id="cpuWatts" type="number" min="0" step="1" value="100"></div>
+            <div class="field"><label for="gpuWatts">GPU draw (watts)</label><input id="gpuWatts" type="number" min="0" step="1" value="220"></div>
+            <div class="field"><label for="otherWatts">Other components (watts)</label><input id="otherWatts" type="number" min="0" step="1" value="75"></div>
+          </div>
+          <div class="result-box"><div><div class="result-label">Suggested PSU capacity</div><div class="result-value" id="psuResult">550 W</div><div class="result-note" id="psuNote">Estimated load: 395 W · with 25% headroom: 494 W</div></div><div class="result-side">Planning estimate<br><span class="note">Check manufacturer recommendations, connector support and PSU quality before buying.</span></div></div>
+          <div class="tool-actions"><button class="btn small" id="resetPower">Reset example</button></div>
+        </div>
+        <section class="section"><div class="feature-band"><div><h3>Not sure what a component does?</h3><p>Open the guides for plain-language explanations before you choose your parts.</p></div><button class="btn" data-route="guides">Browse hardware guides →</button></div></section>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section class="wrap" id="articles">
-    <div class="section-head">
-      <div><div class="eyebrow">Learn and explore</div><h2>Tech notes.</h2><p class="sub">A starter library. More articles can be added as the site grows.</p></div>
-      <input class="search" id="search" type="search" placeholder="Search topics..." aria-label="Search articles">
-    </div>
-    <div class="article-grid" id="articleGrid">
-      <article class="article" data-terms="gaming fps performance graphics"><div class="tag">Gaming</div><h3>What affects your FPS?</h3><p>Learn how CPU load, GPU power, resolution and game settings influence frame rates.</p></article>
-      <article class="article" data-terms="laptop temperature cooling fans"><div class="tag">Laptops</div><h3>Understanding laptop temperatures</h3><p>Why temperatures change under load, and how to keep vents and fans working properly.</p></article>
-      <article class="article" data-terms="storage ssd nvme pc"><div class="tag">Hardware</div><h3>SSD vs HDD: the basics</h3><p>Understand the practical differences between solid-state and hard-disk storage.</p></article>
-    </div>
-    <p class="empty" id="empty">No matching topics. Try another search.</p>
-  </section>
-</main>
+    <!-- GUIDES -->
+    <section class="view" id="view-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="page-hero"><div class="eyebrow"><span class="dot"></span> The knowledge base</div><h1 id="guides-title">Learn the tech.<br><span class="gradient-text">Skip the jargon.</span></h1><p>Short, practical guides that explain what matters, what to check and where to start.</p></div>
+        <div class="toolbar"><div class="filter-row" id="guideFilters"><button class="filter-btn active" data-guide-filter="all">All topics</button><button class="filter-btn" data-guide-filter="pc">PC basics</button><button class="filter-btn" data-guide-filter="hardware">Hardware</button><button class="filter-btn" data-guide-filter="maintenance">Maintenance</button></div><div class="search-wrap"><span class="search-icon">⌕</span><input class="search-input" id="guideSearch" type="search" placeholder="Search the guides…" aria-label="Search guides"></div></div>
+        <div class="guide-list" id="guideList">
+          <article class="card guide-card" data-category="hardware" data-search="ram memory capacity speed ddr"><div class="guide-meta"><span class="tag">Hardware</span><span>4 min read</span></div><h3>RAM explained: capacity vs speed</h3><p>Understand what memory does, how capacity and speed differ, and when an upgrade can help.</p><button class="text-link" data-guide="ram">Read guide →</button></article>
+          <article class="card guide-card" data-category="hardware" data-search="ssd hdd storage nvme sata drive"><div class="guide-meta"><span class="tag">Hardware</span><span>5 min read</span></div><h3>SSD vs HDD: what's the difference?</h3><p>Learn how storage drives work and what to consider before choosing an upgrade.</p><button class="text-link" data-guide="storage">Read guide →</button></article>
+          <article class="card guide-card" data-category="maintenance" data-search="airflow fans dust temperature cooling"><div class="guide-meta"><span class="tag">Maintenance</span><span>6 min read</span></div><h3>PC airflow basics</h3><p>Discover how intake and exhaust fans work together to move warm air out of a case.</p><button class="text-link" data-guide="airflow">Read guide →</button></article>
+          <article class="card guide-card" data-category="pc" data-search="first pc build parts compatibility planning"><div class="guide-meta"><span class="tag">PC basics</span><span>7 min read</span></div><h3>Planning your first PC build</h3><p>Start with your use case, set a budget and check the important compatibility points.</p><button class="text-link" data-guide="build">Read guide →</button></article>
+          <article class="card guide-card" data-category="maintenance" data-search="laptop temperatures fans vents cooling safe"><div class="guide-meta"><span class="tag">Maintenance</span><span>5 min read</span></div><h3>Laptop temperatures: what to monitor</h3><p>Learn why workload, airflow and power settings affect CPU and GPU temperatures.</p><button class="text-link" data-guide="temps">Read guide →</button></article>
+          <article class="card guide-card" data-category="pc" data-search="windows backups updates security basics"><div class="guide-meta"><span class="tag">PC basics</span><span>4 min read</span></div><h3>A simple PC maintenance routine</h3><p>Keep your computer organised with sensible updates, backups and basic checks.</p><button class="text-link" data-guide="routine">Read guide →</button></article>
+          <div class="empty-state" id="guideEmpty">No guides match that search. Try another keyword.</div>
+        </div>
+        <section class="section"><div class="feature-band"><div><h3>Want to put the knowledge into practice?</h3><p>Use the calculators to plan a build, check storage sizes or estimate power needs.</p></div><button class="btn primary" data-route="tools">Open TechLab tools ↗</button></div></section>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap footer-row">
-    <span>© <span id="year"></span> TechLab. Built to make technology easier.</span>
-    <span>Independent learning project · Contact: add your public contact email here</span>
-  </div>
-</footer>
+    <!-- EXPLORE -->
+    <section class="view" id="view-explore" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="page-hero"><div class="eyebrow"><span class="dot"></span> The project zone</div><h1 id="explore-title">Curiosity turns into<br><span class="gradient-text">something real.</span></h1><p>Browse approachable tech projects, discover what you can build with the gear you already have, and choose a first step.</p></div>
+        <div class="toolbar"><div class="filter-row" id="projectFilters"><button class="filter-btn active" data-project-filter="all">All projects</button><button class="filter-btn" data-project-filter="desk">Desk setup</button><button class="filter-btn" data-project-filter="pc">PC projects</button><button class="filter-btn" data-project-filter="network">Home network</button></div><div class="search-wrap"><span class="search-icon">⌕</span><input class="search-input" id="projectSearch" type="search" placeholder="Find a project…" aria-label="Search projects"></div></div>
+        <div class="grid-3" id="projectList">
+          <article class="card project-card" data-project="desk" data-search="desk setup cable management monitor workspace"><div class="project-num">PROJECT 01 / DESK</div><h3>Build a cleaner desk setup</h3><p>Plan monitor placement, cable routes and a useful layout without buying unnecessary extras.</p><div class="card-bottom"><span class="tag">Beginner</span><button class="text-link" data-project-open="desk">Explore project →</button></div></article>
+          <article class="card project-card" data-project="pc" data-search="old laptop home server file sharing local network"><div class="project-num">PROJECT 02 / PC</div><h3>Turn an old laptop into a home server</h3><p>Give an older computer a second job with local-only file sharing and simple home services.</p><div class="card-bottom"><span class="tag">Intermediate</span><button class="text-link" data-project-open="server">Explore project →</button></div></article>
+          <article class="card project-card" data-project="network" data-search="home wifi network map router connected devices"><div class="project-num">PROJECT 03 / NETWORK</div><h3>Map your home network</h3><p>Make a simple inventory of your router, devices and connection points to understand your setup.</p><div class="card-bottom"><span class="tag">Beginner</span><button class="text-link" data-project-open="network">Explore project →</button></div></article>
+          <article class="card project-card" data-project="pc" data-search="pc airflow fan cooling dust maintenance"><div class="project-num">PROJECT 04 / PC</div><h3>Understand PC cooling</h3><p>Learn intake, exhaust and dust-filter basics; make a maintenance checklist for your system.</p><div class="card-bottom"><span class="tag">Beginner</span><button class="text-link" data-project-open="cooling">Explore project →</button></div></article>
+          <article class="card project-card" data-project="desk" data-search="monitor refresh rate resolution display test"><div class="project-num">PROJECT 05 / DESK</div><h3>Learn your monitor's specs</h3><p>Understand refresh rate, resolution, response time and which settings your display supports.</p><div class="card-bottom"><span class="tag">Beginner</span><button class="text-link" data-project-open="monitor">Explore project →</button></div></article>
+          <article class="card project-card" data-project="network" data-search="backup storage external drive files"><div class="project-num">PROJECT 06 / NETWORK</div><h3>Create a backup plan</h3><p>Decide what matters, where a second copy should live and how often to check it.</p><div class="card-bottom"><span class="tag">Beginner</span><button class="text-link" data-project-open="backup">Explore project →</button></div></article>
+          <div class="empty-state" id="projectEmpty">No projects match that search. Try another keyword.</div>
+        </div>
+        <section class="section">
+          <div class="section-head"><div><div class="section-kicker">A simple path</div><h2>How to start a project</h2><p class="section-desc">Keep it small, understand the goal, and build one step at a time.</p></div></div>
+          <div class="card roadmap">
+            <div class="roadmap-item"><div class="step-num">01</div><div><strong>Pick one problem to solve</strong><span>Choose something useful: a tidier desk, a better backup routine or a clearer PC build plan.</span></div></div>
+            <div class="roadmap-item"><div class="step-num">02</div><div><strong>Check what you already have</strong><span>List your hardware and tools before spending money. Start with a low-cost plan.</span></div></div>
+            <div class="roadmap-item"><div class="step-num">03</div><div><strong>Learn, test and document</strong><span>Use the guides, make one change at a time and write down what worked.</span></div></div>
+          </div>
+        </section>
+      </div>
+    </section>
+  </main>
 
-<script>
-  const priceFields = ["cpu", "gpu", "ram", "storage", "board", "other"];
-  const total = document.getElementById("total");
-  function updateTotal() {
-    const sum = priceFields.reduce((acc, id) => {
-      const value = Number(document.getElementById(id).value);
-      return acc + (Number.isFinite(value) && value > 0 ? value : 0);
-    }, 0);
-    total.textContent = new Intl.NumberFormat("ro-RO").format(sum) + " lei";
-  }
-  priceFields.forEach(id => document.getElementById(id).addEventListener("input", updateTotal));
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="#home"><span class="brand-mark">T</span><span>TechLab</span></a><div style="margin-top:8px">Practical technology. Built one step at a time.</div></div><div class="footer-links"><button data-route="tools">Tools</button><button data-route="guides">Guides</button><button data-route="explore">Explore</button><button id="backTop">Back to top ↑</button></div><div>© <span id="yearNow">2026</span> TechLab · Free browser tools</div></div></footer>
 
-  const search = document.getElementById("search");
-  const articles = [...document.querySelectorAll(".article")];
-  const empty = document.getElementById("empty");
-  search.addEventListener("input", () => {
-    const term = search.value.trim().toLowerCase();
-    let visible = 0;
-    articles.forEach(article => {
-      const matches = (article.innerText + " " + article.dataset.terms).toLowerCase().includes(term);
-      article.hidden = !matches;
-      if (matches) visible++;
-    });
-    empty.style.display = visible ? "none" : "block";
-  });
-  document.getElementById("year").textContent = new Date().getFullYear();
-  updateTotal();
-</script>
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="eyebrow" id="modalKicker">TECHLAB GUIDE</div><h2 id="modalTitle">Guide title</h2><div id="modalBody"></div></div></div>
+
+  <script>
+    (() => {
+      const $ = (s, root=document) => root.querySelector(s);
+      const $$ = (s, root=document) => [...root.querySelectorAll(s)];
+      const money = n => `${Math.round(n).toLocaleString('en-US')} RON`;
+      const views = ['home','tools','guides','explore'];
+      const navLinks = $$('.nav-link');
+      const navMenu = $('#navLinks');
+
+      function routeTo(route, updateHash=true) {
+        if (!views.includes(route)) route = 'home';
+        views.forEach(name => $('#view-'+name).classList.toggle('active', name === route));
+        navLinks.forEach(link => link.classList.toggle('active', link.dataset.route === route));
+        navMenu.classList.remove('open');
+        $('#mobileToggle').setAttribute('aria-expanded','false');
+        if (updateHash && location.hash !== '#'+route) history.pushState({route}, '', '#'+route);
+        window.scrollTo({top:0, behavior:'smooth'});
+        if (route === 'tools') updateBudget();
+      }
+      function routeFromHash() { const target = location.hash.replace('#','') || 'home'; routeTo(views.includes(target) ? target : 'home', false); }
+      document.addEventListener('click', e => {
+        const routeButton = e.target.closest('[data-route]');
+        if (routeButton) {
+          const route = routeButton.dataset.route;
+          routeTo(route);
+          if (routeButton.dataset.openTool) activateTool(routeButton.dataset.openTool);
+          return;
+        }
+      });
+      window.addEventListener('popstate', routeFromHash);
+      $('#mobileToggle').addEventListener('click', () => {
+        const open = navMenu.classList.toggle('open');
+        $('#mobileToggle').setAttribute('aria-expanded', String(open));
+      });
+      $('#backTop').addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+      $('#yearNow').textContent = new Date().getFullYear();
+
+      // Tool tabs
+      function activateTool(name) {
+        $$('.tab[data-tool-tab]').forEach(tab => {
+          const selected = tab.dataset.toolTab === name;
+          tab.classList.toggle('active', selected);
+          tab.setAttribute('aria-selected', String(selected));
+        });
+        $$('.tool-panel').forEach(panel => panel.classList.toggle('active', panel.id === 'tool-'+name));
+        if (name === 'budget') updateBudget();
+        if (name === 'storage') updateStorage();
+        if (name === 'power') updatePower();
+      }
+      $$('.tab[data-tool-tab]').forEach(tab => tab.addEventListener('click', () => activateTool(tab.dataset.toolTab)));
+
+      // Budget calculator
+      const budgetIds = ['cpuCost','gpuCost','boardCost','ramCost','storageCost','psuCost','caseCost','otherCost'];
+      function valueOf(id) { const n = Number($('#'+id).value); return Number.isFinite(n) && n > 0 ? n : 0; }
+      function updateBudget() {
+        const total = budgetIds.reduce((sum,id) => sum + valueOf(id),0);
+        const limit = valueOf('budgetLimit');
+        const count = budgetIds.filter(id => valueOf(id) > 0).length;
+        $('#budgetTotal').textContent = money(total);
+        $('#budgetParts').textContent = count;
+        $('#budgetStatus').textContent = limit ? (total <= limit ? `${money(limit-total)} remaining in your budget` : `${money(total-limit)} over your budget`) : 'Add a budget limit to compare your total';
+      }
+      budgetIds.concat(['budgetLimit']).forEach(id => $('#'+id).addEventListener('input', updateBudget));
+      const budgetDefaults = {cpuCost:900,gpuCost:1800,boardCost:550,ramCost:300,storageCost:250,psuCost:350,caseCost:300,otherCost:0,budgetLimit:5000};
+      $('#resetBudget').addEventListener('click', () => { Object.entries(budgetDefaults).forEach(([id,val]) => $('#'+id).value = val); updateBudget(); });
+      $('#exportBudget').addEventListener('click', () => {
+        const labels = ['CPU','GPU','Motherboard','RAM','Storage','Power supply','Case / cooling','Other'];
+        const rows = [['Component','Price (RON)'], ...budgetIds.map((id,i)=>[labels[i],valueOf(id)]), ['TOTAL',budgetIds.reduce((s,id)=>s+valueOf(id),0)]];
+        const csv = rows.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
+        const blob = new Blob([csv],{type:'text/csv;charset=utf-8'}); const url = URL.createObjectURL(blob);
+        const a = document.createElement('a'); a.href=url; a.download='techlab-pc-build-budget.csv'; a.click(); URL.revokeObjectURL(url);
+      });
+
+      // Storage converter — decimal units, KB through TB.
+      const unitPower = {KB:1,MB:2,GB:3,TB:4};
+      function updateStorage() {
+        const amount = Math.max(0, Number($('#storageAmount').value) || 0);
+        const from = $('#storageFrom').value, to = $('#storageTo').value;
+        const result = amount * Math.pow(1000, unitPower[from]-unitPower[to]);
+        const formatted = Number(result.toPrecision(7)).toLocaleString('en-US',{maximumFractionDigits:7});
+        $('#storageResult').textContent = `${formatted} ${to}`;
+      }
+      ['storageAmount','storageFrom','storageTo'].forEach(id => $('#'+id).addEventListener('input',updateStorage));
+      $('#swapStorage').addEventListener('click', () => { const from=$('#storageFrom'),to=$('#storageTo'); const old=from.value; from.value=to.value; to.value=old; updateStorage(); });
+      $('#resetStorage').addEventListener('click', () => { $('#storageAmount').value=512; $('#storageFrom').value='GB'; $('#storageTo').value='TB'; updateStorage(); });
+
+      // PSU planner. Common capacities are suggestions, not compatibility guarantees.
+      function updatePower() {
+        const load = ['cpuWatts','gpuWatts','otherWatts'].reduce((sum,id)=>sum+Math.max(0,Number($('#'+id).value)||0),0);
+        const recommended = load*1.25;
+        const sizes = [350,450,550,650,750,850,1000,1200,1500,1600];
+        const size = sizes.find(n=>n>=recommended) || Math.ceil(recommended/100)*100;
+        $('#psuResult').textContent = `${size.toLocaleString('en-US')} W`;
+        $('#psuNote').textContent = `Estimated load: ${Math.round(load)} W · with 25% headroom: ${Math.ceil(recommended)} W`;
+      }
+      ['cpuWatts','gpuWatts','otherWatts'].forEach(id => $('#'+id).addEventListener('input',updatePower));
+      $('#resetPower').addEventListener('click',()=>{ $('#cpuWatts').value=100; $('#gpuWatts').value=220; $('#otherWatts').value=75; updatePower(); });
+      updateBudget(); updateStorage(); updatePower();
+
+      // Search and category filters
+      function filterCards(inputId, cardSelector, emptyId, filterFn=()=>true) {
+        const query = $('#'+inputId).value.trim().toLowerCase(); let shown=0;
+        $$(cardSelector).forEach(card => {
+          const text=(card.dataset.search+' '+card.textContent).toLowerCase();
+          const visible=text.includes(query) && filterFn(card);
+          card.style.display=visible?'':'none'; if(visible) shown++;
+        });
+        $('#'+emptyId).style.display=shown?'none':'block';
+      }
+      let guideCategory='all';
+      $('#guideSearch').addEventListener('input',()=>filterCards('guideSearch','#guideList .guide-card','guideEmpty',card=>guideCategory==='all'||card.dataset.category===guideCategory));
+      $$('#guideFilters [data-guide-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+        guideCategory=btn.dataset.guideFilter; $$('#guideFilters .filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+        filterCards('guideSearch','#guideList .guide-card','guideEmpty',card=>guideCategory==='all'||card.dataset.category===guideCategory);
+      }));
+      let projectCategory='all';
+      $('#projectSearch').addEventListener('input',()=>filterCards('projectSearch','#projectList .project-card','projectEmpty',card=>projectCategory==='all'||card.dataset.project===projectCategory));
+      $$('#projectFilters [data-project-filter]').forEach(btn=>btn.addEventListener('click',()=>{
+        projectCategory=btn.dataset.projectFilter; $$('#projectFilters .filter-btn').forEach(b=>b.classList.toggle('active',b===btn));
+        filterCards('projectSearch','#projectList .project-card','projectEmpty',card=>projectCategory==='all'||card.dataset.project===projectCategory);
+      }));
+
+      // Guide and project detail modal
+      const guideContent = {
+        ram:{title:'RAM explained: capacity vs speed',kicker:'HARDWARE GUIDE · 4 MIN READ',intro:'RAM is short-term working memory. It holds the data and instructions your computer is actively using so the processor can access them quickly.',sections:[['Capacity','Capacity is measured in gigabytes (GB). When you run several apps or demanding games, enough capacity helps prevent the system from relying heavily on slower storage.'],['Speed','Memory speed is commonly shown in MT/s. Faster memory can help in some workloads, but the improvement depends on the processor, platform and application.'],['Before upgrading','Check your computer or motherboard specifications for the supported memory type, capacity and slot layout. Laptop memory may be soldered and not upgradeable.']]},
+        storage:{title:'SSD vs HDD: what’s the difference?',kicker:'HARDWARE GUIDE · 5 MIN READ',intro:'Both drives store your files when the computer is off. The main difference is how they store and retrieve data.',sections:[['HDD','A hard disk drive stores data on spinning magnetic disks. HDDs can offer a lot of capacity for a lower price, but they have moving parts and are generally slower.'],['SSD','A solid-state drive uses flash memory and has no spinning disks. It usually loads apps and files much faster and is more resistant to movement.'],['What to check','Before buying, check the form factor (such as 2.5-inch or M.2), interface (SATA or NVMe), supported length and available slot. M.2 describes the shape, not automatically the speed.']]},
+        airflow:{title:'PC airflow basics',kicker:'MAINTENANCE GUIDE · 6 MIN READ',intro:'Airflow is the path cool air takes into a computer and warm air takes out. Good airflow helps components stay within their designed operating ranges.',sections:[['Intake and exhaust','Intake fans bring cooler room air into the case. Exhaust fans help move warmed air out. The exact layout depends on the case and cooler design.'],['Keep the path clear','Avoid blocking vents. Keep dust filters clean and make sure cables do not obstruct fans. Shut down and unplug the PC before cleaning it.'],['Check temperatures sensibly','Compare readings under similar workloads. A short temperature spike is not the same as sustained high temperature. Check the hardware maker’s specifications for limits.']]},
+        build:{title:'Planning your first PC build',kicker:'PC BASICS · 7 MIN READ',intro:'A good PC build starts with what you need the computer to do, not with the most expensive component.',sections:[['Set the use case and budget','Decide whether the PC is mainly for school, general use, gaming, editing or a mix. Set a total budget that includes peripherals if you need them.'],['Check compatibility','Match the CPU socket to the motherboard, memory type to the board, GPU length to the case, and PSU capacity and connectors to the parts.'],['Plan upgrades','Choose a balanced configuration. Leave room in the budget for a reliable power supply, enough storage and a case with sensible airflow.']]},
+        temps:{title:'Laptop temperatures: what to monitor',kicker:'MAINTENANCE GUIDE · 5 MIN READ',intro:'Laptop temperatures change with workload, room temperature, fan mode and power limits. A reading only makes sense when you know what the laptop was doing.',sections:[['Idle vs load','Temperatures at the desktop are not directly comparable to temperatures during a game or render. Check CPU and GPU separately.'],['Airflow matters','Use a firm surface and keep intake and exhaust vents unobstructed. Dust buildup can reduce cooling performance.'],['Look for patterns','Watch for sustained high temperatures, unusual fan behaviour or sudden performance drops. Use the manufacturer’s guidance for your exact model.']]},
+        routine:{title:'A simple PC maintenance routine',kicker:'PC BASICS · 4 MIN READ',intro:'A little organisation can prevent avoidable problems. You do not need to install random “cleaner” apps or change advanced settings.',sections:[['Keep software current','Install operating-system and trusted application updates. Download drivers from the device or component manufacturer.'],['Back up important files','Keep another copy of files that matter. A backup should not exist only on the same drive as the original.'],['Keep it physically clear','Keep vents unobstructed and clean dust filters according to the device instructions. Avoid opening devices if you are not sure how to do it safely.']]}
+      };
+      const projectContent = {
+        desk:{title:'Build a cleaner desk setup',kicker:'PROJECT 01 · DESK SETUP',intro:'A useful desk is organised around the work you actually do. Start by moving things around before buying accessories.',sections:[['Start with the screen','Place the monitor where you can look comfortably at it without twisting your neck. Keep enough room for the keyboard and mouse.'],['Route cables','Group cables by destination and leave enough slack for devices to move. Keep power and data cables organised without tightly bending them.'],['Test before buying','Use the setup for a few days. Note what is annoying, then buy only the small accessories that solve those problems.']]},
+        server:{title:'Turn an old laptop into a home server',kicker:'PROJECT 02 · PC PROJECT',intro:'An older laptop can be useful for simple services on your home network. Start with a small, local-only project and keep its existing operating system if that is your preference.',sections:[['Choose one job','Start with a file-sharing folder or a simple local dashboard. Avoid exposing the device directly to the public internet.'],['Prepare the laptop','Install updates, remove apps you do not use, keep ventilation clear and configure power settings so the device behaves predictably.'],['Keep it secure','Use a strong account password, share only the folders you intend to share, and keep the service accessible only to trusted devices on your home network.']]},
+        network:{title:'Map your home network',kicker:'PROJECT 03 · HOME NETWORK',intro:'A simple network map helps you understand which devices connect to your router and where the Wi-Fi coverage is weak.',sections:[['List your equipment','Write down the router, access points, computers, phones, printers and other devices you recognise.'],['Record connection types','Mark whether each device uses Wi-Fi or Ethernet and note the room where it is usually used.'],['Keep private details private','Do not publish public IP addresses, Wi-Fi passwords, router admin details or other sensitive network information.']]},
+        cooling:{title:'Understand PC cooling',kicker:'PROJECT 04 · PC PROJECT',intro:'Cooling is about moving heat away from components. You can learn a lot by checking the case layout and observing temperatures under normal use.',sections:[['Identify airflow direction','Check the fan arrows or product manuals to confirm which way each fan moves air.'],['Inspect filters and vents','Power off and unplug the computer before cleaning accessible dust filters. Do not force parts or open a power supply.'],['Compare readings','Record temperatures before and after a maintenance change using the same workload and similar room conditions.']]},
+        monitor:{title:'Learn your monitor’s specs',kicker:'PROJECT 05 · DESK SETUP',intro:'A display specification sheet can look confusing. Focus on the resolution, refresh rate, panel type and the ports available.',sections:[['Resolution','Resolution describes how many pixels are displayed. Higher resolution can show more detail but also asks more from the graphics system.'],['Refresh rate','Refresh rate, measured in hertz (Hz), is how many times per second the display can refresh. The PC must also produce enough frames to benefit fully.'],['Connection and settings','Check the monitor manual and GPU settings for supported refresh rates over HDMI or DisplayPort. The cable and port version can matter.']]},
+        backup:{title:'Create a backup plan',kicker:'PROJECT 06 · HOME NETWORK',intro:'A backup is another copy of important data. A plan is useful only when you can restore files from it.',sections:[['Choose what matters','Start with school or work files, photos and documents you would not want to lose.'],['Keep another copy','Use a separate external drive or a trusted cloud service. For important files, keep a copy that is not always connected.'],['Test a restore','Try restoring a small sample file so you know the backup actually works. Keep account recovery details private.']]}
+      };
+      function openModal(data) {
+        if (!data) return;
+        $('#modalKicker').textContent=data.kicker; $('#modalTitle').textContent=data.title;
+        const body=$('#modalBody'); body.replaceChildren();
+        const intro=document.createElement('p'); intro.textContent=data.intro; body.append(intro);
+        data.sections.forEach(([heading,copy])=>{ const h=document.createElement('h3'); h.textContent=heading; const p=document.createElement('p'); p.textContent=copy; body.append(h,p); });
+        $('#modalBackdrop').classList.add('open'); $('#modalClose').focus();
+      }
+      document.addEventListener('click', e=>{
+        const guide=e.target.closest('[data-guide]'); if(guide){openModal(guideContent[guide.dataset.guide]);return;}
+        const project=e.target.closest('[data-project-open]'); if(project){openModal(projectContent[project.dataset.projectOpen]);return;}
+      });
+      function closeModal(){ $('#modalBackdrop').classList.remove('open'); }
+      $('#modalClose').addEventListener('click',closeModal);
+      $('#modalBackdrop').addEventListener('click',e=>{if(e.target===$('#modalBackdrop'))closeModal();});
+      document.addEventListener('keydown',e=>{if(e.key==='Escape')closeModal();});
+      routeFromHash();
+    })();
+  </script>
 </body>
 </html>
