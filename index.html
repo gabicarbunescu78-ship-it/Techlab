@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#070b12">
-  <meta name="description" content="TechLab — practical PC tools, clear hardware guides and hands-on technology projects.">
-  <title>TechLab — Understand your tech. Build what's next.</title>
+  <meta name="description" content="TechLab — PC build tools, EUR/RON/USD currency converter, Romanian component price references, hardware guides and practical tech projects.">
+  <title>TechLab — Hardware rankings, price comparison and PC tools</title>
   <style>
     :root {
       color-scheme: dark;
@@ -97,7 +97,7 @@
     .spec strong { display:block; font-size:20px; letter-spacing:-.04em; }
     .spec span { display:block; margin-top:3px; color:var(--muted); font-size:9px; text-transform:uppercase; letter-spacing:.1em; }
     .dash-caption { margin:13px 0 0; color:var(--muted-2); font-size:10px; text-align:center; }
-    .float-chip { position:absolute; z-index:2; padding:10px 13px; border:1px solid rgba(152,187,220,.2); border-radius:12px; background:rgba(13,23,36,.94); box-shadow:0 12px 30px rgba(0,0,0,.25); font-size:10px; color:#a8b9cc; animation:chipFloat 4s ease-in-out infinite; }
+    .float-chip { display:none; /* decorative bubbles removed from the home demo */ position:absolute; z-index:2; padding:10px 13px; border:1px solid rgba(152,187,220,.2); border-radius:12px; background:rgba(13,23,36,.94); box-shadow:0 12px 30px rgba(0,0,0,.25); font-size:10px; color:#a8b9cc; animation:chipFloat 4s ease-in-out infinite; }
     .float-chip strong { display:block; font-size:13px; color:var(--text); }
     .chip-one { top:-22px; right:-12px; } .chip-two { bottom:16px; left:-26px; animation-delay:-2s; }
     @keyframes chipFloat { 0%,100% { transform:translateY(0); } 50% { transform:translateY(-7px); } }
@@ -212,10 +212,87 @@
       .result-box { align-items:flex-start; flex-direction:column; }
       .result-side { text-align:left; }
       .footer-inner { padding:24px 0; align-items:flex-start; flex-direction:column; }
-      .float-chip { font-size:9px; }
+      .float-chip { display:none; /* decorative bubbles removed from the home demo */ font-size:9px; }
     }
     @media (max-width: 390px) { .form-grid { grid-template-columns:1fr; } .hero-actions .btn { width:100%; } }
     @media (prefers-reduced-motion: reduce) { *,*::before,*::after { scroll-behavior:auto !important; animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; } }
+
+    .currency-switch { display:flex; align-items:center; gap:7px; padding:5px 8px; border:1px solid var(--line); border-radius:11px; color:var(--muted); font-size:10px; font-weight:800; background:rgba(255,255,255,.025); }
+    .theme-switch input[type="color"] { width:22px; height:22px; padding:0; border:0; border-radius:6px; background:transparent; cursor:pointer; }
+    .theme-switch input[type="color"]::-webkit-color-swatch-wrapper { padding:0; }
+    .theme-switch input[type="color"]::-webkit-color-swatch { border:1px solid var(--line); border-radius:6px; }
+    .currency-switch select { border:0; color:var(--text); background:#0a1320; border-radius:7px; padding:5px 7px; font-size:11px; font-weight:850; outline:none; }
+
+    .compare-panel { margin:22px 0 0; overflow:hidden; }
+    .compare-toolbar { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:12px; margin:18px 0 14px; }
+    .compare-tabs { display:flex; flex-wrap:wrap; gap:7px; }
+    .compare-tab { border:1px solid var(--line); padding:8px 13px; border-radius:999px; background:rgba(255,255,255,.025); color:var(--muted); font-size:11px; font-weight:850; }
+    .compare-tab.active,.compare-tab:hover { color:var(--text); border-color:rgba(49,229,220,.35); background:rgba(49,229,220,.09); }
+    .compare-search-sort { display:flex; align-items:center; gap:9px; flex:1; justify-content:flex-end; min-width:min(100%,360px); }
+    .compare-search-sort input { width:min(245px,100%); }
+    .compare-search-sort select { width:180px; }
+    .compare-table-wrap { overflow-x:auto; border:1px solid var(--line); border-radius:16px; background:rgba(4,10,17,.22); }
+    .comparison-table { width:100%; min-width:760px; border-collapse:collapse; text-align:left; }
+    .comparison-table th { padding:13px 14px; color:var(--muted-2); font-size:9px; letter-spacing:.12em; text-transform:uppercase; font-weight:950; white-space:nowrap; background:rgba(255,255,255,.025); }
+    .comparison-table td { padding:13px 14px; border-top:1px solid var(--line); vertical-align:middle; font-size:11px; }
+    .comparison-table tbody tr:hover { background:rgba(49,229,220,.035); }
+    .compare-rank { display:inline-grid; place-items:center; width:27px; height:27px; border-radius:9px; color:var(--cyan); background:rgba(49,229,220,.09); font-weight:950; }
+    .compare-part-name { font-size:12px; color:var(--text); font-weight:850; }
+    .compare-maker { display:block; margin-top:3px; color:var(--muted-2); font-size:9px; }
+    .compare-stat { min-width:155px; }
+    .compare-stat strong { display:block; color:var(--text); font-size:11px; }
+    .compare-stat small { display:block; color:var(--muted-2); font-size:9px; margin-top:3px; }
+    .compare-track { width:130px; max-width:100%; height:5px; background:#1b2a3c; border-radius:99px; overflow:hidden; margin-top:7px; }
+    .compare-track span { display:block; height:100%; border-radius:99px; background:linear-gradient(90deg,var(--cyan),#79b9ff); }
+    .compare-price { color:var(--cyan); font-weight:950; font-size:13px; white-space:nowrap; }
+    .compare-value { color:var(--green); font-weight:900; white-space:nowrap; }
+    .compare-action { white-space:nowrap; }
+    .compare-action .btn { padding:7px 9px; font-size:10px; }
+    .compare-footnote { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:14px; }
+    .compare-note { padding:13px 15px; border:1px solid var(--line); border-radius:13px; color:var(--muted); font-size:10px; line-height:1.65; }
+    .compare-note strong { color:var(--text); }
+    .compare-source-links { display:flex; flex-wrap:wrap; gap:8px 16px; margin-top:12px; font-size:10px; }
+    .compare-source-links a { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
+    @media (max-width:650px) { .compare-search-sort { min-width:100%; flex-direction:column; align-items:stretch; } .compare-search-sort input,.compare-search-sort select { width:100%; } .compare-footnote { grid-template-columns:1fr; } }
+
+    .price-top-grid { display:grid; grid-template-columns:1.35fr .85fr; gap:16px; }
+    .currency-card,.currency-side { padding:24px; }
+    .card-kicker { color:var(--cyan); font-size:9px; font-weight:950; letter-spacing:.16em; }
+    .currency-card h3,.currency-side h3 { margin:8px 0 18px; font-size:20px; letter-spacing:-.04em; }
+    .converter-row { display:grid; grid-template-columns:1fr 1.1fr auto 1.1fr; gap:10px; align-items:end; }
+    .swap-btn { height:42px; min-width:42px; font-size:18px; }
+    .fx-output { margin-top:17px; padding:16px 18px; border:1px solid rgba(49,229,220,.2); border-radius:14px; background:linear-gradient(100deg,rgba(49,229,220,.09),rgba(102,168,255,.06)); }
+    .fx-output span { display:block; font-size:clamp(25px,4vw,36px); font-weight:950; letter-spacing:-.05em; color:var(--cyan); }
+    .fx-output small { color:var(--muted); font-size:10px; }
+    .rate-status { color:var(--muted-2); font-size:10px; align-self:center; }
+    .rate-status.ok { color:var(--green); } .rate-status.warn { color:#ffd18b; }
+    .rate-line { display:flex; justify-content:space-between; gap:12px; padding:12px 0; border-bottom:1px solid var(--line); color:var(--muted); font-size:12px; }
+    .rate-line strong { color:var(--text); font-size:14px; }
+    .price-currency-pill { color:var(--muted); font-size:11px; padding:9px 12px; border-radius:11px; border:1px solid var(--line); background:rgba(255,255,255,.025); white-space:nowrap; }
+    .price-currency-pill strong { color:var(--cyan); }
+    .price-search-sort { display:flex; align-items:center; gap:9px; }
+    .price-search-sort .search-wrap { width:min(270px,100%); }
+    .price-search-sort select { max-width:175px; }
+    .price-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:13px; }
+    .price-card { padding:17px; min-height:180px; display:flex; flex-direction:column; }
+    .price-card-top { display:flex; align-items:center; justify-content:space-between; gap:8px; }
+    .price-category { color:var(--cyan); font-size:9px; font-weight:900; letter-spacing:.12em; text-transform:uppercase; }
+    .price-badge { border:1px solid var(--line); border-radius:99px; padding:4px 7px; color:var(--muted); font-size:9px; font-weight:800; }
+    .price-card h3 { margin:12px 0 4px; font-size:14px; line-height:1.35; letter-spacing:-.02em; }
+    .price-subtitle { color:var(--muted-2); font-size:10px; }
+    .price-value { margin-top:12px; color:var(--cyan); font-size:22px; font-weight:950; letter-spacing:-.04em; }
+    .price-base { color:var(--muted-2); font-size:10px; margin-top:1px; }
+    .price-card-foot { display:flex; align-items:center; justify-content:space-between; gap:8px; margin-top:auto; padding-top:13px; }
+    .price-source { color:var(--muted-2); font-size:9px; }
+    .price-card .btn { padding:7px 9px; font-size:10px; }
+    .price-disclaimer { margin-top:20px; padding:15px 17px; border-left:3px solid rgba(255,209,139,.65); background:rgba(255,209,139,.055); color:var(--muted); font-size:11px; line-height:1.7; border-radius:0 12px 12px 0; }
+    .price-disclaimer strong { color:#ffe0ac; }
+    .source-row { display:flex; flex-wrap:wrap; gap:10px 18px; align-items:center; margin-top:13px; color:var(--muted-2); font-size:10px; }
+    .source-row a { color:var(--cyan); text-decoration:underline; text-underline-offset:3px; }
+    .price-section { padding-top:52px; }
+    .compat-ok { color:var(--green) !important; } .compat-warn { color:#ffd18b !important; }
+    @media (max-width: 900px) { .price-grid { grid-template-columns:repeat(2,1fr); } .price-top-grid { grid-template-columns:1fr; } }
+    @media (max-width: 650px) { .currency-switch span { display:none; } .currency-switch { padding:4px; } .currency-switch select { font-size:10px; } .nav-actions { gap:6px; } .converter-row { grid-template-columns:1fr 1fr; } .swap-btn { grid-column:1/-1; justify-self:center; height:34px; min-width:48px; } .price-search-sort { width:100%; flex-direction:column; align-items:stretch; } .price-search-sort .search-wrap,.price-search-sort select { width:100%; max-width:none; } .price-grid { grid-template-columns:1fr; } .currency-card,.currency-side { padding:18px; } .price-currency-pill { align-self:flex-start; } }
   </style>
 </head>
 <body>
@@ -226,10 +303,13 @@
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <button class="nav-link active" data-route="home">Home</button>
         <button class="nav-link" data-route="tools">Tools</button>
+        <button class="nav-link" data-route="prices">Prices</button>
         <button class="nav-link" data-route="guides">Guides</button>
         <button class="nav-link" data-route="explore">Explore</button>
       </nav>
       <div class="nav-actions">
+        <label class="currency-switch" title="Display prices in your preferred currency"><span>Currency</span><select id="globalCurrency" aria-label="Display currency"><option value="EUR" selected>€ EUR</option><option value="RON">lei RON</option><option value="USD">$ USD</option></select></label>
+        <label class="currency-switch theme-switch" title="Customize site accent color"><span>Theme</span><select id="themePreset" aria-label="Site color theme"><option value="blue">Blue</option><option value="white">White</option><option value="green">Green</option><option value="custom">Custom</option></select><input id="customThemeColor" type="color" value="#66a8ff" aria-label="Choose custom accent color"></label>
         <button class="btn primary small" data-route="tools" data-open-tool="budget">Try a tool <span aria-hidden="true">↗</span></button>
         <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">☰</button>
       </div>
@@ -244,17 +324,16 @@
           <div>
             <div class="eyebrow"><span class="dot"></span> Technology made practical</div>
             <h1 id="home-title">Understand your tech.<br><span class="gradient-text">Build what's next.</span></h1>
-            <p class="hero-copy">Practical PC tools, clear hardware guides and hands-on projects. No confusing jargon — just useful technology.</p>
+            <p class="hero-copy">Practical PC tools, component benchmarks, price comparisons, clear hardware guides and hands-on projects. No confusing jargon — just useful technology.</p>
             <div class="hero-actions">
               <button class="btn primary" data-route="tools">Explore tools <span>↗</span></button>
               <button class="btn" data-route="guides">Read the guides <span>→</span></button>
             </div>
             <div class="hero-meta">
-              <span><b>03</b> browser tools</span><span><b>06</b> starter guides</span><span><b>100%</b> free to use</span>
+              <span><b>04</b> browser tools</span><span><b>06</b> starter guides</span><span><b>100%</b> free to use</span>
             </div>
           </div>
           <div class="dashboard-shell">
-            <div class="float-chip chip-one"><strong>165 Hz</strong> smooth display</div>
             <div class="dashboard">
               <div class="dash-top"><span>TECHLAB / SYSTEM OVERVIEW</span><span class="live-pill"><span class="dot"></span> DEMO</span></div>
               <div class="dash-bars">
@@ -265,7 +344,6 @@
               <div class="dash-specs"><div class="spec"><strong>165</strong><span>Display Hz</span></div><div class="spec"><strong>16 GB</strong><span>Memory</span></div><div class="spec"><strong>NVMe</strong><span>Storage</span></div></div>
               <p class="dash-caption">Illustrative dashboard — not live hardware readings.</p>
             </div>
-            <div class="float-chip chip-two"><strong>BUILD / LEARN / CREATE</strong> Your tech workspace</div>
           </div>
         </div>
 
@@ -285,6 +363,8 @@
           </div>
         </section>
 
+
+        <section class="section"><div class="feature-band"><div><h3>Compare component prices in EUR, RON or USD.</h3><p>Browse CPU, GPU, RAM, SSD, motherboard and PSU reference prices, then add a part to your build estimate.</p></div><button class="btn primary" data-route="prices">Open price guide ↗</button></div></section>
         <section class="section">
           <div class="section-head"><div><div class="section-kicker">Learn at your pace</div><h2>Make hardware make sense.</h2><p class="section-desc">Straightforward explanations for the parts inside your computer and the choices around them.</p></div><button class="btn ghost small" data-route="guides">All guides ↗</button></div>
           <div class="grid-3">
@@ -301,23 +381,23 @@
     <section class="view" id="view-tools" aria-labelledby="tools-title">
       <div class="wrap">
         <div class="page-hero"><div class="eyebrow"><span class="dot"></span> TechLab utilities</div><h1 id="tools-title">Tools that do the math<br><span class="gradient-text">so you can build.</span></h1><p>Practical PC planning utilities. Change a value and see the result update — no account, downloads or backend required.</p></div>
-        <div class="toolbar"><div class="tabs" role="tablist" aria-label="Choose a tool"><button class="tab active" data-tool-tab="budget" role="tab" aria-selected="true">Build budget</button><button class="tab" data-tool-tab="storage" role="tab" aria-selected="false">Storage converter</button><button class="tab" data-tool-tab="power" role="tab" aria-selected="false">Power planner</button></div><span class="tag">Runs locally in your browser</span></div>
+        <div class="toolbar"><div class="tabs" role="tablist" aria-label="Choose a tool"><button class="tab active" data-tool-tab="budget" role="tab" aria-selected="true">Build budget</button><button class="tab" data-tool-tab="storage" role="tab" aria-selected="false">Storage converter</button><button class="tab" data-tool-tab="power" role="tab" aria-selected="false">Power planner</button><button class="tab" data-tool-tab="compat" role="tab" aria-selected="false">Compatibility</button></div><span class="tag">Runs locally in your browser</span></div>
 
         <div class="card tool-panel active" id="tool-budget" role="tabpanel">
-          <h3>PC Build Budget Calculator</h3><p>Enter the price of each part in Romanian lei (RON). The total updates as you type.</p>
+          <h3>PC Build Budget Calculator</h3><p>Enter each part price in your selected currency. All values convert automatically when you switch currency.</p>
           <div class="form-grid">
-            <div class="field"><label for="cpuCost">CPU (RON)</label><input id="cpuCost" type="number" min="0" step="1" value="900"></div>
-            <div class="field"><label for="gpuCost">GPU (RON)</label><input id="gpuCost" type="number" min="0" step="1" value="1800"></div>
-            <div class="field"><label for="boardCost">Motherboard (RON)</label><input id="boardCost" type="number" min="0" step="1" value="550"></div>
-            <div class="field"><label for="ramCost">RAM (RON)</label><input id="ramCost" type="number" min="0" step="1" value="300"></div>
-            <div class="field"><label for="storageCost">Storage (RON)</label><input id="storageCost" type="number" min="0" step="1" value="250"></div>
-            <div class="field"><label for="psuCost">Power supply (RON)</label><input id="psuCost" type="number" min="0" step="1" value="350"></div>
-            <div class="field"><label for="caseCost">Case / cooling (RON)</label><input id="caseCost" type="number" min="0" step="1" value="300"></div>
-            <div class="field"><label for="otherCost">Other (RON)</label><input id="otherCost" type="number" min="0" step="1" value="0"></div>
-            <div class="field"><label for="budgetLimit">Your budget limit (RON)</label><input id="budgetLimit" type="number" min="0" step="1" value="5000"></div>
+            <div class="field"><label for="cpuCost"><span class="budget-label">CPU</span> (<span class="budget-currency">EUR</span>)</label><input id="cpuCost" type="number" min="0" step="1" value="900"></div>
+            <div class="field"><label for="gpuCost"><span class="budget-label">GPU</span> (<span class="budget-currency">EUR</span>)</label><input id="gpuCost" type="number" min="0" step="1" value="1800"></div>
+            <div class="field"><label for="boardCost"><span class="budget-label">Motherboard</span> (<span class="budget-currency">EUR</span>)</label><input id="boardCost" type="number" min="0" step="1" value="550"></div>
+            <div class="field"><label for="ramCost"><span class="budget-label">RAM</span> (<span class="budget-currency">EUR</span>)</label><input id="ramCost" type="number" min="0" step="1" value="300"></div>
+            <div class="field"><label for="storageCost"><span class="budget-label">Storage</span> (<span class="budget-currency">EUR</span>)</label><input id="storageCost" type="number" min="0" step="1" value="250"></div>
+            <div class="field"><label for="psuCost"><span class="budget-label">Power supply</span> (<span class="budget-currency">EUR</span>)</label><input id="psuCost" type="number" min="0" step="1" value="350"></div>
+            <div class="field"><label for="caseCost"><span class="budget-label">Case / cooling</span> (<span class="budget-currency">EUR</span>)</label><input id="caseCost" type="number" min="0" step="1" value="300"></div>
+            <div class="field"><label for="otherCost"><span class="budget-label">Other</span> (<span class="budget-currency">EUR</span>)</label><input id="otherCost" type="number" min="0" step="1" value="0"></div>
+            <div class="field"><label for="budgetLimit"><span class="budget-label">Your budget limit</span> (<span class="budget-currency">EUR</span>)</label><input id="budgetLimit" type="number" min="0" step="1" value="5000"></div>
           </div>
           <div class="result-box"><div><div class="result-label">Estimated build total</div><div class="result-value" id="budgetTotal">4,450 RON</div><div class="result-note" id="budgetStatus">550 RON under your budget</div></div><div class="result-side"><strong id="budgetParts">8</strong> priced categories<br><span class="note">Estimate only. Check current retailer prices.</span></div></div>
-          <div class="tool-actions"><button class="btn primary small" id="exportBudget">Export parts list ↓</button><button class="btn small" id="resetBudget">Reset example</button></div>
+          <div class="tool-actions"><button class="btn primary small" id="exportBudget">Download build summary ↓</button><button class="btn small" id="saveBudget">Save build on this device</button><button class="btn small" id="loadBudget">Load saved build</button><button class="btn small" id="resetBudget">Reset example</button></div><p class="note" id="budgetSaveStatus">Your build is only saved in this browser when you choose Save. It is not uploaded.</p>
         </div>
 
         <div class="card tool-panel" id="tool-storage" role="tabpanel">
@@ -341,7 +421,79 @@
           <div class="result-box"><div><div class="result-label">Suggested PSU capacity</div><div class="result-value" id="psuResult">550 W</div><div class="result-note" id="psuNote">Estimated load: 395 W · with 25% headroom: 494 W</div></div><div class="result-side">Planning estimate<br><span class="note">Check manufacturer recommendations, connector support and PSU quality before buying.</span></div></div>
           <div class="tool-actions"><button class="btn small" id="resetPower">Reset example</button></div>
         </div>
+        <div class="card tool-panel" id="tool-compat" role="tabpanel">
+          <h3>PC Compatibility Checker</h3>
+          <p>Check basic CPU socket, motherboard socket, RAM generation and PSU headroom before you buy. This is a first-pass check, not a substitute for the exact manufacturer specification.</p>
+          <div class="form-grid">
+            <div class="field"><label for="cpuSocket">CPU socket</label><select id="cpuSocket"><option>AM4</option><option selected>AM5</option><option>LGA1700</option><option>LGA1851</option></select></div>
+            <div class="field"><label for="boardSocket">Motherboard socket</label><select id="boardSocket"><option>AM4</option><option selected>AM5</option><option>LGA1700</option><option>LGA1851</option></select></div>
+            <div class="field"><label for="ramGeneration">RAM generation</label><select id="ramGeneration"><option>DDR4</option><option selected>DDR5</option></select></div>
+            <div class="field"><label for="boardMemory">Motherboard memory type</label><select id="boardMemory"><option>DDR4</option><option selected>DDR5</option></select></div>
+            <div class="field"><label for="compatPsu">PSU capacity (W)</label><input id="compatPsu" type="number" min="0" step="1" value="650"></div>
+            <div class="field"><label for="compatLoad">Estimated system load (W)</label><input id="compatLoad" type="number" min="0" step="1" value="400"></div>
+          </div>
+          <div class="result-box"><div><div class="result-label">Compatibility summary</div><div class="result-value" id="compatResult">Looks compatible</div><div class="result-note" id="compatDetails">Socket and memory generation match. PSU headroom looks reasonable.</div></div><div class="result-side">Basic checks<br><span class="note">Also verify BIOS support, exact RAM kits, board specifications and GPU/case clearance.</span></div></div>
+          <div class="tool-actions"><button class="btn small" id="checkCompat">Check compatibility</button><button class="btn small" id="resetCompat">Reset example</button></div>
+        </div>
+
         <section class="section"><div class="feature-band"><div><h3>Not sure what a component does?</h3><p>Open the guides for plain-language explanations before you choose your parts.</p></div><button class="btn" data-route="guides">Browse hardware guides →</button></div></section>
+      </div>
+    </section>
+
+
+    <!-- PRICES & CURRENCY -->
+    <section class="view" id="view-prices" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="page-hero"><div class="eyebrow"><span class="dot"></span> Market watch · Romania</div><h1 id="prices-title">Know the price.<br><span class="gradient-text">Plan the build.</span></h1><p>Compare indicative CPU, GPU, RAM, SSD, motherboard and PSU price references. Switch between EUR, RON and USD — exchange rates refresh from a public reference-rate service.</p></div>
+
+        <div class="price-top-grid">
+          <div class="card currency-card">
+            <div class="card-kicker">LIVE CURRENCY CONVERTER</div><h3>Convert your budget</h3>
+            <div class="converter-row"><div class="field"><label for="fxAmount">Amount</label><input id="fxAmount" type="number" min="0" step="any" value="100"></div><div class="field"><label for="fxFrom">From</label><select id="fxFrom"><option value="EUR" selected>EUR · Euro</option><option value="RON">RON · Romanian leu</option><option value="USD">USD · US dollar</option></select></div><button class="btn small swap-btn" id="fxSwap" aria-label="Swap currencies">⇄</button><div class="field"><label for="fxTo">To</label><select id="fxTo"><option value="EUR">EUR · Euro</option><option value="RON" selected>RON · Romanian leu</option><option value="USD">USD · US dollar</option></select></div></div>
+            <div class="fx-output"><span id="fxResult">534.88 RON</span><small id="fxRateNote">Loading reference rates…</small></div>
+            <div class="tool-actions"><button class="btn small" id="refreshRates">Refresh exchange rates ↻</button><span class="rate-status" id="rateStatus">Checking live rates…</span></div>
+            <p class="note">Reference exchange rates are informational, not bank or card-provider buy/sell rates. Your bank may apply a spread or fees.</p>
+          </div>
+          <div class="card currency-side">
+            <div class="card-kicker">REFERENCE RATES</div><h3>Quick exchange view</h3>
+            <div class="rate-line"><span>1 EUR</span><strong id="rateEurRon">— RON</strong></div>
+            <div class="rate-line"><span>1 EUR</span><strong id="rateEurUsd">— USD</strong></div>
+            <div class="rate-line"><span>1 RON</span><strong id="rateRonEur">— EUR</strong></div>
+            <div class="rate-line"><span>1 USD</span><strong id="rateUsdRon">— RON</strong></div>
+            <p class="note" id="rateDate">Rates are refreshed from Frankfurter when available.</p>
+          </div>
+        </div>
+
+        <section class="section compare-panel">
+          <div class="section-head"><div><div class="section-kicker">TECHLAB PERFORMANCE INDEX</div><h2>Compare parts. Find the right value.</h2><p class="section-desc">Rank CPUs, graphics cards, memory and SSDs by category. Compare their benchmark/spec performance with current Romanian price snapshots.</p></div><div class="price-currency-pill">Prices in <strong id="compareCurrencyLabel">EUR</strong></div></div>
+          <div class="compare-toolbar">
+            <div class="compare-tabs" id="compareFilters" aria-label="Component category">
+              <button class="compare-tab active" data-compare-filter="GPU">Graphics cards</button>
+              <button class="compare-tab" data-compare-filter="CPU">Processors</button>
+              <button class="compare-tab" data-compare-filter="RAM">Memory</button>
+              <button class="compare-tab" data-compare-filter="Storage">SSD drives</button>
+            </div>
+            <div class="compare-search-sort"><input class="search-input" id="compareSearch" type="search" placeholder="Search a model…" aria-label="Search comparison parts"><select class="search-input" id="compareSort" aria-label="Sort comparison"><option value="performance">Best performance first</option><option value="value">Best value score first</option><option value="price">Lowest price first</option></select></div>
+          </div>
+          <div class="compare-table-wrap"><table class="comparison-table"><thead><tr><th>Rank</th><th>Component</th><th>Performance / specification</th><th>Reference price</th><th>Value index</th><th>Build</th></tr></thead><tbody id="compareRows"></tbody></table></div>
+          <div class="empty-state" id="compareEmpty">No matching parts. Try a different search.</div>
+          <div class="compare-footnote">
+            <div class="compare-note"><strong>How the rankings work</strong><br>CPU: 1080p gaming index. GPU: 1440p Ultra native raster index. RAM: transfer rate (MT/s), capacity and CAS latency. SSD: manufacturer-listed sequential read speed. These are separate category measures, not scores directly comparable across different component types.</div>
+            <div class="compare-note"><strong>How the value index works</strong><br>Value is a simple within-category performance-per-price estimate, normalized to 100 for the strongest ratio in the displayed category. It is not a guarantee of real-world value. Platform costs, power use, VRAM, compatibility, warranty and workload also matter.</div>
+          </div>
+          <div class="price-disclaimer"><strong>Price accuracy:</strong> The prices below are individual Romanian retailer listing snapshots checked on 16 Dec 2026, not live feeds. Some models have no verified local price and show “Check retailer”. Prices and stock can change; confirm the exact product, condition, seller and warranty before relying on a listing.</div>
+          <div class="compare-source-links"><a href="https://www.tomshardware.com/reviews/gpu-hierarchy,4388.html" target="_blank" rel="noopener">Tom’s Hardware · GPU hierarchy ↗</a><a href="https://www.tomshardware.com/reviews/cpu-hierarchy,4312.html" target="_blank" rel="noopener">Tom’s Hardware · CPU hierarchy ↗</a><a href="https://www.pcgarage.ro/placi-video/" target="_blank" rel="noopener">PC Garage · Graphics cards ↗</a><a href="https://www.pcgarage.ro/procesoare/" target="_blank" rel="noopener">PC Garage · CPUs ↗</a><a href="https://www.pcgarage.ro/memorii/" target="_blank" rel="noopener">PC Garage · RAM ↗</a><a href="https://www.pcgarage.ro/ssd/" target="_blank" rel="noopener">PC Garage · SSDs ↗</a></div>
+        </section>
+
+        <section class="section price-section">
+          <div class="section-head"><div><div class="section-kicker">Component price guide</div><h2>Hardware price references</h2><p class="section-desc">Search the catalogue, filter by component type, sort by price, or add a reference amount to your build budget.</p></div><div class="price-currency-pill">Prices shown in <strong id="priceCurrencyLabel">EUR</strong></div></div>
+          <div class="toolbar"><div class="filter-row" id="priceFilters"><button class="filter-btn active" data-price-filter="all">All parts</button><button class="filter-btn" data-price-filter="CPU">CPU</button><button class="filter-btn" data-price-filter="GPU">GPU</button><button class="filter-btn" data-price-filter="RAM">RAM</button><button class="filter-btn" data-price-filter="Storage">SSD</button><button class="filter-btn" data-price-filter="Motherboard">Motherboards</button><button class="filter-btn" data-price-filter="PSU">Power supplies</button></div><div class="price-search-sort"><div class="search-wrap"><span class="search-icon">⌕</span><input class="search-input" id="priceSearch" type="search" placeholder="Search a model or part…" aria-label="Search component prices"></div><select id="priceSort" class="search-input" aria-label="Sort prices"><option value="price-asc">Lowest price first</option><option value="price-desc">Highest price first</option><option value="name">Name A–Z</option></select></div></div>
+          <div class="price-grid" id="priceGrid"></div>
+          <div class="empty-state" id="priceEmpty">No components match your search. Try another model or category.</div>
+          <div class="price-disclaimer"><strong>Important:</strong> These are reference snapshots, not guaranteed live shop quotes. Some are lowest in-stock store prices, while the PCbro figures are marketplace listing statistics and may include used parts. Always open the source and verify the exact model, condition, seller, stock, delivery cost and warranty before buying.</div>
+          <div class="source-row"><span>Price sources:</span><a href="https://configuratiepc.ro/cele-mai-ieftine-componente-pc/" target="_blank" rel="noopener">ConfigurațiePC · lowest in-stock snapshots</a><a href="https://pcbro.ro/preturi-componente-pc" target="_blank" rel="noopener">PCbro · active marketplace listings</a></div>
+        </section>
+        <section class="section"><div class="feature-band"><div><h3>Found a component you like?</h3><p>Add its reference price straight into the PC Build Budget calculator and see the total.</p></div><button class="btn primary" data-route="tools" data-open-tool="budget">Open build calculator ↗</button></div></section>
       </div>
     </section>
 
@@ -389,7 +541,7 @@
     </section>
   </main>
 
-  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="#home"><span class="brand-mark">T</span><span>TechLab</span></a><div style="margin-top:8px">Practical technology. Built one step at a time.</div></div><div class="footer-links"><button data-route="tools">Tools</button><button data-route="guides">Guides</button><button data-route="explore">Explore</button><button id="backTop">Back to top ↑</button></div><div>© <span id="yearNow">2026</span> TechLab · Free browser tools</div></div></footer>
+  <footer class="footer"><div class="wrap footer-inner"><div><a class="brand" href="#home"><span class="brand-mark">T</span><span>TechLab</span></a><div style="margin-top:8px">Practical technology. Built one step at a time.</div></div><div class="footer-links"><button data-route="tools">Tools</button><button data-route="prices">Prices</button><button data-route="guides">Guides</button><button data-route="explore">Explore</button><button id="backTop">Back to top ↑</button></div><div>© <span id="yearNow">2026</span> TechLab · Free browser tools</div></div></footer>
 
   <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal"><button class="modal-close" id="modalClose" aria-label="Close dialog">×</button><div class="eyebrow" id="modalKicker">TECHLAB GUIDE</div><h2 id="modalTitle">Guide title</h2><div id="modalBody"></div></div></div>
 
@@ -397,8 +549,18 @@
     (() => {
       const $ = (s, root=document) => root.querySelector(s);
       const $$ = (s, root=document) => [...root.querySelectorAll(s)];
-      const money = n => `${Math.round(n).toLocaleString('en-US')} RON`;
-      const views = ['home','tools','guides','explore'];
+      const money = n => formatCurrency(n);
+      const currencyNames = {RON:'RON',EUR:'EUR',USD:'USD'};
+      const fxRates = {RON:1,EUR:1/5.34878,USD:1.06658/5.34878};
+      let fxDate = '2026-12-16';
+      let fxLive = false;
+      let selectedCurrency = 'EUR';
+      function formatCurrency(ronAmount) {
+        const value = Number(ronAmount || 0) * (fxRates[selectedCurrency] || 1);
+        return new Intl.NumberFormat('ro-RO',{style:'currency',currency:selectedCurrency,maximumFractionDigits:selectedCurrency==='RON'?0:2}).format(value);
+      }
+      function viewsList() { return ['home','tools','prices','guides','explore']; }
+      const views = viewsList();
       const navLinks = $$('.nav-link');
       const navMenu = $('#navLinks');
 
@@ -411,6 +573,7 @@
         if (updateHash && location.hash !== '#'+route) history.pushState({route}, '', '#'+route);
         window.scrollTo({top:0, behavior:'smooth'});
         if (route === 'tools') updateBudget();
+        if (route === 'prices') renderPrices();
       }
       function routeFromHash() { const target = location.hash.replace('#','') || 'home'; routeTo(views.includes(target) ? target : 'home', false); }
       document.addEventListener('click', e => {
@@ -441,12 +604,15 @@
         if (name === 'budget') updateBudget();
         if (name === 'storage') updateStorage();
         if (name === 'power') updatePower();
+        if (name === 'compat') checkCompatibility();
       }
       $$('.tab[data-tool-tab]').forEach(tab => tab.addEventListener('click', () => activateTool(tab.dataset.toolTab)));
 
       // Budget calculator
       const budgetIds = ['cpuCost','gpuCost','boardCost','ramCost','storageCost','psuCost','caseCost','otherCost'];
-      function valueOf(id) { const n = Number($('#'+id).value); return Number.isFinite(n) && n > 0 ? n : 0; }
+      function valueOf(id) { const n = Number($('#'+id).value); return Number.isFinite(n) && n > 0 ? n / (fxRates[selectedCurrency] || 1) : 0; }
+      function displayedAmount(ronAmount) { return ronAmount * (fxRates[selectedCurrency] || 1); }
+      function refreshBudgetCurrencyLabels() { $$('.budget-currency').forEach(el => el.textContent = selectedCurrency); }
       function updateBudget() {
         const total = budgetIds.reduce((sum,id) => sum + valueOf(id),0);
         const limit = valueOf('budgetLimit');
@@ -457,10 +623,22 @@
       }
       budgetIds.concat(['budgetLimit']).forEach(id => $('#'+id).addEventListener('input', updateBudget));
       const budgetDefaults = {cpuCost:900,gpuCost:1800,boardCost:550,ramCost:300,storageCost:250,psuCost:350,caseCost:300,otherCost:0,budgetLimit:5000};
-      $('#resetBudget').addEventListener('click', () => { Object.entries(budgetDefaults).forEach(([id,val]) => $('#'+id).value = val); updateBudget(); });
+      $('#resetBudget').addEventListener('click', () => { Object.entries(budgetDefaults).forEach(([id,val]) => $('#'+id).value = displayedAmount(val)); updateBudget(); });
+      const buildStorageKey = 'techlab.savedBuild.v1';
+      $('#saveBudget').addEventListener('click',()=>{
+        const data = Object.fromEntries([...budgetIds,'budgetLimit'].map(id=>[id,valueOf(id)]));
+        try { localStorage.setItem(buildStorageKey,JSON.stringify(data)); $('#budgetSaveStatus').textContent='Build saved locally on this device.'; }
+        catch { $('#budgetSaveStatus').textContent='Could not save in this browser. You can still export the CSV.'; }
+      });
+      $('#loadBudget').addEventListener('click',()=>{
+        try { const data=JSON.parse(localStorage.getItem(buildStorageKey)||'null'); if(!data) { $('#budgetSaveStatus').textContent='No saved build was found in this browser yet.'; return; }
+          Object.entries(budgetDefaults).forEach(([id,def])=>$('#'+id).value=displayedAmount(Number.isFinite(Number(data[id]))?Number(data[id]):def));
+          updateBudget(); $('#budgetSaveStatus').textContent='Saved build loaded from this device.';
+        } catch { $('#budgetSaveStatus').textContent='Could not read the saved build in this browser.'; }
+      });
       $('#exportBudget').addEventListener('click', () => {
         const labels = ['CPU','GPU','Motherboard','RAM','Storage','Power supply','Case / cooling','Other'];
-        const rows = [['Component','Price (RON)'], ...budgetIds.map((id,i)=>[labels[i],valueOf(id)]), ['TOTAL',budgetIds.reduce((s,id)=>s+valueOf(id),0)]];
+        const rows = [['Component',`Price (${selectedCurrency})`], ...budgetIds.map((id,i)=>[labels[i],displayedAmount(valueOf(id)).toFixed(2)]), ['TOTAL',displayedAmount(budgetIds.reduce((s,id)=>s+valueOf(id),0)).toFixed(2)]];
         const csv = rows.map(row=>row.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');
         const blob = new Blob([csv],{type:'text/csv;charset=utf-8'}); const url = URL.createObjectURL(blob);
         const a = document.createElement('a'); a.href=url; a.download='techlab-pc-build-budget.csv'; a.click(); URL.revokeObjectURL(url);
@@ -490,7 +668,273 @@
       }
       ['cpuWatts','gpuWatts','otherWatts'].forEach(id => $('#'+id).addEventListener('input',updatePower));
       $('#resetPower').addEventListener('click',()=>{ $('#cpuWatts').value=100; $('#gpuWatts').value=220; $('#otherWatts').value=75; updatePower(); });
-      updateBudget(); updateStorage(); updatePower();
+
+      // Basic first-pass compatibility checker. It cannot replace manufacturer compatibility lists.
+      function checkCompatibility() {
+        const socketOK = $('#cpuSocket').value === $('#boardSocket').value;
+        const memoryOK = $('#ramGeneration').value === $('#boardMemory').value;
+        const psu = Math.max(0,Number($('#compatPsu').value)||0);
+        const load = Math.max(0,Number($('#compatLoad').value)||0);
+        const powerOK = psu >= load * 1.25;
+        const parts=[];
+        parts.push(socketOK?'CPU and motherboard sockets match.':'CPU and motherboard sockets do not match.');
+        parts.push(memoryOK?'RAM generation matches the motherboard.':'RAM generation does not match the motherboard.');
+        parts.push(powerOK?'PSU capacity provides at least 25% headroom.':'PSU capacity is below the 25% headroom estimate.');
+        const allOK=socketOK&&memoryOK&&powerOK;
+        $('#compatResult').textContent=allOK?'Basic checks passed':'Review compatibility';
+        $('#compatResult').className='result-value '+(allOK?'compat-ok':'compat-warn');
+        $('#compatDetails').textContent=parts.join(' ');
+      }
+      ['cpuSocket','boardSocket','ramGeneration','boardMemory','compatPsu','compatLoad'].forEach(id=>$('#'+id).addEventListener('change',checkCompatibility));
+      $('#checkCompat').addEventListener('click',checkCompatibility);
+      $('#resetCompat').addEventListener('click',()=>{ $('#cpuSocket').value='AM5'; $('#boardSocket').value='AM5'; $('#ramGeneration').value='DDR5'; $('#boardMemory').value='DDR5'; $('#compatPsu').value=650; $('#compatLoad').value=400; checkCompatibility(); });
+
+      // Currency switcher: live Frankfurter reference rates with a dated fallback.
+      const currencySelector=$('#globalCurrency');
+      try { const savedCurrency=localStorage.getItem('techlab.currency'); if(['EUR','RON','USD'].includes(savedCurrency)) selectedCurrency=savedCurrency; } catch {}
+      currencySelector.value=selectedCurrency;
+      refreshBudgetCurrencyLabels();
+      // Budget inputs are displayed in the selected currency; internal calculations stay in RON.
+      [...budgetIds,'budgetLimit'].forEach(id=>{ const el=$('#'+id); if(el) el.value=displayedAmount(Number(el.value)||0); });
+      function setCurrency(code) {
+        if(!['EUR','RON','USD'].includes(code)) return;
+        const previousCurrency=selectedCurrency;
+        if(previousCurrency!==code) {
+          [...budgetIds,'budgetLimit'].forEach(id=>{ const el=$('#'+id); if(el) el.value=(Number(el.value)||0)/(fxRates[previousCurrency]||1)*(fxRates[code]||1); });
+        }
+        selectedCurrency=code;
+        try { localStorage.setItem('techlab.currency',code); } catch {}
+        refreshBudgetCurrencyLabels();
+        $('#priceCurrencyLabel').textContent=code;
+        updateBudget(); renderPrices(); renderComparison(); updateFxConverter();
+      }
+      currencySelector.addEventListener('change',()=>setCurrency(currencySelector.value));
+
+      // Accent theme presets and custom color. The choice is saved only in this browser.
+      const themePreset=$('#themePreset'), customThemeColor=$('#customThemeColor');
+      function applyTheme(name, custom) {
+        let accent='#66a8ff';
+        if(name==='white') accent='#dce6f3';
+        else if(name==='green') accent='#45d49a';
+        else if(name==='custom') accent=custom||'#66a8ff';
+        document.documentElement.style.setProperty('--blue',accent);
+        document.documentElement.style.setProperty('--cyan',`color-mix(in srgb, ${accent} 68%, white)`);
+        document.documentElement.style.setProperty('--violet',`color-mix(in srgb, ${accent} 76%, #a78bfa)`);
+        document.documentElement.style.setProperty('--green',`color-mix(in srgb, ${accent} 65%, #86efac)`);
+        customThemeColor.value=accent;
+        themePreset.value=name;
+        try { localStorage.setItem('techlab.theme',JSON.stringify({name,accent})); } catch {}
+      }
+      try { const savedTheme=JSON.parse(localStorage.getItem('techlab.theme')||'null'); if(savedTheme&&['blue','white','green','custom'].includes(savedTheme.name)) applyTheme(savedTheme.name,savedTheme.accent); else applyTheme('blue'); } catch { applyTheme('blue'); }
+      themePreset.addEventListener('change',()=>applyTheme(themePreset.value,customThemeColor.value));
+      customThemeColor.addEventListener('input',()=>applyTheme('custom',customThemeColor.value));
+      async function refreshExchangeRates() {
+        const status=$('#rateStatus'); status.textContent='Refreshing rates…'; status.className='rate-status';
+        try {
+          const [eurRes,usdRes]=await Promise.all([
+            fetch('https://api.frankfurter.dev/v2/rate/ron/eur',{cache:'no-store'}),
+            fetch('https://api.frankfurter.dev/v2/rate/ron/usd',{cache:'no-store'})
+          ]);
+          if(!eurRes.ok||!usdRes.ok) throw new Error('Rate service unavailable');
+          const [eur,usd]=await Promise.all([eurRes.json(),usdRes.json()]);
+          if(!(eur.rate>0)||!(usd.rate>0)) throw new Error('Invalid rate response');
+          fxRates.RON=1; fxRates.EUR=eur.rate; fxRates.USD=usd.rate;
+          fxDate=eur.date||usd.date||new Date().toISOString().slice(0,10); fxLive=true;
+          status.textContent='Live reference rates loaded'; status.className='rate-status ok';
+        } catch(error) {
+          fxLive=false; status.textContent='Using last reference rates (offline)'; status.className='rate-status warn';
+        }
+        updateFxConverter(); renderPrices(); renderComparison(); updateBudget();
+      }
+      function updateRateSummary() {
+        $('#rateEurRon').textContent=(1/fxRates.EUR).toFixed(4)+' RON';
+        $('#rateEurUsd').textContent=(fxRates.USD/fxRates.EUR).toFixed(4)+' USD';
+        $('#rateRonEur').textContent=fxRates.EUR.toFixed(5)+' EUR';
+        $('#rateUsdRon').textContent=(1/fxRates.USD).toFixed(4)+' RON';
+        $('#rateDate').textContent=(fxLive?'Reference rates dated ':'Fallback reference values dated ')+fxDate+'. Rates are informational, not bank quotes.';
+      }
+      function updateFxConverter() {
+        const amount=Math.max(0,Number($('#fxAmount').value)||0), from=$('#fxFrom').value, to=$('#fxTo').value;
+        const converted=amount*(fxRates[to]||1)/(fxRates[from]||1);
+        const formatted=new Intl.NumberFormat('ro-RO',{style:'currency',currency:to,maximumFractionDigits:2}).format(converted);
+        $('#fxResult').textContent=formatted;
+        const baseToBase=(fxRates[to]||1)/(fxRates[from]||1);
+        $('#fxRateNote').textContent=`1 ${from} = ${baseToBase.toFixed(5)} ${to} · ${fxLive?'live reference rate':'fallback reference rate'}`;
+        updateRateSummary();
+      }
+      ['fxAmount','fxFrom','fxTo'].forEach(id=>$('#'+id).addEventListener('input',updateFxConverter));
+      $('#fxSwap').addEventListener('click',()=>{const a=$('#fxFrom'),b=$('#fxTo'),v=a.value;a.value=b.value;b.value=v;updateFxConverter();});
+      $('#refreshRates').addEventListener('click',refreshExchangeRates);
+
+      // Indicative Romanian component price snapshots. Base prices are kept in RON.
+      // ConfiguratiePC is a lowest-in-stock snapshot (source page updated 03 Dec 2026).
+      // PCbro figures are marketplace listing minima/medians; condition and exact offers vary.
+      const priceSources={store:{label:'Store-price snapshot · 03 Dec 2026',url:'https://configuratiepc.ro/cele-mai-ieftine-componente-pc/'},market:{label:'Marketplace listing snapshot · 16 Dec 2026',url:'https://pcbro.ro/preturi-componente-pc'}};
+      const componentPrices=[
+        {name:'AMD Ryzen 3 4100',category:'CPU',ron:361,source:'store',detail:'AM4 · entry-level price reference'},
+        {name:'AMD Ryzen 5 3600',category:'CPU',ron:405,source:'store',detail:'AM4 · 6 cores / 12 threads'},
+        {name:'AMD Ryzen 5 5500',category:'CPU',ron:521,source:'store',detail:'AM4 · entry gaming / everyday builds'},
+        {name:'AMD Ryzen 5 5500F',category:'CPU',ron:530,source:'store',detail:'AM4 · discrete graphics required'},
+        {name:'Intel Core i3-12100F',category:'CPU',ron:559,source:'store',detail:'LGA1700 · discrete graphics required'},
+        {name:'Intel Core i3-14100F',category:'CPU',ron:584,source:'store',detail:'LGA1700 · discrete graphics required'},
+        {name:'AMD Ryzen 5 8400F',category:'CPU',ron:594,source:'store',detail:'AM5 · DDR5 platform'},
+        {name:'AMD Ryzen 5 5600',category:'CPU',ron:599,source:'market',detail:'One active marketplace offer in the source snapshot'},
+        {name:'AMD Ryzen 5 7600',category:'CPU',ron:550,source:'market',detail:'One active marketplace offer in the source snapshot; verify carefully'},
+        {name:'AMD Ryzen 7 5700X3D',category:'CPU',ron:2450,source:'market',detail:'One active marketplace offer in the source snapshot'},
+        {name:'AMD Radeon RX 6600',category:'GPU',ron:850,source:'market',detail:'One active marketplace offer in the source snapshot'},
+        {name:'NVIDIA GeForce GTX 1660 Super',category:'GPU',ron:899,source:'market',detail:'One active marketplace offer in the source snapshot'},
+        {name:'NVIDIA GeForce RTX 2060',category:'GPU',ron:850,source:'market',detail:'Marketplace median · 2 offers'},
+        {name:'Intel Arc B570',category:'GPU',ron:1820,source:'store',detail:'Lowest in-stock price snapshot'},
+        {name:'Intel Arc B580',category:'GPU',ron:1950,source:'store',detail:'Lowest in-stock price snapshot'},
+        {name:'AMD Radeon RX 7600',category:'GPU',ron:2100,source:'store',detail:'Lowest in-stock price snapshot'},
+        {name:'AMD Radeon RX 7700 XT',category:'GPU',ron:1900,source:'market',detail:'One active marketplace offer in the source snapshot'},
+        {name:'NVIDIA GeForce RTX 4060',category:'GPU',ron:1700,source:'market',detail:'One active marketplace offer in the source snapshot'},
+        {name:'NVIDIA GeForce RTX 5050',category:'GPU',ron:2300,source:'store',detail:'Lowest in-stock price snapshot'},
+        {name:'AMD Radeon RX 9060',category:'GPU',ron:2500,source:'store',detail:'Lowest in-stock price snapshot'},
+        {name:'DDR4 8 GB memory',category:'RAM',ron:385,source:'store',detail:'Lowest price by memory category'},
+        {name:'DDR4 16 GB memory',category:'RAM',ron:686,source:'store',detail:'Lowest price by memory category'},
+        {name:'DDR4 32 GB memory',category:'RAM',ron:1417,source:'store',detail:'Lowest price by memory category'},
+        {name:'DDR5 16 GB memory',category:'RAM',ron:1268,source:'store',detail:'Lowest price by memory category'},
+        {name:'DDR5 32 GB memory',category:'RAM',ron:2700,source:'store',detail:'Lowest price by memory category'},
+        {name:'DDR5 64 GB memory',category:'RAM',ron:6244,source:'store',detail:'Lowest price by memory category'},
+        {name:'SSD 256 GB',category:'Storage',ron:210,source:'store',detail:'Lowest price by storage capacity'},
+        {name:'SSD 512 GB',category:'Storage',ron:377,source:'store',detail:'Lowest price by storage capacity'},
+        {name:'SSD 1 TB',category:'Storage',ron:695,source:'store',detail:'Lowest price by storage capacity'},
+        {name:'SSD 2 TB',category:'Storage',ron:1284,source:'store',detail:'Lowest price by storage capacity'},
+        {name:'SSD 4 TB',category:'Storage',ron:2653,source:'store',detail:'Lowest price by storage capacity'},
+        {name:'M.2 NVMe SSD 1 TB',category:'Storage',ron:200,source:'market',detail:'Marketplace median · 17 offers'},
+        {name:'M.2 NVMe SSD 2 TB',category:'Storage',ron:990,source:'market',detail:'Marketplace median · 11 offers'},
+        {name:'B550 AM4 motherboard',category:'Motherboard',ron:1250,source:'market',detail:'One active marketplace offer'},
+        {name:'B650 AM5 motherboard',category:'Motherboard',ron:1200,source:'market',detail:'One active marketplace offer'},
+        {name:'B760 LGA1700 motherboard',category:'Motherboard',ron:600,source:'market',detail:'Marketplace median · 3 offers'},
+        {name:'650 W 80 PLUS PSU',category:'PSU',ron:225,source:'market',detail:'Marketplace median · 7 offers'},
+        {name:'750 W 80 PLUS Gold PSU',category:'PSU',ron:195,source:'market',detail:'Marketplace median · 4 offers'},
+        {name:'850 W 80 PLUS Gold PSU',category:'PSU',ron:450,source:'market',detail:'Marketplace median · 3 offers'}
+      ];
+      // Category rankings use independent metrics: CPU 1080p gaming index, GPU
+      // 1440p Ultra native raster index, RAM data rate/capacity, SSD sequential read.
+      // Price snapshots are individual Romanian PC Garage listings checked 16 Dec 2026.
+      const comparisonParts = [
+        // GPUs: 1440p Ultra native raster index, RTX 5090 = 100 (Tom's Hardware, Nov 2026).
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5090',score:100,perf:'100.0 index',spec:'32 GB GDDR7 · flagship',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5080',score:76.7,perf:'76.7 index',spec:'16 GB GDDR7',price:11499.99,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 7900 XTX',score:73.1,perf:'73.1 index',spec:'24 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5070 Ti',score:69.8,perf:'69.8 index',spec:'16 GB GDDR7',price:7699.99,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 9070 XT',score:69.7,perf:'69.7 index',spec:'16 GB GDDR6',price:4999.99,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 7900 XT',score:64.6,perf:'64.6 index',spec:'20 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 4070 Ti Super',score:62.1,perf:'62.1 index',spec:'16 GB GDDR6X',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 9070',score:62.1,perf:'62.1 index',spec:'16 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5070',score:57.6,perf:'57.6 index',spec:'12 GB GDDR7',price:5299.99,url:'https://www.pcgarage.ro/placi-video/filtre/model-model-geforce-rtx-5070/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 7800 XT',score:50.7,perf:'50.7 index',spec:'16 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5060 Ti 16GB',score:43.9,perf:'43.9 index',spec:'16 GB GDDR7',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 7700 XT',score:43.4,perf:'43.4 index',spec:'12 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5060 Ti 8GB',score:41,perf:'41.0 index',spec:'8 GB GDDR7',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 9060 XT 16GB',score:40.2,perf:'40.2 index',spec:'16 GB GDDR6',price:4099.99,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 5060',score:35.8,perf:'35.8 index',spec:'8 GB GDDR7',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 4060',score:28.4,perf:'28.4 index',spec:'8 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'AMD',name:'Radeon RX 7600',score:27.2,perf:'27.2 index',spec:'8 GB GDDR6',price:2099.99,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'Intel',name:'Arc B580',score:30.3,perf:'30.3 index',spec:'12 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'Intel',name:'Arc B570',score:26.5,perf:'26.5 index',spec:'10 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        {cat:'GPU',maker:'NVIDIA',name:'GeForce RTX 3060 12GB',score:25,perf:'25.0 index',spec:'12 GB GDDR6',price:null,url:'https://www.pcgarage.ro/placi-video/',field:'gpuCost'},
+        // CPUs: 1080p gaming score, Ryzen 7 9850X3D = 100 (Tom's Hardware, Dec 2026).
+        {cat:'CPU',maker:'AMD',name:'Ryzen 7 9850X3D',score:100,perf:'100.0 index',spec:'8 cores / 16 threads · AM5',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 7 9800X3D',score:97,perf:'97.0 index',spec:'8 cores / 16 threads · AM5',price:2324.99,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 9 9950X3D',score:95.7,perf:'95.7 index',spec:'16 cores / 32 threads · AM5',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 7 7800X3D',score:85.6,perf:'85.6 index',spec:'8 cores / 16 threads · AM5',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core i9-14900K',score:78.2,perf:'78.2 index',spec:'24 cores / 32 threads · LGA1700',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core Ultra 7 270K Plus',score:77.5,perf:'77.5 index',spec:'24 cores / 24 threads · LGA1851',price:1794.89,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 9 9950X',score:76.9,perf:'76.9 index',spec:'16 cores / 32 threads · AM5',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core i7-14700K',score:76.4,perf:'76.4 index',spec:'20 cores / 28 threads · LGA1700',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core Ultra 5 250K Plus',score:73.3,perf:'73.3 index',spec:'18 cores / 18 threads · LGA1851',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core i5-14600K',score:72.8,perf:'72.8 index',spec:'14 cores / 20 threads · LGA1700',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 5 9600X',score:72.6,perf:'72.6 index',spec:'6 cores / 12 threads · AM5',price:1034.99,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core Ultra 9 285K',score:71.8,perf:'71.8 index',spec:'24 cores / 24 threads · LGA1851',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 7 7700X',score:70.6,perf:'70.6 index',spec:'8 cores / 16 threads · AM5',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'Intel',name:'Core Ultra 7 265K',score:70.3,perf:'70.3 index',spec:'20 cores / 20 threads · LGA1851',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        {cat:'CPU',maker:'AMD',name:'Ryzen 5 7600X',score:67.3,perf:'67.3 index',spec:'6 cores / 12 threads · AM5',price:null,url:'https://www.pcgarage.ro/procesoare/',field:'cpuCost'},
+        // RAM: data rate in MT/s; memory kits are specific examples, not universal module rankings.
+        {cat:'RAM',maker:'Kingston',name:'FURY Beast 32GB DDR5-6000 CL30',score:6000,perf:'6000 MT/s · CL30',spec:'32 GB · dual-channel kit',capacity:32,price:3599.99,url:'https://www.pcgarage.ro/memorii/filtre/general-tip-ddr5/general-capacitate-32-gb/general-latenta-cas-30/stoc/',field:'ramCost'},
+        {cat:'RAM',maker:'Patriot',name:'Viper Venom 32GB DDR5-6000 CL36',score:6000,perf:'6000 MT/s · CL36',spec:'32 GB · dual-channel kit',capacity:32,price:2749.99,url:'https://www.pcgarage.ro/memorii/filtre/general-capacitate-32-gb/',field:'ramCost'},
+        {cat:'RAM',maker:'ADATA',name:'XPG Gammix D35 32GB DDR4-3200 CL16',score:3200,perf:'3200 MT/s · CL16',spec:'32 GB · dual-channel kit',capacity:32,price:1499.99,url:'https://www.pcgarage.ro/memorii/filtre/general-capacitate-32-gb/',field:'ramCost'},
+        {cat:'RAM',maker:'Lexar',name:'THOR 16GB DDR5-6000 CL38',score:6000,perf:'6000 MT/s · CL38',spec:'16 GB · dual-channel kit',capacity:16,price:1649.99,url:'https://www.pcgarage.ro/memorii/',field:'ramCost'},
+        // SSD performance here is manufacturer-listed sequential read, not a full mixed-workload benchmark.
+        {cat:'Storage',maker:'Samsung',name:'990 PRO 1TB NVMe',score:7450,perf:'Up to 7450 MB/s read',spec:'1 TB · PCIe 4.0 x4',price:1399.99,url:'https://www.pcgarage.ro/ssd/',field:'storageCost'},
+        {cat:'Storage',maker:'Kingston',name:'NV3 1TB NVMe',score:6000,perf:'Up to 6000 MB/s read',spec:'1 TB · PCIe 4.0 x4',price:799.99,url:'https://www.pcgarage.ro/ssd/',field:'storageCost'},
+        {cat:'Storage',maker:'WD / SanDisk',name:'Green SN3000 1TB NVMe',score:5000,perf:'Up to 5000 MB/s read',spec:'1 TB · PCIe 4.0 x4',price:769.99,url:'https://www.pcgarage.ro/ssd/',field:'storageCost'}
+      ];
+      let activeCompareFilter='GPU';
+      function compareValueMetric(item) {
+        if(!(item.price>0)) return 0;
+        if(item.cat==='RAM') return item.score*(item.capacity||1)/item.price;
+        return item.score/item.price;
+      }
+      function renderComparison() {
+        const body=$('#compareRows'); if(!body) return;
+        const search=($('#compareSearch').value||'').trim().toLowerCase();
+        const sort=$('#compareSort').value;
+        const all=comparisonParts.filter(p=>p.cat===activeCompareFilter);
+        const performanceOrder=[...all].sort((a,b)=>b.score-a.score);
+        const ranks=new Map(performanceOrder.map((p,i)=>[p,i+1]));
+        const maxScore=Math.max(1,...all.map(p=>p.score));
+        const maxRatio=Math.max(0,...all.map(compareValueMetric));
+        let rows=all.filter(p=>(`${p.name} ${p.maker} ${p.spec}`).toLowerCase().includes(search));
+        if(sort==='value') rows.sort((a,b)=>compareValueMetric(b)-compareValueMetric(a)||b.score-a.score);
+        else if(sort==='price') rows.sort((a,b)=>(a.price??Infinity)-(b.price??Infinity)||b.score-a.score);
+        else rows.sort((a,b)=>b.score-a.score);
+        body.innerHTML=rows.map(item=>{
+          const idx=comparisonParts.indexOf(item), rank=ranks.get(item), pct=Math.max(2,item.score/maxScore*100);
+          const ratio=compareValueMetric(item), valueScore=ratio&&maxRatio?Math.round(ratio/maxRatio*100):null;
+          const price=item.price?`<span class="compare-price">${formatCurrency(item.price)}</span><small class="price-base">${item.price.toLocaleString('ro-RO')} RON · snapshot</small>`:`<a class="price-source" href="${item.url}" target="_blank" rel="noopener">Check retailer ↗</a>`;
+          const value=valueScore===null?'—':`<span class="compare-value">${valueScore}/100</span><small class="price-base">within category</small>`;
+          const button=item.price?`<button class="btn small" data-compare-add="${idx}">Add +</button>`:`<button class="btn small" disabled title="No verified price snapshot for this model">No price</button>`;
+          return `<tr><td><span class="compare-rank">${rank}</span></td><td><span class="compare-part-name">${item.name}</span><span class="compare-maker">${item.maker} · ${item.cat==='Storage'?'SSD':item.cat}</span></td><td><div class="compare-stat"><strong>${item.perf}</strong><small>${item.spec}</small><div class="compare-track"><span style="width:${pct.toFixed(1)}%"></span></div></div></td><td>${price}</td><td>${value}</td><td class="compare-action">${button}</td></tr>`;
+        }).join('');
+        $('#compareEmpty').style.display=rows.length?'none':'block';
+        $('#compareCurrencyLabel').textContent=selectedCurrency;
+      }
+      $$('#compareFilters [data-compare-filter]').forEach(button=>button.addEventListener('click',()=>{
+        activeCompareFilter=button.dataset.compareFilter;
+        $$('#compareFilters .compare-tab').forEach(b=>b.classList.toggle('active',b===button));
+        renderComparison();
+      }));
+      $('#compareSearch').addEventListener('input',renderComparison);
+      $('#compareSort').addEventListener('change',renderComparison);
+      $('#compareRows').addEventListener('click',event=>{
+        const button=event.target.closest('[data-compare-add]'); if(!button) return;
+        const item=comparisonParts[Number(button.dataset.compareAdd)]; if(!item||!(item.price>0)) return;
+        $('#'+item.field).value=item.price; updateBudget(); routeTo('tools'); activateTool('budget');
+        $('#budgetSaveStatus').textContent=`${item.name} reference price added. Verify the current retailer offer before buying.`;
+      });
+
+      let activePriceFilter='all';
+      function renderPrices() {
+        const grid=$('#priceGrid'); if(!grid) return;
+        const term=($('#priceSearch')?.value||'').trim().toLowerCase();
+        const sort=$('#priceSort')?.value||'price-asc';
+        let rows=componentPrices.filter(item=>(activePriceFilter==='all'||item.category===activePriceFilter)&&(`${item.name} ${item.category} ${item.detail}`).toLowerCase().includes(term));
+        if(sort==='price-asc') rows.sort((a,b)=>a.ron-b.ron);
+        else if(sort==='price-desc') rows.sort((a,b)=>b.ron-a.ron);
+        else rows.sort((a,b)=>a.name.localeCompare(b.name));
+        grid.innerHTML=rows.map(item=>{
+          const source=priceSources[item.source];
+          const field={CPU:'cpuCost',GPU:'gpuCost',Motherboard:'boardCost',RAM:'ramCost',Storage:'storageCost',PSU:'psuCost'}[item.category];
+          return `<article class="card price-card"><div class="price-card-top"><span class="price-category">${item.category}</span><span class="price-badge">${item.source==='store'?'Store snapshot':'Marketplace'}</span></div><h3>${item.name}</h3><div class="price-subtitle">${item.detail}</div><div class="price-value">${formatCurrency(item.ron)}</div><div class="price-base">Reference: ${item.ron.toLocaleString('ro-RO')} RON · ${source.label}</div><div class="price-card-foot"><a class="price-source" href="${source.url}" target="_blank" rel="noopener">View source ↗</a><button class="btn small" data-add-price="${item.ron}" data-budget-field="${field}">Add to build +</button></div></article>`;
+        }).join('');
+        $('#priceEmpty').style.display=rows.length?'none':'block';
+        $('#priceCurrencyLabel').textContent=selectedCurrency;
+      }
+      $$('#priceFilters [data-price-filter]').forEach(button=>button.addEventListener('click',()=>{
+        activePriceFilter=button.dataset.priceFilter;
+        $$('#priceFilters .filter-btn').forEach(b=>b.classList.toggle('active',b===button)); renderPrices();
+      }));
+      $('#priceSearch').addEventListener('input',renderPrices); $('#priceSort').addEventListener('change',renderPrices);
+      $('#priceGrid').addEventListener('click',event=>{
+        const button=event.target.closest('[data-add-price]'); if(!button) return;
+        const id=button.dataset.budgetField; $('#'+id).value=button.dataset.addPrice; updateBudget();
+        routeTo('tools'); activateTool('budget'); $('#budgetSaveStatus').textContent='Reference price added. Check the exact offer before buying.';
+      });
+      updateBudget(); updateStorage(); updatePower(); checkCompatibility(); updateFxConverter(); renderPrices(); renderComparison();
+      refreshExchangeRates();
 
       // Search and category filters
       function filterCards(inputId, cardSelector, emptyId, filterFn=()=>true) {
