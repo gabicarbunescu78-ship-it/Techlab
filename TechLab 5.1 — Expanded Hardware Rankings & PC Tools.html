@@ -1,0 +1,2304 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#070b12">
+  <meta name="description" content="TechLab 5.1 — PC build tools, RON/EUR/USD currency converter, approximate Romanian component price estimates, hardware guides and practical tech projects.">
+  <title>TechLab 5.1 — Hardware rankings, price comparison and PC tools</title>
+  <!-- Load Inter font for crisp typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #070b12;
+      --bg-2: #0b111c;
+      --panel: rgba(15, 24, 38, .80);
+      --panel-solid: #0f1826;
+      --panel-2: #101b2a;
+      --line: rgba(152, 187, 220, .14);
+      --line-strong: rgba(49, 229, 220, .35);
+      --text: #edf5ff;
+      --muted: #98abc2;
+      --muted-2: #6b7f99;
+      --accent: #31e5dc;
+      --accent-2: #66a8ff;
+      --accent-3: #9f8cff;
+      --accent-rgb: 49, 229, 220;
+      --accent-2-rgb: 102, 168, 255;
+      --green: #83f0bd;
+      --warn: #ffd18b;
+      --danger: #ff8c9f;
+      --radius: 22px;
+      --shadow: 0 24px 70px rgba(0,0,0,.38);
+      --max: 1200px;
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      color: var(--text);
+      background:
+        radial-gradient(ellipse at 78% 2%, rgba(var(--accent-rgb), .12), transparent 36rem),
+        radial-gradient(ellipse at 4% 36%, rgba(var(--accent-2-rgb), .10), transparent 36rem),
+        radial-gradient(ellipse at 50% 95%, rgba(159, 140, 255, .06), transparent 40rem),
+        var(--bg);
+      font: 15px/1.6 'Inter', ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle animated grid background */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: -1;
+      background-image:
+        linear-gradient(rgba(141, 178, 215, .03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(141, 178, 215, .03) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse at center top, black 25%, transparent 80%);
+      -webkit-mask-image: radial-gradient(ellipse at center top, black 25%, transparent 80%);
+    }
+
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button { cursor: pointer; }
+    .wrap { width: min(var(--max), calc(100% - 40px)); margin: 0 auto; }
+
+    .top-glow {
+      position: absolute;
+      width: 480px;
+      height: 480px;
+      top: 120px;
+      right: 2%;
+      border-radius: 50%;
+      background: rgba(var(--accent-rgb), .09);
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* Header & Navigation */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      border-bottom: 1px solid rgba(151, 185, 220, .10);
+      background: rgba(7, 11, 18, .82);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+    }
+    .nav {
+      min-height: 76px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      font-size: 19px;
+      font-weight: 900;
+      letter-spacing: -.04em;
+      white-space: nowrap;
+    }
+    .brand-mark {
+      width: 36px;
+      height: 36px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #051116;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--accent), var(--accent-2));
+      box-shadow: 0 0 28px rgba(var(--accent-rgb), .28);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border: 1px solid rgba(151, 185, 220, .10);
+      background: rgba(15, 24, 38, .45);
+      border-radius: 999px;
+    }
+    .nav-link {
+      border: 0;
+      color: var(--muted);
+      background: transparent;
+      padding: 9px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      transition: .2s ease;
+    }
+    .nav-link:hover, .nav-link.active {
+      color: var(--text);
+      background: rgba(var(--accent-rgb), .12);
+    }
+    .nav-link.active {
+      box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .28);
+      color: var(--accent);
+    }
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+    .currency-switch {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 8px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      background: rgba(255,255,255,.03);
+    }
+    .currency-switch select {
+      border: 0;
+      color: var(--text);
+      background: #0a1320;
+      border-radius: 8px;
+      padding: 5px 7px;
+      font-size: 11px;
+      font-weight: 800;
+      outline: none;
+      cursor: pointer;
+    }
+    .theme-switch input[type="color"] {
+      width: 22px;
+      height: 22px;
+      padding: 0;
+      border: 0;
+      border-radius: 6px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .mobile-toggle { display: none; }
+
+    /* Buttons */
+    .btn {
+      border: 1px solid var(--line);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      border-radius: 13px;
+      padding: 11px 17px;
+      color: var(--text);
+      background: rgba(255,255,255,.04);
+      font-size: 13px;
+      font-weight: 700;
+      transition: transform .2s, border-color .2s, background .2s, box-shadow .2s;
+      white-space: nowrap;
+    }
+    .btn:hover {
+      transform: translateY(-2px);
+      border-color: rgba(var(--accent-rgb), .45);
+      background: rgba(var(--accent-rgb), .10);
+      box-shadow: 0 8px 24px rgba(0,0,0,.22);
+    }
+    .btn.primary {
+      color: #041316;
+      border-color: transparent;
+      background: linear-gradient(110deg, var(--accent), var(--accent-2));
+      box-shadow: 0 10px 28px rgba(var(--accent-rgb), .18);
+    }
+    .btn.primary:hover {
+      box-shadow: 0 14px 36px rgba(var(--accent-rgb), .32);
+    }
+    .btn.small { padding: 8px 12px; font-size: 12px; border-radius: 10px; }
+    .btn.ghost { background: transparent; }
+
+    /* Views & Transitions */
+    main { min-height: 75vh; }
+    .view { display: none; animation: pageIn .4s ease both; }
+    .view.active { display: block; }
+    @keyframes pageIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Typography */
+    h1, h2, h3, p { margin-top: 0; }
+    h1 {
+      max-width: 680px;
+      margin: 18px 0 18px;
+      font-size: clamp(40px, 6vw, 72px);
+      line-height: 1.03;
+      letter-spacing: -.05em;
+      font-weight: 900;
+    }
+    h2 {
+      margin: 8px 0 0;
+      font-size: clamp(28px, 3.8vw, 42px);
+      line-height: 1.12;
+      letter-spacing: -.04em;
+      font-weight: 800;
+    }
+    .gradient-text {
+      background: linear-gradient(100deg, #e5fbff 4%, var(--accent) 46%, var(--accent-3) 100%);
+      color: transparent;
+      -webkit-background-clip: text;
+      background-clip: text;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: .16em;
+      font-weight: 800;
+      font-size: 11px;
+    }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 0 4px rgba(131,240,189,.12), 0 0 14px var(--green);
+    }
+
+    /* Hero */
+    .hero {
+      position: relative;
+      padding: 74px 0 36px;
+      display: grid;
+      grid-template-columns: 1.05fr .95fr;
+      align-items: center;
+      gap: 48px;
+    }
+    .hero-copy {
+      max-width: 530px;
+      color: #a8b9ce;
+      font-size: 16px;
+      line-height: 1.72;
+    }
+    .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 28px; }
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 22px;
+      margin-top: 28px;
+      color: var(--muted-2);
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 7px; }
+    .hero-meta b { color: var(--text); font-weight: 800; }
+
+    /* Interactive System Overview Dashboard */
+    .dashboard-shell { position: relative; perspective: 1000px; }
+    .dashboard {
+      position: relative;
+      padding: 24px;
+      border-radius: 26px;
+      border: 1px solid rgba(137, 190, 224, .22);
+      background: linear-gradient(145deg, rgba(19, 35, 52, .94), rgba(8, 15, 25, .94));
+      box-shadow: var(--shadow), 0 0 65px rgba(var(--accent-rgb), .08);
+      transform: rotateY(-5deg) rotateX(2deg);
+      animation: floatPanel 6.5s ease-in-out infinite;
+      overflow: hidden;
+    }
+    .dashboard::before {
+      content: "";
+      position: absolute;
+      inset: -1px;
+      border-radius: inherit;
+      background: linear-gradient(135deg, rgba(var(--accent-rgb), .20), transparent 36%, rgba(159,140,255,.14));
+      opacity: .85;
+      pointer-events: none;
+    }
+    @keyframes floatPanel {
+      0%, 100% { transform: translateY(0) rotateY(-5deg) rotateX(2deg); }
+      50% { transform: translateY(-9px) rotateY(-3deg) rotateX(1deg); }
+    }
+    .dash-top {
+      position: relative;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      font-size: 10px;
+      color: #a6b9cf;
+      letter-spacing: .12em;
+      font-weight: 800;
+    }
+    .dash-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 10px;
+      border-radius: 99px;
+      border: 1px solid rgba(var(--accent-rgb), .28);
+      background: rgba(var(--accent-rgb), .10);
+      color: var(--accent);
+      font-size: 10px;
+      font-weight: 800;
+      letter-spacing: .06em;
+      transition: .2s;
+    }
+    .dash-toggle:hover { background: rgba(var(--accent-rgb), .18); }
+    .dash-bars { position: relative; display: grid; gap: 18px; margin: 28px 0 24px; }
+    .bar-head {
+      display: flex;
+      justify-content: space-between;
+      color: #e1ecf7;
+      font-size: 12px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+    .bar-head small { color: var(--accent); font-size: 11px; font-weight: 800; }
+    .track { height: 8px; border-radius: 20px; background: #182738; overflow: hidden; }
+    .fill {
+      height: 100%;
+      width: var(--w);
+      border-radius: 20px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      box-shadow: 0 0 16px rgba(var(--accent-rgb), .4);
+      transition: width .65s cubic-bezier(.22, 1, .36, 1);
+    }
+    .dash-specs { position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .spec {
+      padding: 13px;
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      background: rgba(4, 10, 17, .38);
+    }
+    .spec strong { display: block; font-size: 20px; letter-spacing: -.04em; color: var(--text); }
+    .spec span { display: block; margin-top: 3px; color: var(--muted); font-size: 10px; text-transform: uppercase; letter-spacing: .08em; font-weight: 700; }
+    .dash-caption { margin: 14px 0 0; color: var(--muted-2); font-size: 11px; text-align: center; }
+
+    /* Marquee Ticker */
+    .signal {
+      position: relative;
+      overflow: hidden;
+      margin: 28px 0 60px;
+      padding: 15px 0;
+      border-top: 1px solid rgba(var(--accent-rgb), .18);
+      border-bottom: 1px solid rgba(var(--accent-rgb), .18);
+      background: linear-gradient(90deg, rgba(var(--accent-rgb), .03), rgba(var(--accent-2-rgb), .05), rgba(var(--accent-rgb), .03));
+    }
+    .signal::before, .signal::after {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 0;
+      bottom: 0;
+      width: 90px;
+      pointer-events: none;
+    }
+    .signal::before { left: 0; background: linear-gradient(90deg, var(--bg), transparent); }
+    .signal::after { right: 0; background: linear-gradient(270deg, var(--bg), transparent); }
+    .signal-track { display: flex; width: max-content; animation: marquee 32s linear infinite; }
+    .signal:hover .signal-track { animation-play-state: paused; }
+    @keyframes marquee { to { transform: translateX(-50%); } }
+    .signal-group {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      padding-right: 28px;
+      white-space: nowrap;
+      color: #c2d4e6;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    .signal-group i {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 12px var(--accent);
+      display: inline-block;
+    }
+
+    /* Sections & Cards */
+    .section { padding: 20px 0 72px; }
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 26px;
+    }
+    .section-kicker { color: var(--accent); font-size: 11px; letter-spacing: .15em; font-weight: 800; text-transform: uppercase; }
+    .section-desc { max-width: 520px; color: var(--muted); margin: 10px 0 0; font-size: 14px; line-height: 1.65; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 15px; }
+
+    .card {
+      position: relative;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, rgba(17, 29, 44, .88), rgba(10, 17, 28, .88));
+      box-shadow: 0 12px 35px rgba(0,0,0,.15);
+      transition: transform .22s ease, border-color .22s ease, box-shadow .22s ease;
+    }
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(var(--accent-rgb), .38);
+      box-shadow: 0 18px 42px rgba(0,0,0,.28), 0 0 28px rgba(var(--accent-rgb), .06);
+    }
+    .tool-card { padding: 22px; min-height: 210px; display: flex; flex-direction: column; }
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      color: var(--accent);
+      border: 1px solid rgba(var(--accent-rgb), .24);
+      background: rgba(var(--accent-rgb), .09);
+      font-size: 20px;
+    }
+    .card h3 { margin: 16px 0 8px; font-size: 17px; letter-spacing: -.02em; font-weight: 800; }
+    .card p { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.65; }
+    .card-bottom {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 20px;
+    }
+    .tag {
+      color: #a9c1d6;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 5px 9px;
+      border-radius: 99px;
+      background: rgba(150, 180, 215, .08);
+      border: 1px solid rgba(150, 180, 215, .14);
+    }
+    .text-link {
+      border: 0;
+      color: var(--accent);
+      background: transparent;
+      font-size: 12px;
+      font-weight: 800;
+      padding: 5px 0;
+      transition: color .2s;
+    }
+    .text-link:hover { color: #b8ffff; }
+
+    .feature-band {
+      padding: 28px;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      align-items: center;
+      gap: 22px;
+      border-radius: var(--radius);
+      border: 1px solid rgba(var(--accent-2-rgb), .24);
+      background:
+        radial-gradient(circle at 86% 50%, rgba(var(--accent-rgb), .12), transparent 24rem),
+        linear-gradient(110deg, rgba(16, 31, 47, .96), rgba(12, 21, 34, .96));
+    }
+    .feature-band h3 { margin: 0 0 6px; font-size: 21px; letter-spacing: -.03em; }
+    .feature-band p { margin: 0; color: var(--muted); font-size: 13px; max-width: 620px; }
+
+    /* Page Hero */
+    .page-hero { padding: 62px 0 28px; }
+    .page-hero h1 { font-size: clamp(34px, 4.8vw, 54px); margin: 14px 0 12px; }
+    .page-hero p { color: var(--muted); max-width: 680px; font-size: 15px; line-height: 1.65; }
+
+    /* Tabs & Tool Panels */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 16px 0 20px;
+    }
+    .tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      padding: 5px;
+      background: rgba(12, 20, 31, .75);
+      border: 1px solid var(--line);
+      border-radius: 15px;
+    }
+    .tab {
+      border: 0;
+      color: var(--muted);
+      padding: 9px 14px;
+      border-radius: 11px;
+      background: transparent;
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .tab:hover { color: var(--text); }
+    .tab.active {
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .12);
+      box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), .24);
+    }
+
+    .tool-panel { display: none; padding: 26px; }
+    .tool-panel.active { display: block; animation: pageIn .28s ease both; }
+    .tool-panel h3 { margin: 0 0 6px; font-size: 22px; letter-spacing: -.03em; }
+    .tool-panel > p { color: var(--muted); font-size: 13px; margin-bottom: 22px; }
+
+    .form-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { color: #aec0d4; font-size: 11px; font-weight: 700; letter-spacing: .03em; }
+    .field input, .field select, .search-input {
+      min-width: 0;
+      width: 100%;
+      border: 1px solid rgba(151, 185, 220, .18);
+      border-radius: 12px;
+      padding: 11px 13px;
+      color: var(--text);
+      background: #0a1320;
+      outline: none;
+      font-size: 13px;
+      transition: border .2s, box-shadow .2s;
+    }
+    .field input:focus, .field select:focus, .search-input:focus {
+      border-color: rgba(var(--accent-rgb), .65);
+      box-shadow: 0 0 0 3px rgba(var(--accent-rgb), .12);
+    }
+    .field input::placeholder, .search-input::placeholder { color: #5c708a; }
+
+    .result-box {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      margin-top: 22px;
+      padding: 20px 22px;
+      border: 1px solid rgba(var(--accent-rgb), .26);
+      border-radius: 16px;
+      background: linear-gradient(100deg, rgba(var(--accent-rgb), .09), rgba(var(--accent-2-rgb), .06));
+    }
+    .result-label { color: #b2c6da; font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; }
+    .result-value { color: var(--accent); font-size: clamp(26px, 4vw, 38px); font-weight: 900; letter-spacing: -.04em; line-height: 1.1; margin-top: 4px; }
+    .result-note { color: var(--muted); font-size: 12px; margin-top: 5px; }
+    .result-side { text-align: right; color: #c7d6e6; font-size: 12px; font-weight: 600; }
+
+    .progress-bar-wrap {
+      width: 100%;
+      height: 10px;
+      border-radius: 99px;
+      background: #172536;
+      overflow: hidden;
+      margin-top: 14px;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent-2), var(--accent));
+      transition: width .4s ease, background .3s ease;
+    }
+    .progress-bar-fill.over { background: linear-gradient(90deg, #ff9f43, var(--danger)); }
+    .progress-bar-fill.warn { background: linear-gradient(90deg, #feca57, var(--warn)); }
+
+    .tool-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .note { color: var(--muted-2); font-size: 11px; margin-top: 12px; line-height: 1.6; }
+
+    /* Compatibility Verdicts */
+    .compat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 20px; }
+    .compat-card {
+      padding: 16px;
+      border-radius: 14px;
+      border: 1px solid var(--line);
+      background: rgba(5, 11, 20, .48);
+    }
+    .compat-card.ok { border-color: rgba(131, 240, 189, .35); background: rgba(131, 240, 189, .06); }
+    .compat-card.warn { border-color: rgba(255, 209, 139, .35); background: rgba(255, 209, 139, .06); }
+    .compat-card.bad { border-color: rgba(255, 140, 159, .38); background: rgba(255, 140, 159, .07); }
+    .compat-card h4 { margin: 0 0 6px; font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); }
+    .compat-card strong { display: block; font-size: 15px; margin-bottom: 4px; }
+    .compat-card.ok strong { color: var(--green); }
+    .compat-card.warn strong { color: var(--warn); }
+    .compat-card.bad strong { color: var(--danger); }
+    .compat-card p { margin: 0; font-size: 12px; color: var(--muted); }
+
+    /* Prices & Currency Converter */
+    .price-top-grid { display: grid; grid-template-columns: 1.35fr .85fr; gap: 16px; }
+    .currency-card, .currency-side { padding: 24px; }
+    .card-kicker { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; }
+    .currency-card h3, .currency-side h3 { margin: 8px 0 18px; font-size: 20px; letter-spacing: -.03em; }
+    .converter-row { display: grid; grid-template-columns: 1fr 1.1fr auto 1.1fr; gap: 10px; align-items: end; }
+    .swap-btn { height: 42px; min-width: 44px; font-size: 18px; }
+    .fx-output {
+      margin-top: 18px;
+      padding: 16px 18px;
+      border: 1px solid rgba(var(--accent-rgb), .24);
+      border-radius: 14px;
+      background: linear-gradient(100deg, rgba(var(--accent-rgb), .09), rgba(var(--accent-2-rgb), .06));
+    }
+    .fx-output span { display: block; font-size: clamp(26px, 4vw, 36px); font-weight: 900; letter-spacing: -.04em; color: var(--accent); }
+    .fx-output small { color: var(--muted); font-size: 11px; }
+    .rate-status { font-size: 11px; font-weight: 700; color: var(--muted-2); align-self: center; }
+    .rate-status.ok { color: var(--green); }
+    .rate-status.warn { color: var(--warn); }
+    .rate-line {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 13px 0;
+      border-bottom: 1px solid var(--line);
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .rate-line:last-child { border-bottom: 0; }
+    .rate-line strong { color: var(--text); font-size: 15px; font-weight: 800; }
+
+    /* Comparison Table */
+    .compare-panel { padding: 24px; margin-top: 22px; }
+    .compare-toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin: 18px 0 14px;
+    }
+    .compare-tabs { display: flex; flex-wrap: wrap; gap: 7px; }
+    .compare-tab {
+      border: 1px solid var(--line);
+      padding: 8px 14px;
+      border-radius: 999px;
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      font-size: 12px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .compare-tab.active, .compare-tab:hover {
+      color: var(--text);
+      border-color: rgba(var(--accent-rgb), .4);
+      background: rgba(var(--accent-rgb), .12);
+    }
+    .compare-search-sort { display: flex; align-items: center; gap: 9px; flex: 1; justify-content: flex-end; min-width: min(100%, 340px); }
+    .compare-search-sort input { max-width: 240px; }
+    .compare-search-sort select { max-width: 185px; }
+    .compare-table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: rgba(4, 10, 17, .28);
+    }
+    .comparison-table { width: 100%; min-width: 780px; border-collapse: collapse; text-align: left; }
+    .comparison-table th {
+      padding: 13px 14px;
+      color: var(--muted-2);
+      font-size: 10px;
+      letter-spacing: .12em;
+      text-transform: uppercase;
+      font-weight: 800;
+      white-space: nowrap;
+      background: rgba(255,255,255,.03);
+    }
+    .comparison-table td {
+      padding: 14px;
+      border-top: 1px solid var(--line);
+      vertical-align: middle;
+      font-size: 12px;
+    }
+    .comparison-table tbody tr:hover { background: rgba(var(--accent-rgb), .04); }
+    .compare-rank {
+      display: inline-grid;
+      place-items: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 9px;
+      color: var(--accent);
+      background: rgba(var(--accent-rgb), .12);
+      font-weight: 900;
+      font-size: 12px;
+    }
+    .compare-part-name { font-size: 13px; color: var(--text); font-weight: 800; }
+    .compare-maker { display: block; margin-top: 2px; color: var(--muted-2); font-size: 11px; }
+    .compare-track { width: 130px; max-width: 100%; height: 6px; background: #1a293a; border-radius: 99px; overflow: hidden; margin-top: 6px; }
+    .compare-track span { display: block; height: 100%; border-radius: 99px; background: linear-gradient(90deg, var(--accent-2), var(--accent)); }
+    .compare-price { color: var(--accent); font-weight: 900; font-size: 14px; white-space: nowrap; }
+    .compare-value { color: var(--green); font-weight: 800; white-space: nowrap; }
+
+    /* Price Guide Cards */
+    .price-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    .price-card { padding: 18px; display: flex; flex-direction: column; min-height: 190px; }
+    .price-card-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .price-category { color: var(--accent); font-size: 10px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    .price-badge { border: 1px solid var(--line); border-radius: 99px; padding: 4px 8px; color: var(--muted); font-size: 10px; font-weight: 700; }
+    .price-card h3 { margin: 12px 0 4px; font-size: 15px; line-height: 1.35; }
+    .price-subtitle { color: var(--muted-2); font-size: 12px; }
+    .price-value { margin-top: 14px; color: var(--accent); font-size: 23px; font-weight: 900; letter-spacing: -.03em; }
+    .price-base { color: var(--muted-2); font-size: 11px; margin-top: 2px; }
+    .price-card-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; padding-top: 14px; }
+    .price-disclaimer {
+      margin-top: 22px;
+      padding: 15px 18px;
+      border-left: 3px solid rgba(255, 209, 139, .7);
+      background: rgba(255, 209, 139, .06);
+      color: var(--muted);
+      font-size: 12px;
+      line-height: 1.65;
+      border-radius: 0 12px 12px 0;
+    }
+    .price-disclaimer strong { color: #ffe0ac; }
+
+    /* Filters & Search */
+    .search-wrap { position: relative; width: min(320px, 100%); }
+    .search-wrap .search-input { padding-left: 38px; }
+    .search-icon { position: absolute; left: 13px; top: 50%; transform: translateY(-50%); color: var(--muted-2); font-size: 14px; pointer-events: none; }
+    .filter-row { display: flex; gap: 8px; flex-wrap: wrap; margin: 6px 0 22px; }
+    .filter-btn {
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.03);
+      color: var(--muted);
+      padding: 7px 13px;
+      border-radius: 99px;
+      font-size: 11px;
+      font-weight: 700;
+      transition: .2s;
+    }
+    .filter-btn.active, .filter-btn:hover {
+      color: var(--accent);
+      border-color: rgba(var(--accent-rgb), .38);
+      background: rgba(var(--accent-rgb), .10);
+    }
+
+    /* Guides & Projects */
+    .guide-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .guide-card, .project-card { padding: 22px; min-height: 220px; display: flex; flex-direction: column; cursor: pointer; }
+    .guide-meta { display: flex; gap: 8px; align-items: center; color: var(--muted-2); font-size: 11px; font-weight: 700; }
+    .project-num { color: var(--accent); font-size: 11px; letter-spacing: .14em; font-weight: 900; opacity: .85; }
+    .roadmap { padding: 24px; }
+    .roadmap-item { display: grid; grid-template-columns: 36px 1fr; gap: 14px; padding: 12px 0; }
+    .roadmap-item + .roadmap-item { border-top: 1px solid var(--line); }
+    .step-num {
+      width: 32px;
+      height: 32px;
+      display: grid;
+      place-items: center;
+      border-radius: 10px;
+      background: rgba(var(--accent-rgb), .12);
+      border: 1px solid rgba(var(--accent-rgb), .24);
+      color: var(--accent);
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .roadmap-item strong { display: block; font-size: 14px; }
+    .roadmap-item span { display: block; color: var(--muted); font-size: 13px; margin-top: 3px; }
+
+    /* Modal */
+    .modal-backdrop {
+      display: none;
+      position: fixed;
+      z-index: 60;
+      inset: 0;
+      padding: 20px;
+      background: rgba(2, 6, 12, .80);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      align-items: center;
+      justify-content: center;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      width: min(680px, 100%);
+      max-height: min(84vh, 780px);
+      overflow-y: auto;
+      position: relative;
+      padding: 28px;
+      border-radius: 24px;
+      border: 1px solid rgba(145, 188, 225, .24);
+      background: linear-gradient(145deg, #122033, #09111d);
+      box-shadow: 0 32px 100px rgba(0,0,0,.6);
+      animation: pageIn .24s ease both;
+    }
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      width: 36px;
+      height: 36px;
+      border-radius: 11px;
+      color: var(--muted);
+      border: 1px solid var(--line);
+      background: rgba(255,255,255,.04);
+      font-size: 20px;
+      display: grid;
+      place-items: center;
+      transition: .2s;
+    }
+    .modal-close:hover { color: var(--text); border-color: rgba(var(--accent-rgb), .4); }
+    .modal h2 { font-size: 26px; padding-right: 40px; margin: 10px 0 12px; }
+    .modal p, .modal li { color: #b4c5d8; font-size: 14px; line-height: 1.7; }
+    .modal h3 { margin: 20px 0 10px; font-size: 15px; color: var(--accent); }
+    .checklist { list-style: none; padding: 0; margin: 14px 0 0; display: grid; gap: 10px; }
+    .check-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      background: rgba(255,255,255,.025);
+      cursor: pointer;
+      transition: .2s;
+    }
+    .check-item:hover { border-color: rgba(var(--accent-rgb), .3); }
+    .check-item input[type="checkbox"] {
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      accent-color: var(--accent);
+      cursor: pointer;
+      flex: none;
+    }
+    .check-item.done span { text-decoration: line-through; color: var(--muted-2); }
+
+    /* Toast notification */
+    .toast-container {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 90;
+      display: grid;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .toast {
+      pointer-events: auto;
+      padding: 12px 18px;
+      border-radius: 14px;
+      border: 1px solid rgba(var(--accent-rgb), .38);
+      background: rgba(11, 20, 32, .95);
+      backdrop-filter: blur(12px);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 700;
+      box-shadow: 0 14px 36px rgba(0,0,0,.45);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      animation: pageIn .25s ease both;
+    }
+    .toast .toast-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); flex: none; }
+
+    /* Footer */
+    .footer {
+      margin-top: 56px;
+      border-top: 1px solid var(--line);
+      background: rgba(5, 9, 15, .65);
+    }
+    .footer-inner {
+      min-height: 100px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      color: var(--muted-2);
+      font-size: 12px;
+    }
+    .footer-links { display: flex; gap: 18px; flex-wrap: wrap; }
+    .footer-links button { border: 0; background: none; color: var(--muted); font-size: 12px; font-weight: 600; }
+    .footer-links button:hover { color: var(--accent); }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .hero { grid-template-columns: 1fr; padding-top: 52px; }
+      .dashboard { transform: none; animation: none; }
+      .grid-4 { grid-template-columns: repeat(2, 1fr); }
+      .grid-3, .guide-list, .price-grid { grid-template-columns: repeat(2, 1fr); }
+      .price-top-grid { grid-template-columns: 1fr; }
+      .compat-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 720px) {
+      .wrap { width: min(100% - 28px, var(--max)); }
+      .nav-actions > .btn { display: none; }
+      .currency-switch span { display: none; }
+      .mobile-toggle {
+        display: inline-flex;
+        width: 40px;
+        height: 40px;
+        align-items: center;
+        justify-content: center;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        color: var(--text);
+        background: rgba(255,255,255,.04);
+        font-size: 20px;
+      }
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 72px;
+        left: 14px;
+        right: 14px;
+        padding: 10px;
+        flex-direction: column;
+        align-items: stretch;
+        border-radius: 18px;
+        background: rgba(9, 16, 26, .98);
+        box-shadow: var(--shadow);
+      }
+      .nav-links.open { display: flex; }
+      .nav-link { text-align: left; }
+      .grid-4, .grid-3, .grid-2, .guide-list, .price-grid, .form-grid { grid-template-columns: 1fr; }
+      .feature-band { grid-template-columns: 1fr; }
+      .section-head { flex-direction: column; align-items: flex-start; }
+      .converter-row { grid-template-columns: 1fr 1fr; }
+      .swap-btn { grid-column: 1 / -1; justify-self: center; }
+      .compare-search-sort { flex-direction: column; align-items: stretch; min-width: 100%; }
+      .compare-search-sort input, .compare-search-sort select { max-width: none; }
+      .result-box { flex-direction: column; align-items: flex-start; }
+      .result-side { text-align: left; }
+      .footer-inner { padding: 24px 0; flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+  <div class="top-glow"></div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="wrap nav">
+      <a class="brand" href="#home" data-route="home" aria-label="TechLab 5.1 home">
+        <span class="brand-mark">T</span><span>TechLab 5.1</span>
+      </a>
+      <nav class="nav-links" id="navLinks" aria-label="Main navigation">
+        <button class="nav-link active" data-route="home">Home</button>
+        <button class="nav-link" data-route="tools">Tools</button>
+        <button class="nav-link" data-route="prices">Prices</button>
+        <button class="nav-link" data-route="guides">Guides</button>
+        <button class="nav-link" data-route="explore">Explore</button>
+      </nav>
+      <div class="nav-actions">
+        <label class="currency-switch" title="Display prices in your preferred currency (RON base estimates)">
+          <span>Currency</span>
+          <select id="globalCurrency" aria-label="Display currency">
+            <option value="RON" selected>lei RON</option>
+            <option value="EUR">€ EUR</option>
+            <option value="USD">$ USD</option>
+          </select>
+        </label>
+        <label class="currency-switch theme-switch" title="Customize site accent color">
+          <span>Theme</span>
+          <select id="themePreset" aria-label="Site color theme">
+            <option value="blue" selected>Blue</option>
+            <option value="white">Ice</option>
+            <option value="green">Green</option>
+            <option value="custom">Custom</option>
+          </select>
+          <input id="customThemeColor" type="color" value="#31e5dc" aria-label="Choose custom accent color">
+        </label>
+        <button class="btn primary small" data-route="tools" data-open-tool="budget">Try a tool <span>↗</span></button>
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ================= HOME VIEW ================= -->
+    <section class="view active" id="view-home" aria-labelledby="home-title">
+      <div class="wrap">
+        <div class="hero">
+          <div>
+            <div class="eyebrow"><span class="dot"></span> Technology made practical</div>
+            <h1 id="home-title">Understand your tech.<br><span class="gradient-text">Build what's next.</span></h1>
+            <p class="hero-copy">Practical PC tools, hardware rankings, Romanian market price snapshots, clear beginner guides, and hands-on projects. No confusing jargon — just useful technology.</p>
+            <div class="hero-actions">
+              <button class="btn primary" data-route="tools">Explore tools <span>↗</span></button>
+              <button class="btn" data-route="prices">Prices &amp; rankings <span>→</span></button>
+            </div>
+            <div class="hero-meta">
+              <span><b>04</b> browser tools</span>
+              <span><b>06</b> starter guides</span>
+              <span><b>06</b> DIY projects</span>
+              <span><b>100%</b> local &amp; free</span>
+            </div>
+          </div>
+
+          <div class="dashboard-shell">
+            <div class="dashboard">
+            <div class="dash-top">
+              <span>TECHLAB 5.1 / SYSTEM OVERVIEW</span>
+              <button class="dash-toggle" id="dashToggle" type="button">● Simulate Load</button>
+            </div>
+            <div class="dash-bars">
+                <div>
+                  <div class="bar-head"><span>Processor (CPU)</span><small id="dashCpuVal">24% · 42°C</small></div>
+                  <div class="track"><div class="fill" id="dashCpuBar" style="--w:24%"></div></div>
+                </div>
+                <div>
+                  <div class="bar-head"><span>Graphics (GPU)</span><small id="dashGpuVal">18% · 39°C</small></div>
+                  <div class="track"><div class="fill" id="dashGpuBar" style="--w:18%"></div></div>
+                </div>
+                <div>
+                  <div class="bar-head"><span>Memory (RAM)</span><small id="dashRamVal">41% · 6.6 GB</small></div>
+                  <div class="track"><div class="fill" id="dashRamBar" style="--w:41%"></div></div>
+                </div>
+              </div>
+              <div class="dash-specs">
+                <div class="spec"><strong>165Hz</strong><span>Refresh Rate</span></div>
+                <div class="spec"><strong>16GB</strong><span>DDR5 Memory</span></div>
+                <div class="spec"><strong>NVMe</strong><span>PCIe 4.0 SSD</span></div>
+              </div>
+              <p class="dash-caption" id="dashCaption">Interactive idle preview — click "Simulate Load" to test gaming load.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Marquee -->
+      <div class="signal" aria-hidden="true">
+        <div class="signal-track">
+          <div class="signal-group">
+            <span>PC Building</span><i></i>
+            <span>Hardware Explained</span><i></i>
+            <span>Practical Tools</span><i></i>
+            <span>Smart Upgrades</span><i></i>
+            <span>DIY Projects</span><i></i>
+            <span>EUR / RON / USD</span><i></i>
+          </div>
+          <div class="signal-group">
+            <span>PC Building</span><i></i>
+            <span>Hardware Explained</span><i></i>
+            <span>Practical Tools</span><i></i>
+            <span>Smart Upgrades</span><i></i>
+            <span>DIY Projects</span><i></i>
+            <span>EUR / RON / USD</span><i></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- Toolbox Preview -->
+      <div class="wrap section">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Toolbox</div>
+            <h2>Tools that do the math so you can build.</h2>
+            <p class="section-desc">Everything runs privately in your browser — plan budgets, check wattage headroom, verify socket compatibility, and convert storage units instantly.</p>
+          </div>
+          <button class="btn small" data-route="tools">Open all tools →</button>
+        </div>
+        <div class="grid-4">
+          <article class="card tool-card">
+            <div class="card-icon">💰</div>
+            <h3>Build Budget</h3>
+            <p>Track CPU, GPU, RAM, storage, and cooling costs against your target limit with CSV export and Markdown share.</p>
+            <div class="card-bottom"><span class="tag">localStorage</span><button class="text-link" data-route="tools" data-open-tool="budget">Open →</button></div>
+          </article>
+          <article class="card tool-card">
+            <div class="card-icon">💾</div>
+            <h3>Storage Converter</h3>
+            <p>Convert quickly between KB, MB, GB, and TB using decimal (base-1000) manufacturer sizing.</p>
+            <div class="card-bottom"><span class="tag">Utility</span><button class="text-link" data-route="tools" data-open-tool="storage">Open →</button></div>
+          </article>
+          <article class="card tool-card">
+            <div class="card-icon">⚡</div>
+            <h3>Power Planner</h3>
+            <p>Estimate total system draw with a 25% safety headroom margin and recommended standard PSU wattage.</p>
+            <div class="card-bottom"><span class="tag">Safety +25%</span><button class="text-link" data-route="tools" data-open-tool="psu">Open →</button></div>
+          </article>
+          <article class="card tool-card">
+            <div class="card-icon">🧩</div>
+            <h3>Compatibility</h3>
+            <p>Verify CPU socket, motherboard memory generation (DDR4/DDR5), and PSU capacity before buying.</p>
+            <div class="card-bottom"><span class="tag">Checker</span><button class="text-link" data-route="tools" data-open-tool="compat">Open →</button></div>
+          </article>
+        </div>
+      </div>
+
+      <!-- Featured Price Guide Band -->
+      <div class="wrap section" style="padding-top:0">
+        <div class="feature-band">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px">Estimated RO Market · Dec 2026</div>
+            <h3>Compare expanded RON price estimates and send parts straight to your build.</h3>
+            <p>Browse approximate Romanian market estimates in RON (convertible to EUR or USD) across CPUs, GPUs, DDR4/DDR5 RAM, and SATA/NVMe SSDs, then click "Add to Build" to update your calculator automatically.</p>
+          </div>
+          <button class="btn primary" data-route="prices">Open Prices &amp; Rankings ↗</button>
+        </div>
+      </div>
+
+      <!-- Guides Preview -->
+      <div class="wrap section" style="padding-top:0">
+        <div class="section-head">
+          <div>
+            <div class="section-kicker">Learn</div>
+            <h2>Clear hardware guides, zero fluff.</h2>
+          </div>
+          <button class="btn small" data-route="guides">Read all 6 guides →</button>
+        </div>
+        <div class="grid-3" id="homeGuidesPreview"></div>
+      </div>
+
+      <!-- Explore CTA -->
+      <div class="wrap section" style="padding-top:0">
+        <div class="feature-band">
+          <div>
+            <div class="section-kicker" style="margin-bottom:6px">Project Zone</div>
+            <h3>Build something real. Browse 6 interactive checklists.</h3>
+            <p>From setting up a cleaner desk to turning an old laptop into a home server, every project includes a step-by-step checklist saved locally in your browser.</p>
+          </div>
+          <button class="btn" data-route="explore">Explore projects →</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TOOLS VIEW ================= -->
+    <section class="view" id="view-tools" aria-labelledby="tools-title">
+      <div class="wrap">
+        <div class="page-hero">
+          <div class="eyebrow"><span class="dot"></span> Browser Utilities</div>
+          <h1 id="tools-title">PC Build &amp; Hardware <span class="gradient-text">Tools</span></h1>
+          <p>All calculations run locally in your browser. Switch currency in the header at any time to convert your build budget between EUR, RON, and USD.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="tabs" role="tablist">
+            <button class="tab active" data-tool-tab="budget">Build Budget</button>
+            <button class="tab" data-tool-tab="storage">Storage Converter</button>
+            <button class="tab" data-tool-tab="psu">Power Planner</button>
+            <button class="tab" data-tool-tab="compat">Compatibility Checker</button>
+          </div>
+        </div>
+
+        <!-- 1. PC Build Budget Calculator -->
+        <div class="card tool-panel active" id="panel-budget">
+          <h3>PC Build Budget Calculator</h3>
+          <p>Enter component prices in the active currency (<strong id="budgetCurrLabel">RON</strong>) or click "Add to Build" from the Prices &amp; Rankings page.</p>
+          <div class="form-grid">
+            <div class="field"><label for="b-cpu">Processor (CPU)</label><input id="b-cpu" type="number" min="0" step="1" value="970"></div>
+            <div class="field"><label for="b-gpu">Graphics Card (GPU)</label><input id="b-gpu" type="number" min="0" step="1" value="1540"></div>
+            <div class="field"><label for="b-mobo">Motherboard</label><input id="b-mobo" type="number" min="0" step="1" value="650"></div>
+            <div class="field"><label for="b-ram">Memory (RAM)</label><input id="b-ram" type="number" min="0" step="1" value="560"></div>
+            <div class="field"><label for="b-ssd">Storage (SSD / NVMe)</label><input id="b-ssd" type="number" min="0" step="1" value="360"></div>
+            <div class="field"><label for="b-psu">Power Supply (PSU)</label><input id="b-psu" type="number" min="0" step="1" value="375"></div>
+            <div class="field"><label for="b-case">Case &amp; Cooling</label><input id="b-case" type="number" min="0" step="1" value="425"></div>
+            <div class="field"><label for="b-other">Other / Peripherals</label><input id="b-other" type="number" min="0" step="1" value="0"></div>
+            <div class="field"><label for="b-limit">Target Budget Limit</label><input id="b-limit" type="number" min="0" step="1" value="5250"></div>
+          </div>
+
+          <div class="result-box">
+            <div>
+              <div class="result-label">Estimated Total</div>
+              <div class="result-value" id="budgetTotal">4,880.00 RON</div>
+              <div class="result-note" id="budgetStatusNote">You are 370.00 RON under your target budget.</div>
+            </div>
+            <div class="result-side">
+              <div id="budgetPctText">93.0% of limit</div>
+              <span class="tag" id="budgetBadge" style="margin-top:6px;display:inline-block;color:var(--green);border-color:rgba(131,240,189,.35)">Under Budget</span>
+            </div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="budgetBar" style="width:91.6%"></div></div>
+
+          <div class="tool-actions">
+            <button class="btn primary small" id="btnSaveBuild">Save Build</button>
+            <button class="btn small" id="btnLoadBuild">Load Saved</button>
+            <button class="btn small" id="btnCopySummary">Copy Summary (Markdown)</button>
+            <button class="btn small" id="btnExportCsv">Export CSV</button>
+            <button class="btn ghost small" id="btnResetBuild">Reset Example</button>
+          </div>
+          <p class="note">Saved builds stay locally in your browser via <code>localStorage</code>. Switching the global currency automatically converts every field value.</p>
+        </div>
+
+        <!-- 2. Storage Unit Converter -->
+        <div class="card tool-panel" id="panel-storage">
+          <h3>Storage Unit Converter</h3>
+          <p>Convert between KB, MB, GB, and TB using decimal (base-1000) sizing used by SSD and HDD manufacturers.</p>
+          <div class="form-grid">
+            <div class="field"><label for="st-val">Amount</label><input id="st-val" type="number" min="0" step="any" value="1"></div>
+            <div class="field">
+              <label for="st-from">From Unit</label>
+              <select id="st-from">
+                <option value="KB">KB (Kilobyte)</option>
+                <option value="MB">MB (Megabyte)</option>
+                <option value="GB">GB (Gigabyte)</option>
+                <option value="TB" selected>TB (Terabyte)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="st-to">To Unit</label>
+              <select id="st-to">
+                <option value="KB">KB (Kilobyte)</option>
+                <option value="MB">MB (Megabyte)</option>
+                <option value="GB" selected>GB (Gigabyte)</option>
+                <option value="TB">TB (Terabyte)</option>
+              </select>
+            </div>
+          </div>
+          <div class="result-box">
+            <div>
+              <div class="result-label">Converted Value (Decimal Base-1000)</div>
+              <div class="result-value" id="stResult">1,000 GB</div>
+              <div class="result-note" id="stUsableNote">Windows binary estimate: ~931.3 GiB usable formatted space.</div>
+            </div>
+            <div class="result-side">Base-1000 Standard</div>
+          </div>
+          <div class="tool-actions">
+            <button class="btn small" id="btnSwapStorage">⇄ Swap Units</button>
+            <button class="btn ghost small" id="btnResetStorage">Reset</button>
+          </div>
+        </div>
+
+        <!-- 3. Power Supply Planner -->
+        <div class="card tool-panel" id="panel-psu">
+          <h3>Power Supply (PSU) Planner</h3>
+          <p>Estimate peak system wattage, add a recommended 25% safety headroom, and find the right standard PSU capacity.</p>
+          <div class="form-grid">
+            <div class="field"><label for="p-cpu">CPU Peak Draw (W)</label><input id="p-cpu" type="number" min="0" value="95"></div>
+            <div class="field"><label for="p-gpu">GPU Peak Draw (W)</label><input id="p-gpu" type="number" min="0" value="220"></div>
+            <div class="field"><label for="p-other">Motherboard, RAM, SSD &amp; Fans (W)</label><input id="p-other" type="number" min="0" value="100"></div>
+          </div>
+          <div class="result-box">
+            <div>
+              <div class="result-label">Recommended PSU Capacity</div>
+              <div class="result-value" id="psuRec">550W</div>
+              <div class="result-note" id="psuNote">Raw load: 415W · With +25% headroom: 519W</div>
+            </div>
+            <div class="result-side">
+              <div id="psuLoadPct">75% load on 550W</div>
+              <span class="tag" id="psuBadge" style="margin-top:6px;display:inline-block;color:var(--green)">Comfortable</span>
+            </div>
+          </div>
+          <div class="progress-bar-wrap"><div class="progress-bar-fill" id="psuBar" style="width:75%"></div></div>
+          <p class="note">For power-hungry GPUs or future upgrades, stepping up one tier (e.g., 650W → 750W) keeps the fan quieter and efficiency near peak.</p>
+        </div>
+
+        <!-- 4. Compatibility Checker -->
+        <div class="card tool-panel" id="panel-compat">
+          <h3>PC Compatibility Checker</h3>
+          <p>Check the three most common first-build mistakes before ordering parts: CPU socket, DDR memory generation, and PSU headroom.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-cpu-sock">CPU Socket</label>
+              <select id="c-cpu-sock">
+                <option value="AM5" selected>AMD AM5 (Ryzen 7000 / 9000)</option>
+                <option value="AM4">AMD AM4 (Ryzen 5000)</option>
+                <option value="LGA1700">Intel LGA1700 (12th–14th Gen)</option>
+                <option value="LGA1851">Intel LGA1851 (Core Ultra)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-mobo-sock">Motherboard Socket</label>
+              <select id="c-mobo-sock">
+                <option value="AM5" selected>AM5 Motherboard</option>
+                <option value="AM4">AM4 Motherboard</option>
+                <option value="LGA1700">LGA1700 Motherboard</option>
+                <option value="LGA1851">LGA1851 Motherboard</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-ram">RAM Generation</label>
+              <select id="c-ram">
+                <option value="DDR5" selected>DDR5</option>
+                <option value="DDR4">DDR4</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="c-mobo-ram">Motherboard Memory Support</label>
+              <select id="c-mobo-ram">
+                <option value="DDR5" selected>DDR5 Slots</option>
+                <option value="DDR4">DDR4 Slots</option>
+              </select>
+            </div>
+            <div class="field"><label for="c-psu-w">PSU Capacity (W)</label><input id="c-psu-w" type="number" min="200" step="50" value="650"></div>
+            <div class="field"><label for="c-load-w">Estimated Peak Load (W)</label><input id="c-load-w" type="number" min="100" step="10" value="415"></div>
+          </div>
+
+          <div class="compat-grid" id="compatResults"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PRICES & RANKINGS VIEW ================= -->
+    <section class="view" id="view-prices" aria-labelledby="prices-title">
+      <div class="wrap">
+        <div class="page-hero">
+          <div class="eyebrow"><span class="dot"></span> Estimated RO Market · December 2026</div>
+          <h1 id="prices-title">Prices &amp; Hardware <span class="gradient-text">Rankings</span></h1>
+          <p>Approximate Romanian market estimates in RON with RON/EUR/USD conversion, performance and value rankings, and one-click "Add to Build" integration into your Budget, Power, and Compatibility tools.</p>
+        </div>
+
+        <!-- Currency Converter -->
+        <div class="price-top-grid">
+          <div class="card currency-card">
+            <div class="card-kicker">Currency Converter</div>
+            <h3>EUR / RON / USD Exchange</h3>
+            <div class="converter-row">
+              <div class="field"><label for="fxAmount">Amount</label><input id="fxAmount" type="number" min="0" step="any" value="100"></div>
+              <div class="field">
+                <label for="fxFrom">From</label>
+                <select id="fxFrom">
+                  <option value="EUR" selected>EUR (€)</option>
+                  <option value="RON">RON (lei)</option>
+                  <option value="USD">USD ($)</option>
+                </select>
+              </div>
+              <button class="btn small swap-btn" id="fxSwap" type="button" title="Swap currencies">⇄</button>
+              <div class="field">
+                <label for="fxTo">To</label>
+                <select id="fxTo">
+                  <option value="EUR">EUR (€)</option>
+                  <option value="RON" selected>RON (lei)</option>
+                  <option value="USD">USD ($)</option>
+                </select>
+              </div>
+            </div>
+            <div class="fx-output">
+              <span id="fxOutputVal">498.00 RON</span>
+              <small id="fxOutputSub">100.00 EUR = 498.00 RON (Reference rate)</small>
+            </div>
+            <div class="tool-actions" style="justify-content:space-between;align-items:center">
+              <span class="rate-status ok" id="fxStatus">● Ready (Reference fallback active)</span>
+              <button class="btn small" id="fxRefresh" type="button">↻ Refresh live rates</button>
+            </div>
+          </div>
+
+          <div class="card currency-side">
+            <div class="card-kicker">Quick Exchange View</div>
+            <h3>1 EUR Reference</h3>
+            <div class="rate-line"><span>EUR → RON</span><strong id="qEurRon">4.98 lei</strong></div>
+            <div class="rate-line"><span>EUR → USD</span><strong id="qEurUsd">$1.08</strong></div>
+            <div class="rate-line"><span>USD → RON</span><strong id="qUsdRon">4.61 lei</strong></div>
+            <div class="rate-line"><span>Source</span><strong style="font-size:12px;color:var(--accent)" id="qSource">Fallback / Frankfurter</strong></div>
+          </div>
+        </div>
+
+        <!-- Performance Index Table -->
+        <div class="card compare-panel">
+          <div class="card-kicker">TechLab 5.1 Performance Index</div>
+          <h3 style="margin:6px 0 4px;font-size:22px">Hardware Rankings &amp; Value Score</h3>
+          <p style="color:var(--muted);font-size:13px;margin:0">Indicative relative performance and price-to-performance rankings based on approximate December 2026 Romanian market estimates in RON.</p>
+
+          <div class="compare-toolbar">
+            <div class="compare-tabs" id="rankTabs">
+              <button class="compare-tab active" data-rank-cat="GPU">Graphics cards</button>
+              <button class="compare-tab" data-rank-cat="CPU">Processors</button>
+              <button class="compare-tab" data-rank-cat="RAM">Memory</button>
+              <button class="compare-tab" data-rank-cat="SSD">SSD drives</button>
+            </div>
+            <div class="compare-search-sort">
+              <input class="search-input" id="rankSearch" type="search" placeholder="Search parts...">
+              <select class="search-input" id="rankSort">
+                <option value="perf">Sort: Best performance</option>
+                <option value="value">Sort: Best value score</option>
+                <option value="price">Sort: Lowest price</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="compare-table-wrap">
+            <table class="comparison-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Component</th>
+                  <th>Key Spec</th>
+                  <th>Performance Index</th>
+                  <th>Price</th>
+                  <th>Value Score</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="rankTableBody"></tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Component Price Guide Grid -->
+        <div class="section" style="padding:48px 0 0">
+          <div class="section-head">
+            <div>
+              <div class="section-kicker">Reference Catalog</div>
+              <h2>Component Price Guide</h2>
+              <p class="section-desc">Filter parts across categories and add them directly to your PC Build Budget calculator.</p>
+            </div>
+            <div class="search-wrap">
+              <span class="search-icon">🔍</span>
+              <input class="search-input" id="priceSearch" type="search" placeholder="Filter components...">
+            </div>
+          </div>
+          <div class="filter-row" id="priceFilters">
+            <button class="filter-btn active" data-price-cat="All">All</button>
+            <button class="filter-btn" data-price-cat="CPU">CPU</button>
+            <button class="filter-btn" data-price-cat="GPU">GPU</button>
+            <button class="filter-btn" data-price-cat="RAM">RAM</button>
+            <button class="filter-btn" data-price-cat="SSD">SSD</button>
+            <button class="filter-btn" data-price-cat="Motherboard">Motherboards</button>
+            <button class="filter-btn" data-price-cat="PSU">PSUs</button>
+          </div>
+          <div class="price-grid" id="priceGrid"></div>
+          <div class="price-disclaimer">
+            <strong>Disclaimer &amp; Estimates Notice:</strong> All prices shown are <strong>approximate Romanian market estimates in RON</strong> (December 2026), converted across RON, EUR, and USD using live Frankfurter rates or fallback reference rates. Actual retail prices in Romania vary frequently by store, stock, promotions, and VAT. Performance and value scores are indicative estimates for comparison.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= GUIDES VIEW ================= -->
+    <section class="view" id="view-guides" aria-labelledby="guides-title">
+      <div class="wrap">
+        <div class="page-hero">
+          <div class="eyebrow"><span class="dot"></span> Hardware Explained</div>
+          <h1 id="guides-title">Practical Tech <span class="gradient-text">Guides</span></h1>
+          <p>Short, clear guides designed to help you make smarter hardware decisions without wading through 40-minute videos or jargon.</p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-row" style="margin:0" id="guideFilters">
+            <button class="filter-btn active" data-guide-cat="All">All</button>
+            <button class="filter-btn" data-guide-cat="Basics">Basics</button>
+            <button class="filter-btn" data-guide-cat="Building">Building</button>
+            <button class="filter-btn" data-guide-cat="Maintenance">Maintenance</button>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon">🔍</span>
+            <input class="search-input" id="guideSearch" type="search" placeholder="Search guides...">
+          </div>
+        </div>
+
+        <div class="guide-list" id="guideGrid"></div>
+      </div>
+    </section>
+
+    <!-- ================= EXPLORE / PROJECTS VIEW ================= -->
+    <section class="view" id="view-explore" aria-labelledby="explore-title">
+      <div class="wrap">
+        <div class="page-hero">
+          <div class="eyebrow"><span class="dot"></span> Project Zone</div>
+          <h1 id="explore-title">Hands-On Tech <span class="gradient-text">Projects</span></h1>
+          <p>Click any project to open its interactive step-by-step checklist. Your progress is automatically saved in your browser.</p>
+        </div>
+
+        <div class="grid-3" id="projectGrid"></div>
+
+        <div class="card roadmap" style="margin-top:34px">
+          <div class="card-kicker" style="margin-bottom:6px">Starter Roadmap</div>
+          <h3 style="margin:0 0 12px;font-size:20px">How to start a project</h3>
+          <div class="roadmap-item">
+            <div class="step-num">1</div>
+            <div><strong>Pick one small win</strong><span>Choose a project you can finish in one afternoon so you build momentum without burning out.</span></div>
+          </div>
+          <div class="roadmap-item">
+            <div class="step-num">2</div>
+            <div><strong>Document what you change</strong><span>Keep a quick note of settings, cables, or driver versions before making tweaks so you can roll back easily.</span></div>
+          </div>
+          <div class="roadmap-item">
+            <div class="step-num">3</div>
+            <div><strong>Test before finishing</strong><span>Run a quick temperature check, backup test, or speed test to confirm your upgrade actually worked.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <div><strong>TechLab 5.1</strong> · Free local PC utilities, approximate RON price estimates, and practical hardware guides.</div>
+      <div class="footer-links">
+        <button data-route="home">Home</button>
+        <button data-route="tools">Tools</button>
+        <button data-route="prices">Prices</button>
+        <button data-route="guides">Guides</button>
+        <button data-route="explore">Explore</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- MODAL (Guides & Interactive Project Checklists) -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal">
+      <button class="modal-close" id="modalClose" aria-label="Close modal">×</button>
+      <div class="card-kicker" id="modalKicker">TECHLAB GUIDE</div>
+      <h2 id="modalTitle">Title</h2>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div class="toast-container" id="toastContainer"></div>
+
+  <script>
+    (function () {
+      'use strict';
+
+      /* ================= STATE & EXCHANGE RATES ================= */
+      // RON is the primary stored reference currency (1 EUR ≈ 4.98 RON, 1 USD ≈ 4.61 RON)
+      const RATES = { RON: 1, EUR: 1 / 4.98, USD: 1 / 4.61 };
+      let activeCurrency = 'RON';
+      let currentRankCat = 'GPU';
+      let currentPriceCat = 'All';
+      let currentGuideCat = 'All';
+      let dashHighLoad = false;
+
+      /* ================= HARDWARE DATA (Estimated RO Market in RON · Dec 2026) ================= */
+      const PARTS = [
+        // GPUs — NVIDIA GTX & RTX + AMD Radeon RX (Budget to Enthusiast, est. RON)
+        { id: 'gpu-gtx1650', cat: 'GPU', name: 'GeForce GTX 1650 4GB (Est.)', maker: 'NVIDIA · Budget Entry', spec: '1080p Light · ~75W', perf: 36, ron: 720, watts: 75 },
+        { id: 'gpu-gtx1660s', cat: 'GPU', name: 'GeForce GTX 1660 Super 6GB (Est.)', maker: 'NVIDIA · Value 1080p', spec: '1080p Medium · ~125W', perf: 48, ron: 950, watts: 125 },
+        { id: 'gpu-rtx3050', cat: 'GPU', name: 'GeForce RTX 3050 6GB/8GB (Est.)', maker: 'NVIDIA Ampere', spec: '1080p DLSS · ~130W', perf: 52, ron: 1090, watts: 130 },
+        { id: 'gpu-rtx4060', cat: 'GPU', name: 'GeForce RTX 4060 8GB (Est.)', maker: 'NVIDIA Ada', spec: '1080p High · ~115W', perf: 68, ron: 1540, watts: 115 },
+        { id: 'gpu-rtx4070s', cat: 'GPU', name: 'GeForce RTX 4070 Super 12GB (Est.)', maker: 'NVIDIA Ada', spec: '1440p Ultra · ~220W', perf: 91, ron: 3110, watts: 220 },
+        { id: 'gpu-rtx5060', cat: 'GPU', name: 'GeForce RTX 5060 8GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1080p/1440p · ~145W', perf: 76, ron: 1790, watts: 145 },
+        { id: 'gpu-rtx5060ti', cat: 'GPU', name: 'GeForce RTX 5060 Ti 16GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1440p Ready · ~180W', perf: 84, ron: 2390, watts: 180 },
+        { id: 'gpu-rtx5070', cat: 'GPU', name: 'GeForce RTX 5070 12GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1440p High/Ultra · ~250W', perf: 94, ron: 3190, watts: 250 },
+        { id: 'gpu-rtx5070ti', cat: 'GPU', name: 'GeForce RTX 5070 Ti 16GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1440p/4K · ~300W', perf: 99, ron: 4390, watts: 300 },
+        { id: 'gpu-rx580', cat: 'GPU', name: 'Radeon RX 580 8GB (Est.)', maker: 'AMD Polaris · Budget', spec: '1080p Entry · ~185W', perf: 42, ron: 620, watts: 185 },
+        { id: 'gpu-rx6600', cat: 'GPU', name: 'Radeon RX 6600 8GB (Est.)', maker: 'AMD RDNA 2', spec: '1080p Value · ~132W', perf: 58, ron: 1050, watts: 132 },
+        { id: 'gpu-rx7600', cat: 'GPU', name: 'Radeon RX 7600 8GB (Est.)', maker: 'AMD RDNA 3', spec: '1080p High · ~165W', perf: 65, ron: 1320, watts: 165 },
+        { id: 'gpu-rx7800xt', cat: 'GPU', name: 'Radeon RX 7800 XT 16GB (Est.)', maker: 'AMD RDNA 3', spec: '1440p 16GB · ~263W', perf: 88, ron: 2560, watts: 263 },
+        { id: 'gpu-rx9060xt', cat: 'GPU', name: 'Radeon RX 9060 XT 16GB (Est.)', maker: 'AMD RDNA 4', spec: '1080p/1440p · ~170W', perf: 81, ron: 2090, watts: 170 },
+        { id: 'gpu-rx9070xt', cat: 'GPU', name: 'Radeon RX 9070 XT 16GB (Est.)', maker: 'AMD RDNA 4', spec: '1440p/4K Enthusiast · ~304W', perf: 97, ron: 3690, watts: 304 },
+
+        // CPUs — Intel Core i3/i5/i7/i9 & AMD Ryzen 3/5/7/9 (Budget to High-End, est. RON)
+        { id: 'cpu-i3-12100f', cat: 'CPU', name: 'Core i3-12100F (Est.)', maker: 'Intel · LGA1700 Budget', spec: '4C/8T · Up to 4.3GHz · ~58W', perf: 46, ron: 430, watts: 58, socket: 'LGA1700' },
+        { id: 'cpu-i3-14100f', cat: 'CPU', name: 'Core i3-14100F (Est.)', maker: 'Intel · LGA1700 Budget', spec: '4C/8T · Up to 4.7GHz · ~60W', perf: 52, ron: 540, watts: 60, socket: 'LGA1700' },
+        { id: 'cpu-i5-12400f', cat: 'CPU', name: 'Core i5-12400F (Est.)', maker: 'Intel · LGA1700 Mainstream', spec: '6C/12T · Up to 4.4GHz · ~65W', perf: 60, ron: 610, watts: 65, socket: 'LGA1700' },
+        { id: 'cpu-i5-14600k', cat: 'CPU', name: 'Core i5-14600K (Est.)', maker: 'Intel · LGA1700 Mid-High', spec: '14C/20T · Unlocked · ~181W', perf: 85, ron: 1370, watts: 181, socket: 'LGA1700' },
+        { id: 'cpu-i7-14700k', cat: 'CPU', name: 'Core i7-14700K (Est.)', maker: 'Intel · LGA1700 High-End', spec: '20C/28T · Unlocked · ~253W', perf: 93, ron: 1990, watts: 253, socket: 'LGA1700' },
+        { id: 'cpu-i9-14900k', cat: 'CPU', name: 'Core i9-14900K (Est.)', maker: 'Intel · LGA1700 Flagship', spec: '24C/32T · Up to 6.0GHz · ~253W', perf: 98, ron: 2790, watts: 253, socket: 'LGA1700' },
+        { id: 'cpu-r3-4100', cat: 'CPU', name: 'Ryzen 3 4100 (Est.)', maker: 'AMD · AM4 Ultra-Budget', spec: '4C/8T · Zen 2 · ~65W', perf: 38, ron: 340, watts: 65, socket: 'AM4' },
+        { id: 'cpu-r3-5500', cat: 'CPU', name: 'Ryzen 3 / 5 5500 Class (Est.)', maker: 'AMD · AM4 Budget', spec: '6C/12T · Zen 3 · ~65W', perf: 50, ron: 440, watts: 65, socket: 'AM4' },
+        { id: 'cpu-r5-5600', cat: 'CPU', name: 'Ryzen 5 5600 (Est.)', maker: 'AMD · AM4 Value', spec: '6C/12T · 32MB L3 · ~65W', perf: 59, ron: 570, watts: 65, socket: 'AM4' },
+        { id: 'cpu-r5-7600', cat: 'CPU', name: 'Ryzen 5 7600 (Est.)', maker: 'AMD · AM5 Mainstream', spec: '6C/12T · Zen 4 · ~88W', perf: 76, ron: 970, watts: 88, socket: 'AM5' },
+        { id: 'cpu-r5-9600x', cat: 'CPU', name: 'Ryzen 5 9600X (Est.)', maker: 'AMD · AM5 Mid-Range', spec: '6C/12T · Zen 5 · ~65W', perf: 82, ron: 1190, watts: 65, socket: 'AM5' },
+        { id: 'cpu-r7-5700x3d', cat: 'CPU', name: 'Ryzen 7 5700X3D (Est.)', maker: 'AMD · AM4 Gaming', spec: '8C/16T · 96MB L3 V-Cache', perf: 80, ron: 1090, watts: 105, socket: 'AM4' },
+        { id: 'cpu-r7-7800x3d', cat: 'CPU', name: 'Ryzen 7 7800X3D (Est.)', maker: 'AMD · AM5 Gaming Top', spec: '8C/16T · 3D V-Cache · ~120W', perf: 97, ron: 2040, watts: 120, socket: 'AM5' },
+        { id: 'cpu-r7-9700x', cat: 'CPU', name: 'Ryzen 7 9700X (Est.)', maker: 'AMD · AM5 Zen 5', spec: '8C/16T · 65W TDP · Zen 5', perf: 89, ron: 1750, watts: 65, socket: 'AM5' },
+        { id: 'cpu-r9-7900x', cat: 'CPU', name: 'Ryzen 9 7900X (Est.)', maker: 'AMD · AM5 Workstation', spec: '12C/24T · Zen 4 · ~170W', perf: 92, ron: 1950, watts: 170, socket: 'AM5' },
+        { id: 'cpu-r9-9900x', cat: 'CPU', name: 'Ryzen 9 9900X (Est.)', maker: 'AMD · AM5 Zen 5', spec: '12C/24T · Zen 5 · ~120W', perf: 95, ron: 2290, watts: 120, socket: 'AM5' },
+        { id: 'cpu-r9-9950x', cat: 'CPU', name: 'Ryzen 9 9950X (Est.)', maker: 'AMD · AM5 Flagship', spec: '16C/32T · Zen 5 · ~170W', perf: 100, ron: 3090, watts: 170, socket: 'AM5' },
+
+        // RAM — DDR4 & DDR5 Capacities and Speeds (est. RON)
+        { id: 'ram-ddr4-16-3200', cat: 'RAM', name: '16GB DDR4-3200 CL16 Kit (Est.)', maker: '2×8GB · Dual Channel', spec: 'DDR4 · 3200MT/s Budget', perf: 58, ron: 195, ram: 'DDR4' },
+        { id: 'ram-ddr4-32-3200', cat: 'RAM', name: '32GB DDR4-3200 CL16 Kit (Est.)', maker: '2×16GB · Dual Channel', spec: 'DDR4 · 3200MT/s Value', perf: 70, ron: 330, ram: 'DDR4' },
+        { id: 'ram-ddr4-32-3600', cat: 'RAM', name: '32GB DDR4-3600 CL18 Kit (Est.)', maker: '2×16GB · Dual Channel', spec: 'DDR4 · 3600MT/s High Speed', perf: 76, ron: 375, ram: 'DDR4' },
+        { id: 'ram-ddr5-16-5600', cat: 'RAM', name: '16GB DDR5-5600 CL36 Kit (Est.)', maker: '2×8GB · Entry DDR5', spec: 'DDR5 · 5600MT/s', perf: 74, ron: 340, ram: 'DDR5' },
+        { id: 'ram-ddr5-32-6000-cl36', cat: 'RAM', name: '32GB DDR5-6000 CL36 Kit (Est.)', maker: '2×16GB · Mainstream DDR5', spec: 'DDR5 · 6000MT/s XMP/EXPO', perf: 88, ron: 510, ram: 'DDR5' },
+        { id: 'ram-ddr5-32-6000-cl30', cat: 'RAM', name: '32GB DDR5-6000 CL30 Kit (Est.)', maker: '2×16GB · Sweet-Spot DDR5', spec: 'DDR5 · 6000MT/s Low Latency', perf: 95, ron: 560, ram: 'DDR5' },
+        { id: 'ram-ddr5-64-6000', cat: 'RAM', name: '64GB DDR5-6000 CL30 Kit (Est.)', maker: '2×32GB · Creator/Heavy', spec: 'DDR5 · 6000MT/s 64GB', perf: 99, ron: 1040, ram: 'DDR5' },
+
+        // SSDs — SATA & NVMe PCIe 3.0 / 4.0 / 5.0 (est. RON)
+        { id: 'ssd-sata-500', cat: 'SSD', name: '500GB 2.5" SATA SSD (Est.)', maker: 'SATA 6Gb/s · Budget', spec: '~550 MB/s · 500GB', perf: 42, ron: 190 },
+        { id: 'ssd-sata-1tb', cat: 'SSD', name: '1TB 2.5" SATA SSD (Est.)', maker: 'SATA 6Gb/s · Storage', spec: '~550 MB/s · 1TB', perf: 48, ron: 310 },
+        { id: 'ssd-sata-2tb', cat: 'SSD', name: '2TB 2.5" SATA SSD (Est.)', maker: 'SATA 6Gb/s · High Cap', spec: '~550 MB/s · 2TB', perf: 53, ron: 570 },
+        { id: 'ssd-p3-500', cat: 'SSD', name: '500GB NVMe PCIe 3.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen3 x4', spec: '~3,200 MB/s Read · 500GB', perf: 56, ron: 185 },
+        { id: 'ssd-p3-1tb', cat: 'SSD', name: '1TB NVMe PCIe 3.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen3 x4', spec: '~3,500 MB/s Read · 1TB', perf: 65, ron: 275 },
+        { id: 'ssd-p4-1tb', cat: 'SSD', name: '1TB NVMe PCIe 4.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen4 x4', spec: '~5,000–7,000 MB/s · 1TB', perf: 82, ron: 360 },
+        { id: 'ssd-p4-2tb', cat: 'SSD', name: '2TB NVMe PCIe 4.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen4 x4', spec: '~7,000+ MB/s Read · 2TB', perf: 91, ron: 685 },
+        { id: 'ssd-p4-4tb', cat: 'SSD', name: '4TB NVMe PCIe 4.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen4 x4', spec: '~7,000 MB/s Read · 4TB', perf: 94, ron: 1290 },
+        { id: 'ssd-p5-1tb', cat: 'SSD', name: '1TB NVMe PCIe 5.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen5 x4', spec: '~10,000+ MB/s Read · 1TB', perf: 96, ron: 640 },
+        { id: 'ssd-p5-2tb', cat: 'SSD', name: '2TB NVMe PCIe 5.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen5 x4', spec: '~12,000+ MB/s Read · 2TB', perf: 100, ron: 1090 },
+
+        // Motherboards & PSUs (for Price Guide & Add to Build, est. RON)
+        { id: 'mobo-1', cat: 'Motherboard', name: 'B650 ATX Wi-Fi (Est.)', maker: 'AMD AM5', spec: 'DDR5 · 2× M.2', perf: 85, ron: 820, socket: 'AM5', ram: 'DDR5' },
+        { id: 'mobo-2', cat: 'Motherboard', name: 'B760M mATX (Est.)', maker: 'Intel LGA1700', spec: 'DDR4/DDR5 options', perf: 78, ron: 620, socket: 'LGA1700', ram: 'DDR5' },
+        { id: 'psu-1', cat: 'PSU', name: '750W 80+ Gold Modular (Est.)', maker: 'ATX 3.0 Ready', spec: '10-yr warranty class', perf: 92, ron: 520 },
+        { id: 'psu-2', cat: 'PSU', name: '650W 80+ Bronze (Est.)', maker: 'Budget Mainstream', spec: 'Good for 1080p builds', perf: 76, ron: 325 }
+      ];
+
+      /* ================= GUIDES DATA ================= */
+      const GUIDES = [
+        {
+          id: 'ram', cat: 'Basics', read: '4 min', title: 'RAM explained simply',
+          summary: 'Understand capacity, speed, dual-channel kits, and when to choose DDR4 vs DDR5.',
+          points: [
+            '16GB is the baseline for smooth multitasking and modern gaming; 32GB gives comfortable headroom for heavy apps and future games.',
+            'Always buy a matched 2-stick kit (e.g., 2×16GB) to enable dual-channel bandwidth.',
+            'DDR4 and DDR5 are physically different slots — match your RAM type to your motherboard.',
+            'After building, enable XMP (Intel) or EXPO (AMD) in BIOS so your RAM runs at its advertised speed.'
+          ]
+        },
+        {
+          id: 'ssd-hdd', cat: 'Basics', read: '3 min', title: 'SSD vs HDD in 2026',
+          summary: 'Why NVMe SSDs make every PC feel instant and when spinning drives still make sense.',
+          points: [
+            'Always install Windows/Linux and favorite apps on an NVMe SSD for fast boot times and snappy loading.',
+            'PCIe 4.0 NVMe drives hit 5,000–7,000 MB/s, far faster than SATA SSDs (~550 MB/s) or HDDs (~150 MB/s).',
+            'HDDs are only recommended for large cold backups, media archives, or budget multi-terabyte storage.',
+            'Leave 10–15% of your SSD free so performance and wear-leveling stay healthy.'
+          ]
+        },
+        {
+          id: 'airflow', cat: 'Building', read: '5 min', title: 'PC airflow basics',
+          summary: 'Front-to-back pressure, fan orientation, and how to lower temps without buying loud fans.',
+          points: [
+            'Aim for slight positive pressure: more intake fans (front/bottom) than exhaust fans (rear/top) to reduce dust buildup.',
+            'Remember: the open side of a fan pulls air in; the side with the plastic support struts pushes air out.',
+            'Mesh front panels cool dramatically better than solid glass front panels.',
+            'Adjust fan curves in BIOS so fans stay quiet at idle and ramp smoothly above 65°C.'
+          ]
+        },
+        {
+          id: 'first-build', cat: 'Building', read: '6 min', title: 'Planning your first PC build',
+          summary: 'A stress-free order for picking compatible parts without overspending on the wrong piece.',
+          points: [
+            'Set your total budget first, then pick the GPU and CPU based on your target resolution (1080p vs 1440p).',
+            'Match CPU socket (AM5, AM4, LGA1700) and RAM type (DDR4/DDR5) with your motherboard.',
+            'Never cheap out on the PSU — use our Power Planner with 25% headroom and choose a reputable 80+ Bronze/Gold unit.',
+            'Keep your monitor, keyboard, and mouse inside your budget plan if buying from scratch.'
+          ]
+        },
+        {
+          id: 'laptop-temps', cat: 'Maintenance', read: '4 min', title: 'Laptop temperatures guide',
+          summary: 'What is normal under load, when thermal throttling happens, and easy cooling fixes.',
+          points: [
+            'Gaming laptops commonly reach 80–95°C on the CPU under heavy load — that is usually within spec.',
+            'Simply elevating the back of your laptop by 2–3 cm often drops temperatures by 5–8°C immediately.',
+            'Clear dust from intake vents and exhaust fins every 6–12 months using short bursts of compressed air.',
+            'Check Windows Power Mode: "Balanced" keeps fans noticeably quieter for schoolwork and browsing.'
+          ]
+        },
+        {
+          id: 'maintenance', cat: 'Maintenance', read: '3 min', title: 'Simple PC maintenance routine',
+          summary: 'A quick monthly checklist that keeps your computer fast, clean, and reliable.',
+          points: [
+            'Restart your PC once a week and keep OS + GPU drivers reasonably up to date.',
+            'Disable unnecessary startup apps in Task Manager to speed up boot times.',
+            'Dust mesh filters every 2–3 months to protect cooling performance.',
+            'Verify your important files are backed up in at least two places (local + cloud).'
+          ]
+        }
+      ];
+
+      /* ================= PROJECTS DATA ================= */
+      const PROJECTS = [
+        {
+          id: 'desk-setup', num: 'PROJECT 01', title: 'Build a cleaner desk setup', level: 'Beginner',
+          desc: 'Route cables out of sight, improve monitor height, and make your workspace feel calm.',
+          steps: [
+            'Clear everything off the desk and wipe down the surface.',
+            'Position the top of your monitor roughly at eye level.',
+            'Mount a power strip or surge protector under the desk.',
+            'Group power and display cables separately using Velcro ties.',
+            'Leave only daily essentials on the desk surface.'
+          ]
+        },
+        {
+          id: 'home-server', num: 'PROJECT 02', title: 'Turn an old laptop into a home server', level: 'Intermediate',
+          desc: 'Reuse idle hardware for file sharing, local backups, or lightweight self-hosted apps.',
+          steps: [
+            'Back up any old data from the laptop first.',
+            'Install a lightweight Linux distro (Ubuntu Server or Debian).',
+            'Set lid-close behavior to "ignore" so it stays awake when closed.',
+            'Assign a static local IP address in your router settings.',
+            'Set up SSH access and test connecting from your main PC.'
+          ]
+        },
+        {
+          id: 'network-map', num: 'PROJECT 03', title: 'Map your home network', level: 'Beginner',
+          desc: 'See every connected device, check Wi-Fi dead zones, and organize your router settings.',
+          steps: [
+            'Log into your router admin page and list connected devices.',
+            'Rename unknown devices so you recognize phones, PCs, and TVs.',
+            'Check Wi-Fi speed in each room to locate weak signal spots.',
+            'Confirm your router uses WPA2/WPA3 security with a strong password.'
+          ]
+        },
+        {
+          id: 'pc-cooling', num: 'PROJECT 04', title: 'Optimize PC cooling & noise', level: 'Beginner',
+          desc: 'Check idle/load temperatures and dial in a quieter fan curve without losing performance.',
+          steps: [
+            'Record baseline CPU/GPU temps at idle and during a 10-minute game test.',
+            'Clean dust filters and verify front fans pull air inward.',
+            'Enter BIOS and switch case fans to a smooth PWM curve.',
+            'Re-test temps and confirm noise is lower under load.'
+          ]
+        },
+        {
+          id: 'monitor-specs', num: 'PROJECT 05', title: 'Verify your monitor specs', level: 'Beginner',
+          desc: 'Make sure you are actually getting 144Hz/165Hz, proper scaling, and crisp colors.',
+          steps: [
+            'Open Display Settings → Advanced display and select your max refresh rate.',
+            'Check whether you are using DisplayPort or HDMI 2.0+ (avoid old cables).',
+            'Turn on Adaptive Sync / FreeSync / G-Sync if supported.',
+            'Set Windows scaling to 100% or 125% for sharp text.'
+          ]
+        },
+        {
+          id: 'backup-plan', num: 'PROJECT 06', title: 'Create a 3-2-1 backup plan', level: 'Beginner',
+          desc: 'Protect schoolwork, photos, and project files against accidental deletion or drive failure.',
+          steps: [
+            'List the folders you cannot afford to lose (Docs, Photos, Projects).',
+            'Copy them to an external USB drive or second internal drive.',
+            'Enable encrypted cloud sync for the most critical folders.',
+            'Test restoring one file to confirm your backup actually works.'
+          ]
+        }
+      ];
+
+      /* ================= HELPERS ================= */
+      const $ = (sel, ctx = document) => ctx.querySelector(sel);
+      const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+
+      // ronAmount is stored in RON; RATES[curr] converts RON -> active currency
+      function formatMoney(ronAmount, curr = activeCurrency) {
+        const val = ronAmount * RATES[curr];
+        if (curr === 'EUR') return `€${val.toFixed(0)}`;
+        if (curr === 'USD') return `$${val.toFixed(0)}`;
+        return `${Math.round(val).toLocaleString()} RON`;
+      }
+
+      function formatMoneyExact(val, curr = activeCurrency) {
+        if (curr === 'EUR') return `€${val.toFixed(2)}`;
+        if (curr === 'USD') return `$${val.toFixed(2)}`;
+        return `${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} RON`;
+      }
+
+      function toast(msg) {
+        const wrap = $('#toastContainer');
+        const el = document.createElement('div');
+        el.className = 'toast';
+        el.innerHTML = `<span class="toast-dot"></span><span>${msg}</span>`;
+        wrap.appendChild(el);
+        setTimeout(() => { el.style.opacity = '0'; el.style.transform = 'translateY(8px)'; el.style.transition = '.25s'; setTimeout(() => el.remove(), 260); }, 2800);
+      }
+
+      /* ================= ROUTING ================= */
+      function setRoute(route) {
+        $$('.view').forEach(v => v.classList.remove('active'));
+        const target = $(`#view-${route}`);
+        if (target) target.classList.add('active');
+        $$('.nav-link').forEach(b => b.classList.toggle('active', b.dataset.route === route));
+        $('#navLinks').classList.remove('open');
+        $('#mobileToggle').setAttribute('aria-expanded', 'false');
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+
+      $$('[data-route]').forEach(el => {
+        el.addEventListener('click', e => {
+          e.preventDefault();
+          const route = el.dataset.route;
+          setRoute(route);
+          if (el.dataset.openTool) openToolTab(el.dataset.openTool);
+        });
+      });
+
+      $('#mobileToggle').addEventListener('click', () => {
+        const nav = $('#navLinks');
+        const open = nav.classList.toggle('open');
+        $('#mobileToggle').setAttribute('aria-expanded', String(open));
+      });
+
+      /* ================= THEME SWITCHER ================= */
+      function applyAccent(hex) {
+        const r = parseInt(hex.slice(1, 3), 16);
+        const g = parseInt(hex.slice(3, 5), 16);
+        const b = parseInt(hex.slice(5, 7), 16);
+        document.documentElement.style.setProperty('--accent', hex);
+        document.documentElement.style.setProperty('--accent-rgb', `${r}, ${g}, ${b}`);
+      }
+
+      $('#themePreset').addEventListener('change', e => {
+        const val = e.target.value;
+        const map = { blue: '#31e5dc', white: '#e2f1ff', green: '#5ef2a4' };
+        if (map[val]) {
+          applyAccent(map[val]);
+          $('#customThemeColor').value = map[val];
+        }
+      });
+
+      $('#customThemeColor').addEventListener('input', e => {
+        $('#themePreset').value = 'custom';
+        applyAccent(e.target.value);
+      });
+
+      /* ================= HERO DASHBOARD TOGGLE ================= */
+      $('#dashToggle').addEventListener('click', () => {
+        dashHighLoad = !dashHighLoad;
+        if (dashHighLoad) {
+          $('#dashCpuBar').style.setProperty('--w', '84%');
+          $('#dashGpuBar').style.setProperty('--w', '96%');
+          $('#dashRamBar').style.setProperty('--w', '78%');
+          $('#dashCpuVal').textContent = '84% · 74°C';
+          $('#dashGpuVal').textContent = '96% · 71°C';
+          $('#dashRamVal').textContent = '78% · 12.5 GB';
+          $('#dashToggle').textContent = '● Return to Idle';
+          $('#dashCaption').textContent = 'Simulated 1440p gaming load active — temperatures stay well in spec.';
+        } else {
+          $('#dashCpuBar').style.setProperty('--w', '24%');
+          $('#dashGpuBar').style.setProperty('--w', '18%');
+          $('#dashRamBar').style.setProperty('--w', '41%');
+          $('#dashCpuVal').textContent = '24% · 42°C';
+          $('#dashGpuVal').textContent = '18% · 39°C';
+          $('#dashRamVal').textContent = '41% · 6.6 GB';
+          $('#dashToggle').textContent = '● Simulate Load';
+          $('#dashCaption').textContent = 'Interactive idle preview — click "Simulate Load" to test gaming load.';
+        }
+      });
+
+      /* ================= TOOL TABS ================= */
+      function openToolTab(tab) {
+        $$('[data-tool-tab]').forEach(b => b.classList.toggle('active', b.dataset.toolTab === tab));
+        $$('.tool-panel').forEach(p => p.classList.toggle('active', p.id === `panel-${tab}`));
+      }
+      $$('[data-tool-tab]').forEach(b => b.addEventListener('click', () => openToolTab(b.dataset.toolTab)));
+
+      /* ================= 1. BUDGET CALCULATOR ================= */
+      const budgetIds = ['b-cpu', 'b-gpu', 'b-mobo', 'b-ram', 'b-ssd', 'b-psu', 'b-case', 'b-other'];
+      function updateBudget() {
+        const sum = budgetIds.reduce((acc, id) => acc + (parseFloat($(`#${id}`).value) || 0), 0);
+        const limit = parseFloat($('#b-limit').value) || 0;
+        $('#budgetCurrLabel').textContent = activeCurrency;
+        $('#budgetTotal').textContent = formatMoneyExact(sum, activeCurrency);
+        const pct = limit > 0 ? (sum / limit) * 100 : 0;
+        $('#budgetPctText').textContent = `${pct.toFixed(1)}% of limit`;
+        const bar = $('#budgetBar');
+        bar.style.width = `${Math.min(pct, 100)}%`;
+        const diff = limit - sum;
+        const badge = $('#budgetBadge');
+        if (diff >= 0) {
+          bar.className = 'progress-bar-fill';
+          $('#budgetStatusNote').textContent = `You are ${formatMoneyExact(diff, activeCurrency)} under your target budget.`;
+          badge.textContent = 'Under Budget';
+          badge.style.color = 'var(--green)';
+          badge.style.borderColor = 'rgba(131,240,189,.35)';
+        } else {
+          bar.className = 'progress-bar-fill over';
+          $('#budgetStatusNote').textContent = `You are ${formatMoneyExact(Math.abs(diff), activeCurrency)} over your target budget.`;
+          badge.textContent = 'Over Budget';
+          badge.style.color = 'var(--danger)';
+          badge.style.borderColor = 'rgba(255,140,159,.4)';
+        }
+      }
+      [...budgetIds, 'b-limit'].forEach(id => $(`#${id}`).addEventListener('input', updateBudget));
+
+      $('#btnSaveBuild').addEventListener('click', () => {
+        const data = { curr: activeCurrency };
+        [...budgetIds, 'b-limit'].forEach(id => data[id] = $(`#${id}`).value);
+        localStorage.setItem('techlab_build', JSON.stringify(data));
+        toast('Build saved locally in your browser.');
+      });
+
+      $('#btnLoadBuild').addEventListener('click', () => {
+        const raw = localStorage.getItem('techlab_build');
+        if (!raw) return toast('No saved build found yet.');
+        const data = JSON.parse(raw);
+        [...budgetIds, 'b-limit'].forEach(id => { if (data[id] !== undefined) $(`#${id}`).value = data[id]; });
+        updateBudget();
+        toast('Saved build loaded.');
+      });
+
+      $('#btnResetBuild').addEventListener('click', () => {
+        const factor = RATES[activeCurrency];
+        const defaults = { 'b-cpu': 970, 'b-gpu': 1540, 'b-mobo': 650, 'b-ram': 560, 'b-ssd': 360, 'b-psu': 375, 'b-case': 425, 'b-other': 0, 'b-limit': 5250 };
+        Object.entries(defaults).forEach(([id, v]) => $(`#${id}`).value = Math.round(v * factor));
+        updateBudget();
+        toast('Reset to example build.');
+      });
+
+      $('#btnCopySummary').addEventListener('click', () => {
+        const lines = [
+          `**TechLab PC Build Summary (${activeCurrency})**`,
+          `- CPU: ${formatMoneyExact(parseFloat($('#b-cpu').value) || 0)}`,
+          `- GPU: ${formatMoneyExact(parseFloat($('#b-gpu').value) || 0)}`,
+          `- Motherboard: ${formatMoneyExact(parseFloat($('#b-mobo').value) || 0)}`,
+          `- RAM: ${formatMoneyExact(parseFloat($('#b-ram').value) || 0)}`,
+          `- Storage: ${formatMoneyExact(parseFloat($('#b-ssd').value) || 0)}`,
+          `- PSU: ${formatMoneyExact(parseFloat($('#b-psu').value) || 0)}`,
+          `- Case & Cooling: ${formatMoneyExact(parseFloat($('#b-case').value) || 0)}`,
+          `- Other: ${formatMoneyExact(parseFloat($('#b-other').value) || 0)}`,
+          `**Total:** ${$('#budgetTotal').textContent} (Limit: ${formatMoneyExact(parseFloat($('#b-limit').value) || 0)})`
+        ].join('\n');
+        const ta = document.createElement('textarea');
+        ta.value = lines;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+        toast('Markdown build summary copied to clipboard!');
+      });
+
+      $('#btnExportCsv').addEventListener('click', () => {
+        const rows = [['Part', `Price (${activeCurrency})`]];
+        budgetIds.forEach(id => rows.push([id.replace('b-', '').toUpperCase(), $(`#${id}`).value || '0']));
+        rows.push(['TOTAL', $('#budgetTotal').textContent.replace(/[^\d.]/g, '')]);
+        const csv = rows.map(r => r.join(',')).join('\n');
+        const blob = new Blob([csv], { type: 'text/csv' });
+        const a = document.createElement('a');
+        a.href = URL.createObjectURL(blob);
+        a.download = 'techlab-pc-build.csv';
+        a.click();
+        toast('CSV file exported.');
+      });
+
+      /* ================= 2. STORAGE CONVERTER ================= */
+      const UNIT_EXP = { KB: 1, MB: 2, GB: 3, TB: 4 };
+      function updateStorage() {
+        const val = parseFloat($('#st-val').value) || 0;
+        const from = $('#st-from').value;
+        const to = $('#st-to').value;
+        const bytes = val * Math.pow(1000, UNIT_EXP[from]);
+        const res = bytes / Math.pow(1000, UNIT_EXP[to]);
+        $('#stResult').textContent = `${res.toLocaleString(undefined, { maximumFractionDigits: 4 })} ${to}`;
+        const gib = bytes / Math.pow(1024, 3);
+        $('#stUsableNote').textContent = `Windows binary estimate: ~${gib.toFixed(1)} GiB usable formatted space.`;
+      }
+      ['st-val', 'st-from', 'st-to'].forEach(id => $(`#${id}`).addEventListener('input', updateStorage));
+      $('#btnSwapStorage').addEventListener('click', () => {
+        const f = $('#st-from').value;
+        $('#st-from').value = $('#st-to').value;
+        $('#st-to').value = f;
+        updateStorage();
+      });
+      $('#btnResetStorage').addEventListener('click', () => {
+        $('#st-val').value = 1; $('#st-from').value = 'TB'; $('#st-to').value = 'GB'; updateStorage();
+      });
+
+      /* ================= 3. POWER PLANNER ================= */
+      const STD_PSUS = [450, 550, 650, 750, 850, 1000, 1200];
+      function updatePsu() {
+        const cpu = parseFloat($('#p-cpu').value) || 0;
+        const gpu = parseFloat($('#p-gpu').value) || 0;
+        const other = parseFloat($('#p-other').value) || 0;
+        const raw = cpu + gpu + other;
+        const withHeadroom = Math.ceil(raw * 1.25);
+        const rec = STD_PSUS.find(w => w >= withHeadroom) || 1200;
+        const pct = Math.min(100, (raw / rec) * 100);
+        $('#psuRec').textContent = `${rec}W`;
+        $('#psuNote').textContent = `Raw load: ${raw}W · With +25% headroom: ${withHeadroom}W`;
+        $('#psuLoadPct').textContent = `${pct.toFixed(0)}% load on ${rec}W`;
+        const bar = $('#psuBar');
+        bar.style.width = `${pct}%`;
+        const badge = $('#psuBadge');
+        if (pct > 85) {
+          bar.className = 'progress-bar-fill over';
+          badge.textContent = 'Tight Margin'; badge.style.color = 'var(--danger)';
+        } else if (pct > 75) {
+          bar.className = 'progress-bar-fill warn';
+          badge.textContent = 'Moderate Load'; badge.style.color = 'var(--warn)';
+        } else {
+          bar.className = 'progress-bar-fill';
+          badge.textContent = 'Comfortable'; badge.style.color = 'var(--green)';
+        }
+      }
+      ['p-cpu', 'p-gpu', 'p-other'].forEach(id => $(`#${id}`).addEventListener('input', updatePsu));
+
+      /* ================= 4. COMPATIBILITY CHECKER ================= */
+      function updateCompat() {
+        const cSock = $('#c-cpu-sock').value;
+        const mSock = $('#c-mobo-sock').value;
+        const ram = $('#c-ram').value;
+        const mRam = $('#c-mobo-ram').value;
+        const psuW = parseFloat($('#c-psu-w').value) || 0;
+        const loadW = parseFloat($('#c-load-w').value) || 0;
+
+        const sockOk = cSock === mSock;
+        const ramOk = ram === mRam;
+        const ratio = psuW > 0 ? loadW / psuW : 1;
+        const psuClass = ratio <= 0.78 ? 'ok' : ratio <= 0.90 ? 'warn' : 'bad';
+        const psuTitle = ratio <= 0.78 ? 'Safe Headroom' : ratio <= 0.90 ? 'Tight Margin' : 'Underpowered PSU';
+        const psuDesc = `Estimated load is ${Math.round(ratio * 100)}% of your ${psuW}W PSU.`;
+
+        $('#compatResults').innerHTML = `
+          <div class="compat-card ${sockOk ? 'ok' : 'bad'}">
+            <h4>CPU / Motherboard Socket</h4>
+            <strong>${sockOk ? '✓ Compatible' : '✕ Socket Mismatch'}</strong>
+            <p>${sockOk ? `Both use ${cSock}.` : `CPU is ${cSock}, but motherboard is ${mSock}. They will not fit.`}</p>
+          </div>
+          <div class="compat-card ${ramOk ? 'ok' : 'bad'}">
+            <h4>Memory Generation</h4>
+            <strong>${ramOk ? '✓ Compatible' : '✕ DDR Mismatch'}</strong>
+            <p>${ramOk ? `Both support ${ram}.` : `RAM is ${ram}, but motherboard requires ${mRam}.`}</p>
+          </div>
+          <div class="compat-card ${psuClass}">
+            <h4>PSU Capacity</h4>
+            <strong>${psuClass === 'ok' ? '✓ ' : psuClass === 'warn' ? '⚠ ' : '✕ '}${psuTitle}</strong>
+            <p>${psuDesc}</p>
+          </div>
+        `;
+      }
+      ['c-cpu-sock', 'c-mobo-sock', 'c-ram', 'c-mobo-ram', 'c-psu-w', 'c-load-w'].forEach(id => $(`#${id}`).addEventListener('change', updateCompat));
+      ['c-psu-w', 'c-load-w'].forEach(id => $(`#${id}`).addEventListener('input', updateCompat));
+
+      /* ================= CURRENCY CONVERTER & LIVE RATES ================= */
+      function updateFx() {
+        const amt = parseFloat($('#fxAmount').value) || 0;
+        const from = $('#fxFrom').value;
+        const to = $('#fxTo').value;
+        const inRon = amt / RATES[from];
+        const out = inRon * RATES[to];
+        $('#fxOutputVal').textContent = `${out.toFixed(2)} ${to}`;
+        $('#fxOutputSub').textContent = `${amt.toFixed(2)} ${from} = ${out.toFixed(2)} ${to}`;
+        const eurInRon = 1 / RATES.EUR;
+        const usdInRon = 1 / RATES.USD;
+        $('#qEurRon').textContent = `${eurInRon.toFixed(2)} lei`;
+        $('#qEurUsd').textContent = `$${(eurInRon / usdInRon).toFixed(2)}`;
+        $('#qUsdRon').textContent = `${usdInRon.toFixed(2)} lei`;
+      }
+
+      async function fetchLiveRates() {
+        $('#fxStatus').textContent = '↻ Checking Frankfurter API...';
+        $('#fxStatus').className = 'rate-status';
+        try {
+          const res = await fetch('https://api.frankfurter.app/latest?from=EUR&to=RON,USD');
+          if (!res.ok) throw new Error('HTTP ' + res.status);
+          const data = await res.json();
+          if (data.rates && data.rates.RON && data.rates.USD) {
+            // Frankfurter returns rates relative to 1 EUR: ronPerEur and usdPerEur
+            const ronPerEur = data.rates.RON;
+            const usdPerEur = data.rates.USD;
+            const ronPerUsd = ronPerEur / usdPerEur;
+            RATES.EUR = 1 / ronPerEur;
+            RATES.USD = 1 / ronPerUsd;
+            $('#fxStatus').textContent = `● Live rates updated (${data.date})`;
+            $('#fxStatus').className = 'rate-status ok';
+            $('#qSource').textContent = 'Frankfurter Live';
+            updateFx(); renderRankings(); renderPriceGrid();
+          }
+        } catch (err) {
+          $('#fxStatus').textContent = '● Using fallback reference rates (offline/blocked)';
+          $('#fxStatus').className = 'rate-status warn';
+          $('#qSource').textContent = 'Reference Fallback';
+        }
+      }
+
+      ['fxAmount', 'fxFrom', 'fxTo'].forEach(id => $(`#${id}`).addEventListener('input', updateFx));
+      $('#fxSwap').addEventListener('click', () => {
+        const f = $('#fxFrom').value; $('#fxFrom').value = $('#fxTo').value; $('#fxTo').value = f; updateFx();
+      });
+      $('#fxRefresh').addEventListener('click', fetchLiveRates);
+
+      /* ================= GLOBAL CURRENCY SWITCHER ================= */
+      $('#globalCurrency').addEventListener('change', e => {
+        const newCurr = e.target.value;
+        const ratio = RATES[newCurr] / RATES[activeCurrency];
+        [...budgetIds, 'b-limit'].forEach(id => {
+          const cur = parseFloat($(`#${id}`).value) || 0;
+          $(`#${id}`).value = Math.round(cur * ratio);
+        });
+        activeCurrency = newCurr;
+        updateBudget();
+        renderRankings();
+        renderPriceGrid();
+        toast(`Switched display currency to ${newCurr}.`);
+      });
+
+      /* ================= ADD TO BUILD (ONE-CLICK) ================= */
+      function addPartToBuild(partId) {
+        const p = PARTS.find(x => x.id === partId);
+        if (!p) return;
+        const fieldMap = { CPU: 'b-cpu', GPU: 'b-gpu', RAM: 'b-ram', SSD: 'b-ssd', Motherboard: 'b-mobo', PSU: 'b-psu' };
+        const target = fieldMap[p.cat];
+        if (target) $(`#${target}`).value = Math.round(p.ron * RATES[activeCurrency]);
+        if (p.cat === 'CPU' && p.watts) { $('#p-cpu').value = p.watts; }
+        if (p.cat === 'GPU' && p.watts) { $('#p-gpu').value = p.watts; }
+        if (p.socket) { $('#c-cpu-sock').value = p.socket; }
+        if (p.ram) { $('#c-ram').value = p.ram; }
+        updateBudget(); updatePsu(); updateCompat();
+        toast(`Added ${p.name} (${formatMoney(p.ron)}) to your build!`);
+      }
+
+      /* ================= PERFORMANCE INDEX TABLE ================= */
+      function renderRankings() {
+        const q = ($('#rankSearch').value || '').toLowerCase();
+        const sort = $('#rankSort').value;
+        let items = PARTS.filter(p => p.cat === currentRankCat && (p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.maker.toLowerCase().includes(q)));
+        // Value score normalized cleanly for RON estimates
+        items = items.map(p => ({ ...p, value: Math.round((p.perf / Math.max(p.ron, 1)) * 500) }));
+        if (sort === 'perf') items.sort((a, b) => b.perf - a.perf);
+        if (sort === 'value') items.sort((a, b) => b.value - a.value);
+        if (sort === 'price') items.sort((a, b) => a.ron - b.ron);
+
+        const body = $('#rankTableBody');
+        if (!items.length) {
+          body.innerHTML = `<tr><td colspan="7" style="text-align:center;color:var(--muted);padding:24px">No matching parts found.</td></tr>`;
+          return;
+        }
+        body.innerHTML = items.map((p, idx) => `
+          <tr>
+            <td><span class="compare-rank">${idx + 1}</span></td>
+            <td><div class="compare-part-name">${p.name}</div><span class="compare-maker">${p.maker}</span></td>
+            <td>${p.spec}</td>
+            <td><strong>${p.perf}/100</strong><div class="compare-track"><span style="width:${p.perf}%"></span></div></td>
+            <td class="compare-price">${formatMoney(p.ron)}</td>
+            <td class="compare-value">${p.value} pts</td>
+            <td><button class="btn small primary" data-add-part="${p.id}">+ Add</button></td>
+          </tr>
+        `).join('');
+        $$('[data-add-part]', body).forEach(b => b.addEventListener('click', () => addPartToBuild(b.dataset.addPart)));
+      }
+
+      $$('[data-rank-cat]').forEach(b => b.addEventListener('click', () => {
+        currentRankCat = b.dataset.rankCat;
+        $$('[data-rank-cat]').forEach(x => x.classList.toggle('active', x === b));
+        renderRankings();
+      }));
+      $('#rankSearch').addEventListener('input', renderRankings);
+      $('#rankSort').addEventListener('change', renderRankings);
+
+      /* ================= COMPONENT PRICE GUIDE GRID ================= */
+      function renderPriceGrid() {
+        const q = ($('#priceSearch').value || '').toLowerCase();
+        const items = PARTS.filter(p => (currentPriceCat === 'All' || p.cat === currentPriceCat) && (p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.maker.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+        const grid = $('#priceGrid');
+        if (!items.length) {
+          grid.innerHTML = `<div class="card" style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted)">No components match your filter.</div>`;
+          return;
+        }
+        grid.innerHTML = items.map(p => `
+          <article class="card price-card">
+            <div class="price-card-top">
+              <span class="price-category">${p.cat}</span>
+              <span class="price-badge">Index ${p.perf}</span>
+            </div>
+            <h3>${p.name}</h3>
+            <div class="price-subtitle">${p.maker} · ${p.spec}</div>
+            <div class="price-value">${formatMoney(p.ron)}</div>
+            <div class="price-base">Est. RO base: ${p.ron.toLocaleString()} RON</div>
+            <div class="price-card-foot">
+              <span class="tag">Est. RON · Dec 2026</span>
+              <button class="btn small primary" data-add-grid="${p.id}">Add to Build</button>
+            </div>
+          </article>
+        `).join('');
+        $$('[data-add-grid]', grid).forEach(b => b.addEventListener('click', () => addPartToBuild(b.dataset.addGrid)));
+      }
+
+      $$('[data-price-cat]').forEach(b => b.addEventListener('click', () => {
+        currentPriceCat = b.dataset.priceCat;
+        $$('[data-price-cat]').forEach(x => x.classList.toggle('active', x === b));
+        renderPriceGrid();
+      }));
+      $('#priceSearch').addEventListener('input', renderPriceGrid);
+
+      /* ================= GUIDES & MODAL ================= */
+      function renderGuides() {
+        const q = ($('#guideSearch').value || '').toLowerCase();
+        const items = GUIDES.filter(g => (currentGuideCat === 'All' || g.cat === currentGuideCat) && (g.title.toLowerCase().includes(q) || g.summary.toLowerCase().includes(q)));
+        const grid = $('#guideGrid');
+        grid.innerHTML = items.map(g => `
+          <article class="card guide-card" data-guide-id="${g.id}">
+            <div class="guide-meta"><span class="tag">${g.cat}</span><span>· ${g.read} read</span></div>
+            <h3>${g.title}</h3>
+            <p>${g.summary}</p>
+            <div class="card-bottom"><span class="text-link">Read guide →</span></div>
+          </article>
+        `).join('');
+        $$('[data-guide-id]', grid).forEach(c => c.addEventListener('click', () => openGuideModal(c.dataset.guideId)));
+      }
+
+      function renderHomeGuides() {
+        $('#homeGuidesPreview').innerHTML = GUIDES.slice(0, 3).map(g => `
+          <article class="card guide-card" data-home-guide="${g.id}">
+            <div class="guide-meta"><span class="tag">${g.cat}</span><span>· ${g.read} read</span></div>
+            <h3>${g.title}</h3>
+            <p>${g.summary}</p>
+            <div class="card-bottom"><span class="text-link">Read guide →</span></div>
+          </article>
+        `).join('');
+        $$('[data-home-guide]').forEach(c => c.addEventListener('click', () => openGuideModal(c.dataset.homeGuide)));
+      }
+
+      function openGuideModal(id) {
+        const g = GUIDES.find(x => x.id === id);
+        if (!g) return;
+        $('#modalKicker').textContent = `TECHLAB GUIDE · ${g.cat.toUpperCase()} · ${g.read}`;
+        $('#modalTitle').textContent = g.title;
+        $('#modalBody').innerHTML = `
+          <p>${g.summary}</p>
+          <h3>Key Takeaways</h3>
+          <ul style="padding-left:20px">${g.points.map(pt => `<li style="margin-bottom:8px">${pt}</li>`).join('')}</ul>
+        `;
+        $('#modalBackdrop').classList.add('open');
+      }
+
+      $$('[data-guide-cat]').forEach(b => b.addEventListener('click', () => {
+        currentGuideCat = b.dataset.guideCat;
+        $$('[data-guide-cat]').forEach(x => x.classList.toggle('active', x === b));
+        renderGuides();
+      }));
+      $('#guideSearch').addEventListener('input', renderGuides);
+
+      /* ================= PROJECTS & INTERACTIVE CHECKLISTS ================= */
+      function getSavedChecks(projId) {
+        try { return JSON.parse(localStorage.getItem(`techlab_proj_${projId}`) || '[]'); } catch { return []; }
+      }
+      function renderProjects() {
+        $('#projectGrid').innerHTML = PROJECTS.map(p => {
+          const done = getSavedChecks(p.id).length;
+          return `
+            <article class="card project-card" data-proj-id="${p.id}">
+              <div class="project-num">${p.num} · ${p.level}</div>
+              <h3>${p.title}</h3>
+              <p>${p.desc}</p>
+              <div class="card-bottom">
+                <span class="tag">${done}/${p.steps.length} steps</span>
+                <span class="text-link">Explore project →</span>
+              </div>
+            </article>
+          `;
+        }).join('');
+        $$('[data-proj-id]').forEach(c => c.addEventListener('click', () => openProjectModal(c.dataset.projId)));
+      }
+
+      function openProjectModal(id) {
+        const p = PROJECTS.find(x => x.id === id);
+        if (!p) return;
+        const saved = getSavedChecks(p.id);
+        $('#modalKicker').textContent = `${p.num} · ${p.level.toUpperCase()}`;
+        $('#modalTitle').textContent = p.title;
+        $('#modalBody').innerHTML = `
+          <p>${p.desc}</p>
+          <h3>Interactive Checklist (Saved Locally)</h3>
+          <ul class="checklist">
+            ${p.steps.map((s, i) => `
+              <label class="check-item ${saved.includes(i) ? 'done' : ''}">
+                <input type="checkbox" data-step-idx="${i}" ${saved.includes(i) ? 'checked' : ''}>
+                <span>${s}</span>
+              </label>
+            `).join('')}
+          </ul>
+        `;
+        $$('[data-step-idx]', $('#modalBody')).forEach(cb => {
+          cb.addEventListener('change', () => {
+            const idx = parseInt(cb.dataset.stepIdx, 10);
+            let list = getSavedChecks(p.id);
+            if (cb.checked) { if (!list.includes(idx)) list.push(idx); cb.closest('.check-item').classList.add('done'); }
+            else { list = list.filter(x => x !== idx); cb.closest('.check-item').classList.remove('done'); }
+            localStorage.setItem(`techlab_proj_${p.id}`, JSON.stringify(list));
+            renderProjects();
+          });
+        });
+        $('#modalBackdrop').classList.add('open');
+      }
+
+      /* Close Modal */
+      $('#modalClose').addEventListener('click', () => $('#modalBackdrop').classList.remove('open'));
+      $('#modalBackdrop').addEventListener('click', e => { if (e.target === $('#modalBackdrop')) $('#modalBackdrop').classList.remove('open'); });
+
+      /* ================= INITIALIZE ================= */
+      updateBudget();
+      updateStorage();
+      updatePsu();
+      updateCompat();
+      updateFx();
+      renderRankings();
+      renderPriceGrid();
+      renderGuides();
+      renderHomeGuides();
+      renderProjects();
+      fetchLiveRates(); // Attempt live update without blocking initial render
+    })();
+  </script>
+</body>
+</html>
