@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#070b12">
-  <meta name="description" content="TechLab — PC build tools, EUR/RON/USD currency converter, Romanian component price references, hardware guides and practical tech projects.">
-  <title>TechLab — Hardware rankings, price comparison and PC tools</title>
+  <meta name="description" content="TechLab 5.1 — PC build tools, RON/EUR/USD currency converter, approximate Romanian component price estimates, hardware guides and practical tech projects.">
+  <title>TechLab 5.1 — Hardware rankings, price comparison and PC tools</title>
   <!-- Load Inter font for crisp typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -978,8 +978,8 @@
   <!-- HEADER -->
   <header class="site-header">
     <div class="wrap nav">
-      <a class="brand" href="#home" data-route="home" aria-label="TechLab home">
-        <span class="brand-mark">T</span><span>TechLab</span>
+      <a class="brand" href="#home" data-route="home" aria-label="TechLab 5.1 home">
+        <span class="brand-mark">T</span><span>TechLab 5.1</span>
       </a>
       <nav class="nav-links" id="navLinks" aria-label="Main navigation">
         <button class="nav-link active" data-route="home">Home</button>
@@ -989,11 +989,11 @@
         <button class="nav-link" data-route="explore">Explore</button>
       </nav>
       <div class="nav-actions">
-        <label class="currency-switch" title="Display prices in your preferred currency">
+        <label class="currency-switch" title="Display prices in your preferred currency (RON base estimates)">
           <span>Currency</span>
           <select id="globalCurrency" aria-label="Display currency">
-            <option value="EUR" selected>€ EUR</option>
-            <option value="RON">lei RON</option>
+            <option value="RON" selected>lei RON</option>
+            <option value="EUR">€ EUR</option>
             <option value="USD">$ USD</option>
           </select>
         </label>
@@ -1036,11 +1036,11 @@
 
           <div class="dashboard-shell">
             <div class="dashboard">
-              <div class="dash-top">
-                <span>TECHLAB / SYSTEM OVERVIEW</span>
-                <button class="dash-toggle" id="dashToggle" type="button">● Simulate Load</button>
-              </div>
-              <div class="dash-bars">
+            <div class="dash-top">
+              <span>TECHLAB 5.1 / SYSTEM OVERVIEW</span>
+              <button class="dash-toggle" id="dashToggle" type="button">● Simulate Load</button>
+            </div>
+            <div class="dash-bars">
                 <div>
                   <div class="bar-head"><span>Processor (CPU)</span><small id="dashCpuVal">24% · 42°C</small></div>
                   <div class="track"><div class="fill" id="dashCpuBar" style="--w:24%"></div></div>
@@ -1129,9 +1129,9 @@
       <div class="wrap section" style="padding-top:0">
         <div class="feature-band">
           <div>
-            <div class="section-kicker" style="margin-bottom:6px">Market Snapshot · Dec 2026</div>
-            <h3>Compare parts and send them straight to your build.</h3>
-            <p>Browse our populated Romanian market price references in EUR, RON, or USD, check performance-per-euro value scores, and click "Add to Build" to update your calculator automatically.</p>
+            <div class="section-kicker" style="margin-bottom:6px">Estimated RO Market · Dec 2026</div>
+            <h3>Compare expanded RON price estimates and send parts straight to your build.</h3>
+            <p>Browse approximate Romanian market estimates in RON (convertible to EUR or USD) across CPUs, GPUs, DDR4/DDR5 RAM, and SATA/NVMe SSDs, then click "Add to Build" to update your calculator automatically.</p>
           </div>
           <button class="btn primary" data-route="prices">Open Prices &amp; Rankings ↗</button>
         </div>
@@ -1183,27 +1183,27 @@
         <!-- 1. PC Build Budget Calculator -->
         <div class="card tool-panel active" id="panel-budget">
           <h3>PC Build Budget Calculator</h3>
-          <p>Enter component prices in the active currency (<strong id="budgetCurrLabel">EUR</strong>) or click "Add to Build" from the Prices &amp; Rankings page.</p>
+          <p>Enter component prices in the active currency (<strong id="budgetCurrLabel">RON</strong>) or click "Add to Build" from the Prices &amp; Rankings page.</p>
           <div class="form-grid">
-            <div class="field"><label for="b-cpu">Processor (CPU)</label><input id="b-cpu" type="number" min="0" step="1" value="195"></div>
-            <div class="field"><label for="b-gpu">Graphics Card (GPU)</label><input id="b-gpu" type="number" min="0" step="1" value="310"></div>
-            <div class="field"><label for="b-mobo">Motherboard</label><input id="b-mobo" type="number" min="0" step="1" value="130"></div>
-            <div class="field"><label for="b-ram">Memory (RAM)</label><input id="b-ram" type="number" min="0" step="1" value="95"></div>
-            <div class="field"><label for="b-ssd">Storage (SSD / NVMe)</label><input id="b-ssd" type="number" min="0" step="1" value="72"></div>
-            <div class="field"><label for="b-psu">Power Supply (PSU)</label><input id="b-psu" type="number" min="0" step="1" value="75"></div>
-            <div class="field"><label for="b-case">Case &amp; Cooling</label><input id="b-case" type="number" min="0" step="1" value="85"></div>
+            <div class="field"><label for="b-cpu">Processor (CPU)</label><input id="b-cpu" type="number" min="0" step="1" value="970"></div>
+            <div class="field"><label for="b-gpu">Graphics Card (GPU)</label><input id="b-gpu" type="number" min="0" step="1" value="1540"></div>
+            <div class="field"><label for="b-mobo">Motherboard</label><input id="b-mobo" type="number" min="0" step="1" value="650"></div>
+            <div class="field"><label for="b-ram">Memory (RAM)</label><input id="b-ram" type="number" min="0" step="1" value="560"></div>
+            <div class="field"><label for="b-ssd">Storage (SSD / NVMe)</label><input id="b-ssd" type="number" min="0" step="1" value="360"></div>
+            <div class="field"><label for="b-psu">Power Supply (PSU)</label><input id="b-psu" type="number" min="0" step="1" value="375"></div>
+            <div class="field"><label for="b-case">Case &amp; Cooling</label><input id="b-case" type="number" min="0" step="1" value="425"></div>
             <div class="field"><label for="b-other">Other / Peripherals</label><input id="b-other" type="number" min="0" step="1" value="0"></div>
-            <div class="field"><label for="b-limit">Target Budget Limit</label><input id="b-limit" type="number" min="0" step="1" value="1050"></div>
+            <div class="field"><label for="b-limit">Target Budget Limit</label><input id="b-limit" type="number" min="0" step="1" value="5250"></div>
           </div>
 
           <div class="result-box">
             <div>
               <div class="result-label">Estimated Total</div>
-              <div class="result-value" id="budgetTotal">€962.00</div>
-              <div class="result-note" id="budgetStatusNote">You are €88.00 under your target budget.</div>
+              <div class="result-value" id="budgetTotal">4,880.00 RON</div>
+              <div class="result-note" id="budgetStatusNote">You are 370.00 RON under your target budget.</div>
             </div>
             <div class="result-side">
-              <div id="budgetPctText">91.6% of limit</div>
+              <div id="budgetPctText">93.0% of limit</div>
               <span class="tag" id="budgetBadge" style="margin-top:6px;display:inline-block;color:var(--green);border-color:rgba(131,240,189,.35)">Under Budget</span>
             </div>
           </div>
@@ -1332,9 +1332,9 @@
     <section class="view" id="view-prices" aria-labelledby="prices-title">
       <div class="wrap">
         <div class="page-hero">
-          <div class="eyebrow"><span class="dot"></span> Market Snapshot · December 2026</div>
+          <div class="eyebrow"><span class="dot"></span> Estimated RO Market · December 2026</div>
           <h1 id="prices-title">Prices &amp; Hardware <span class="gradient-text">Rankings</span></h1>
-          <p>Live EUR/RON/USD conversion with instant fallback rates, performance-per-euro rankings, and one-click "Add to Build" integration into your Budget, Power, and Compatibility tools.</p>
+          <p>Approximate Romanian market estimates in RON with RON/EUR/USD conversion, performance and value rankings, and one-click "Add to Build" integration into your Budget, Power, and Compatibility tools.</p>
         </div>
 
         <!-- Currency Converter -->
@@ -1384,9 +1384,9 @@
 
         <!-- Performance Index Table -->
         <div class="card compare-panel">
-          <div class="card-kicker">TechLab Performance Index</div>
+          <div class="card-kicker">TechLab 5.1 Performance Index</div>
           <h3 style="margin:6px 0 4px;font-size:22px">Hardware Rankings &amp; Value Score</h3>
-          <p style="color:var(--muted);font-size:13px;margin:0">Indicative relative performance and price-to-performance rankings based on December 2026 Romanian retail snapshots.</p>
+          <p style="color:var(--muted);font-size:13px;margin:0">Indicative relative performance and price-to-performance rankings based on approximate December 2026 Romanian market estimates in RON.</p>
 
           <div class="compare-toolbar">
             <div class="compare-tabs" id="rankTabs">
@@ -1447,7 +1447,7 @@
           </div>
           <div class="price-grid" id="priceGrid"></div>
           <div class="price-disclaimer">
-            <strong>Disclaimer:</strong> All prices shown are indicative Romanian market reference snapshots (December 2026) converted live using EUR/RON/USD rates. Retail listings fluctuate frequently due to promotions, stock, and VAT. Performance and value scores are estimates for comparison.
+            <strong>Disclaimer &amp; Estimates Notice:</strong> All prices shown are <strong>approximate Romanian market estimates in RON</strong> (December 2026), converted across RON, EUR, and USD using live Frankfurter rates or fallback reference rates. Actual retail prices in Romania vary frequently by store, stock, promotions, and VAT. Performance and value scores are indicative estimates for comparison.
           </div>
         </div>
       </div>
@@ -1513,7 +1513,7 @@
   <!-- FOOTER -->
   <footer class="footer">
     <div class="wrap footer-inner">
-      <div><strong>TechLab</strong> · Free local PC utilities, price references, and practical hardware guides.</div>
+      <div><strong>TechLab 5.1</strong> · Free local PC utilities, approximate RON price estimates, and practical hardware guides.</div>
       <div class="footer-links">
         <button data-route="home">Home</button>
         <button data-route="tools">Tools</button>
@@ -1542,42 +1542,78 @@
       'use strict';
 
       /* ================= STATE & EXCHANGE RATES ================= */
-      const RATES = { EUR: 1, RON: 4.98, USD: 1.08 }; // Immediate reliable fallback rates
-      const SYMBOLS = { EUR: '€', RON: 'lei ', USD: '$' };
-      let activeCurrency = 'EUR';
+      // RON is the primary stored reference currency (1 EUR ≈ 4.98 RON, 1 USD ≈ 4.61 RON)
+      const RATES = { RON: 1, EUR: 1 / 4.98, USD: 1 / 4.61 };
+      let activeCurrency = 'RON';
       let currentRankCat = 'GPU';
       let currentPriceCat = 'All';
       let currentGuideCat = 'All';
       let dashHighLoad = false;
 
-      /* ================= HARDWARE DATA (Dec 2026 RO Market Snapshot) ================= */
+      /* ================= HARDWARE DATA (Estimated RO Market in RON · Dec 2026) ================= */
       const PARTS = [
-        // GPUs
-        { id: 'gpu-1', cat: 'GPU', name: 'RTX 4070 Super 12GB', maker: 'NVIDIA / Partner', spec: '1440p Ultra · 220W', perf: 94, eur: 625, watts: 220 },
-        { id: 'gpu-2', cat: 'GPU', name: 'RX 7800 XT 16GB', maker: 'AMD Radeon', spec: '1440p High · 263W', perf: 88, eur: 515, watts: 263 },
-        { id: 'gpu-3', cat: 'GPU', name: 'RTX 4060 8GB', maker: 'NVIDIA / Partner', spec: '1080p High · 115W', perf: 68, eur: 310, watts: 115 },
-        { id: 'gpu-4', cat: 'GPU', name: 'RX 7600 8GB', maker: 'AMD Radeon', spec: '1080p High · 165W', perf: 63, eur: 265, watts: 165 },
-        { id: 'gpu-5', cat: 'GPU', name: 'RTX 4050 Laptop 6GB', maker: 'Mobile GPU Reference', spec: '1080p Mid · 75W', perf: 49, eur: 240, watts: 75 },
-        // CPUs
-        { id: 'cpu-1', cat: 'CPU', name: 'Ryzen 7 7800X3D', maker: 'AMD · AM5', spec: '8C/16T · 3D V-Cache', perf: 98, eur: 410, watts: 120, socket: 'AM5' },
-        { id: 'cpu-2', cat: 'CPU', name: 'Core i5-14600K', maker: 'Intel · LGA1700', spec: '14C/20T · Unlocked', perf: 86, eur: 275, watts: 181, socket: 'LGA1700' },
-        { id: 'cpu-3', cat: 'CPU', name: 'Ryzen 5 7600', maker: 'AMD · AM5', spec: '6C/12T · 65W TDP', perf: 76, eur: 195, watts: 88, socket: 'AM5' },
-        { id: 'cpu-4', cat: 'CPU', name: 'Core i5-13400F', maker: 'Intel · LGA1700', spec: '10C/16T · Budget', perf: 66, eur: 155, watts: 65, socket: 'LGA1700' },
-        { id: 'cpu-5', cat: 'CPU', name: 'Ryzen 5 5600', maker: 'AMD · AM4', spec: '6C/12T · Value King', perf: 58, eur: 115, watts: 65, socket: 'AM4' },
-        // RAM
-        { id: 'ram-1', cat: 'RAM', name: '32GB DDR5-6000 CL30', maker: 'Dual Channel Kit', spec: '2×16GB · EXPO/XMP', perf: 95, eur: 112, ram: 'DDR5' },
-        { id: 'ram-2', cat: 'RAM', name: '16GB DDR5-5600 CL36', maker: 'Dual Channel Kit', spec: '2×8GB · Entry DDR5', perf: 78, eur: 68, ram: 'DDR5' },
-        { id: 'ram-3', cat: 'RAM', name: '32GB DDR4-3200 CL16', maker: 'Dual Channel Kit', spec: '2×16GB · AM4/DDR4', perf: 72, eur: 66, ram: 'DDR4' },
-        { id: 'ram-4', cat: 'RAM', name: '16GB DDR4-3200 CL16', maker: 'Dual Channel Kit', spec: '2×8GB · Budget', perf: 60, eur: 39, ram: 'DDR4' },
-        // SSDs
-        { id: 'ssd-1', cat: 'SSD', name: '2TB NVMe PCIe 4.0', maker: 'DRAM TLC Class', spec: '7,000 MB/s Read', perf: 96, eur: 138 },
-        { id: 'ssd-2', cat: 'SSD', name: '1TB NVMe PCIe 4.0', maker: 'Mainstream TLC', spec: '5,000 MB/s Read', perf: 84, eur: 72 },
-        { id: 'ssd-3', cat: 'SSD', name: '1TB NVMe PCIe 3.0', maker: 'Budget NVMe', spec: '3,500 MB/s Read', perf: 68, eur: 54 },
-        // Motherboards & PSUs (for Price Guide)
-        { id: 'mobo-1', cat: 'Motherboard', name: 'B650 ATX Wi-Fi', maker: 'AMD AM5', spec: 'DDR5 · 2× M.2', perf: 85, eur: 165, socket: 'AM5', ram: 'DDR5' },
-        { id: 'mobo-2', cat: 'Motherboard', name: 'B760M mATX', maker: 'Intel LGA1700', spec: 'DDR4/DDR5 options', perf: 78, eur: 125, socket: 'LGA1700', ram: 'DDR5' },
-        { id: 'psu-1', cat: 'PSU', name: '750W 80+ Gold Modular', maker: 'ATX 3.0 Ready', spec: '10-yr warranty class', perf: 92, eur: 105 },
-        { id: 'psu-2', cat: 'PSU', name: '650W 80+ Bronze', maker: 'Budget Mainstream', spec: 'Good for 1080p builds', perf: 76, eur: 65 }
+        // GPUs — NVIDIA GTX & RTX + AMD Radeon RX (Budget to Enthusiast, est. RON)
+        { id: 'gpu-gtx1650', cat: 'GPU', name: 'GeForce GTX 1650 4GB (Est.)', maker: 'NVIDIA · Budget Entry', spec: '1080p Light · ~75W', perf: 36, ron: 720, watts: 75 },
+        { id: 'gpu-gtx1660s', cat: 'GPU', name: 'GeForce GTX 1660 Super 6GB (Est.)', maker: 'NVIDIA · Value 1080p', spec: '1080p Medium · ~125W', perf: 48, ron: 950, watts: 125 },
+        { id: 'gpu-rtx3050', cat: 'GPU', name: 'GeForce RTX 3050 6GB/8GB (Est.)', maker: 'NVIDIA Ampere', spec: '1080p DLSS · ~130W', perf: 52, ron: 1090, watts: 130 },
+        { id: 'gpu-rtx4060', cat: 'GPU', name: 'GeForce RTX 4060 8GB (Est.)', maker: 'NVIDIA Ada', spec: '1080p High · ~115W', perf: 68, ron: 1540, watts: 115 },
+        { id: 'gpu-rtx4070s', cat: 'GPU', name: 'GeForce RTX 4070 Super 12GB (Est.)', maker: 'NVIDIA Ada', spec: '1440p Ultra · ~220W', perf: 91, ron: 3110, watts: 220 },
+        { id: 'gpu-rtx5060', cat: 'GPU', name: 'GeForce RTX 5060 8GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1080p/1440p · ~145W', perf: 76, ron: 1790, watts: 145 },
+        { id: 'gpu-rtx5060ti', cat: 'GPU', name: 'GeForce RTX 5060 Ti 16GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1440p Ready · ~180W', perf: 84, ron: 2390, watts: 180 },
+        { id: 'gpu-rtx5070', cat: 'GPU', name: 'GeForce RTX 5070 12GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1440p High/Ultra · ~250W', perf: 94, ron: 3190, watts: 250 },
+        { id: 'gpu-rtx5070ti', cat: 'GPU', name: 'GeForce RTX 5070 Ti 16GB (Est.)', maker: 'NVIDIA Blackwell', spec: '1440p/4K · ~300W', perf: 99, ron: 4390, watts: 300 },
+        { id: 'gpu-rx580', cat: 'GPU', name: 'Radeon RX 580 8GB (Est.)', maker: 'AMD Polaris · Budget', spec: '1080p Entry · ~185W', perf: 42, ron: 620, watts: 185 },
+        { id: 'gpu-rx6600', cat: 'GPU', name: 'Radeon RX 6600 8GB (Est.)', maker: 'AMD RDNA 2', spec: '1080p Value · ~132W', perf: 58, ron: 1050, watts: 132 },
+        { id: 'gpu-rx7600', cat: 'GPU', name: 'Radeon RX 7600 8GB (Est.)', maker: 'AMD RDNA 3', spec: '1080p High · ~165W', perf: 65, ron: 1320, watts: 165 },
+        { id: 'gpu-rx7800xt', cat: 'GPU', name: 'Radeon RX 7800 XT 16GB (Est.)', maker: 'AMD RDNA 3', spec: '1440p 16GB · ~263W', perf: 88, ron: 2560, watts: 263 },
+        { id: 'gpu-rx9060xt', cat: 'GPU', name: 'Radeon RX 9060 XT 16GB (Est.)', maker: 'AMD RDNA 4', spec: '1080p/1440p · ~170W', perf: 81, ron: 2090, watts: 170 },
+        { id: 'gpu-rx9070xt', cat: 'GPU', name: 'Radeon RX 9070 XT 16GB (Est.)', maker: 'AMD RDNA 4', spec: '1440p/4K Enthusiast · ~304W', perf: 97, ron: 3690, watts: 304 },
+
+        // CPUs — Intel Core i3/i5/i7/i9 & AMD Ryzen 3/5/7/9 (Budget to High-End, est. RON)
+        { id: 'cpu-i3-12100f', cat: 'CPU', name: 'Core i3-12100F (Est.)', maker: 'Intel · LGA1700 Budget', spec: '4C/8T · Up to 4.3GHz · ~58W', perf: 46, ron: 430, watts: 58, socket: 'LGA1700' },
+        { id: 'cpu-i3-14100f', cat: 'CPU', name: 'Core i3-14100F (Est.)', maker: 'Intel · LGA1700 Budget', spec: '4C/8T · Up to 4.7GHz · ~60W', perf: 52, ron: 540, watts: 60, socket: 'LGA1700' },
+        { id: 'cpu-i5-12400f', cat: 'CPU', name: 'Core i5-12400F (Est.)', maker: 'Intel · LGA1700 Mainstream', spec: '6C/12T · Up to 4.4GHz · ~65W', perf: 60, ron: 610, watts: 65, socket: 'LGA1700' },
+        { id: 'cpu-i5-14600k', cat: 'CPU', name: 'Core i5-14600K (Est.)', maker: 'Intel · LGA1700 Mid-High', spec: '14C/20T · Unlocked · ~181W', perf: 85, ron: 1370, watts: 181, socket: 'LGA1700' },
+        { id: 'cpu-i7-14700k', cat: 'CPU', name: 'Core i7-14700K (Est.)', maker: 'Intel · LGA1700 High-End', spec: '20C/28T · Unlocked · ~253W', perf: 93, ron: 1990, watts: 253, socket: 'LGA1700' },
+        { id: 'cpu-i9-14900k', cat: 'CPU', name: 'Core i9-14900K (Est.)', maker: 'Intel · LGA1700 Flagship', spec: '24C/32T · Up to 6.0GHz · ~253W', perf: 98, ron: 2790, watts: 253, socket: 'LGA1700' },
+        { id: 'cpu-r3-4100', cat: 'CPU', name: 'Ryzen 3 4100 (Est.)', maker: 'AMD · AM4 Ultra-Budget', spec: '4C/8T · Zen 2 · ~65W', perf: 38, ron: 340, watts: 65, socket: 'AM4' },
+        { id: 'cpu-r3-5500', cat: 'CPU', name: 'Ryzen 3 / 5 5500 Class (Est.)', maker: 'AMD · AM4 Budget', spec: '6C/12T · Zen 3 · ~65W', perf: 50, ron: 440, watts: 65, socket: 'AM4' },
+        { id: 'cpu-r5-5600', cat: 'CPU', name: 'Ryzen 5 5600 (Est.)', maker: 'AMD · AM4 Value', spec: '6C/12T · 32MB L3 · ~65W', perf: 59, ron: 570, watts: 65, socket: 'AM4' },
+        { id: 'cpu-r5-7600', cat: 'CPU', name: 'Ryzen 5 7600 (Est.)', maker: 'AMD · AM5 Mainstream', spec: '6C/12T · Zen 4 · ~88W', perf: 76, ron: 970, watts: 88, socket: 'AM5' },
+        { id: 'cpu-r5-9600x', cat: 'CPU', name: 'Ryzen 5 9600X (Est.)', maker: 'AMD · AM5 Mid-Range', spec: '6C/12T · Zen 5 · ~65W', perf: 82, ron: 1190, watts: 65, socket: 'AM5' },
+        { id: 'cpu-r7-5700x3d', cat: 'CPU', name: 'Ryzen 7 5700X3D (Est.)', maker: 'AMD · AM4 Gaming', spec: '8C/16T · 96MB L3 V-Cache', perf: 80, ron: 1090, watts: 105, socket: 'AM4' },
+        { id: 'cpu-r7-7800x3d', cat: 'CPU', name: 'Ryzen 7 7800X3D (Est.)', maker: 'AMD · AM5 Gaming Top', spec: '8C/16T · 3D V-Cache · ~120W', perf: 97, ron: 2040, watts: 120, socket: 'AM5' },
+        { id: 'cpu-r7-9700x', cat: 'CPU', name: 'Ryzen 7 9700X (Est.)', maker: 'AMD · AM5 Zen 5', spec: '8C/16T · 65W TDP · Zen 5', perf: 89, ron: 1750, watts: 65, socket: 'AM5' },
+        { id: 'cpu-r9-7900x', cat: 'CPU', name: 'Ryzen 9 7900X (Est.)', maker: 'AMD · AM5 Workstation', spec: '12C/24T · Zen 4 · ~170W', perf: 92, ron: 1950, watts: 170, socket: 'AM5' },
+        { id: 'cpu-r9-9900x', cat: 'CPU', name: 'Ryzen 9 9900X (Est.)', maker: 'AMD · AM5 Zen 5', spec: '12C/24T · Zen 5 · ~120W', perf: 95, ron: 2290, watts: 120, socket: 'AM5' },
+        { id: 'cpu-r9-9950x', cat: 'CPU', name: 'Ryzen 9 9950X (Est.)', maker: 'AMD · AM5 Flagship', spec: '16C/32T · Zen 5 · ~170W', perf: 100, ron: 3090, watts: 170, socket: 'AM5' },
+
+        // RAM — DDR4 & DDR5 Capacities and Speeds (est. RON)
+        { id: 'ram-ddr4-16-3200', cat: 'RAM', name: '16GB DDR4-3200 CL16 Kit (Est.)', maker: '2×8GB · Dual Channel', spec: 'DDR4 · 3200MT/s Budget', perf: 58, ron: 195, ram: 'DDR4' },
+        { id: 'ram-ddr4-32-3200', cat: 'RAM', name: '32GB DDR4-3200 CL16 Kit (Est.)', maker: '2×16GB · Dual Channel', spec: 'DDR4 · 3200MT/s Value', perf: 70, ron: 330, ram: 'DDR4' },
+        { id: 'ram-ddr4-32-3600', cat: 'RAM', name: '32GB DDR4-3600 CL18 Kit (Est.)', maker: '2×16GB · Dual Channel', spec: 'DDR4 · 3600MT/s High Speed', perf: 76, ron: 375, ram: 'DDR4' },
+        { id: 'ram-ddr5-16-5600', cat: 'RAM', name: '16GB DDR5-5600 CL36 Kit (Est.)', maker: '2×8GB · Entry DDR5', spec: 'DDR5 · 5600MT/s', perf: 74, ron: 340, ram: 'DDR5' },
+        { id: 'ram-ddr5-32-6000-cl36', cat: 'RAM', name: '32GB DDR5-6000 CL36 Kit (Est.)', maker: '2×16GB · Mainstream DDR5', spec: 'DDR5 · 6000MT/s XMP/EXPO', perf: 88, ron: 510, ram: 'DDR5' },
+        { id: 'ram-ddr5-32-6000-cl30', cat: 'RAM', name: '32GB DDR5-6000 CL30 Kit (Est.)', maker: '2×16GB · Sweet-Spot DDR5', spec: 'DDR5 · 6000MT/s Low Latency', perf: 95, ron: 560, ram: 'DDR5' },
+        { id: 'ram-ddr5-64-6000', cat: 'RAM', name: '64GB DDR5-6000 CL30 Kit (Est.)', maker: '2×32GB · Creator/Heavy', spec: 'DDR5 · 6000MT/s 64GB', perf: 99, ron: 1040, ram: 'DDR5' },
+
+        // SSDs — SATA & NVMe PCIe 3.0 / 4.0 / 5.0 (est. RON)
+        { id: 'ssd-sata-500', cat: 'SSD', name: '500GB 2.5" SATA SSD (Est.)', maker: 'SATA 6Gb/s · Budget', spec: '~550 MB/s · 500GB', perf: 42, ron: 190 },
+        { id: 'ssd-sata-1tb', cat: 'SSD', name: '1TB 2.5" SATA SSD (Est.)', maker: 'SATA 6Gb/s · Storage', spec: '~550 MB/s · 1TB', perf: 48, ron: 310 },
+        { id: 'ssd-sata-2tb', cat: 'SSD', name: '2TB 2.5" SATA SSD (Est.)', maker: 'SATA 6Gb/s · High Cap', spec: '~550 MB/s · 2TB', perf: 53, ron: 570 },
+        { id: 'ssd-p3-500', cat: 'SSD', name: '500GB NVMe PCIe 3.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen3 x4', spec: '~3,200 MB/s Read · 500GB', perf: 56, ron: 185 },
+        { id: 'ssd-p3-1tb', cat: 'SSD', name: '1TB NVMe PCIe 3.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen3 x4', spec: '~3,500 MB/s Read · 1TB', perf: 65, ron: 275 },
+        { id: 'ssd-p4-1tb', cat: 'SSD', name: '1TB NVMe PCIe 4.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen4 x4', spec: '~5,000–7,000 MB/s · 1TB', perf: 82, ron: 360 },
+        { id: 'ssd-p4-2tb', cat: 'SSD', name: '2TB NVMe PCIe 4.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen4 x4', spec: '~7,000+ MB/s Read · 2TB', perf: 91, ron: 685 },
+        { id: 'ssd-p4-4tb', cat: 'SSD', name: '4TB NVMe PCIe 4.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen4 x4', spec: '~7,000 MB/s Read · 4TB', perf: 94, ron: 1290 },
+        { id: 'ssd-p5-1tb', cat: 'SSD', name: '1TB NVMe PCIe 5.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen5 x4', spec: '~10,000+ MB/s Read · 1TB', perf: 96, ron: 640 },
+        { id: 'ssd-p5-2tb', cat: 'SSD', name: '2TB NVMe PCIe 5.0 M.2 (Est.)', maker: 'M.2 2280 · PCIe Gen5 x4', spec: '~12,000+ MB/s Read · 2TB', perf: 100, ron: 1090 },
+
+        // Motherboards & PSUs (for Price Guide & Add to Build, est. RON)
+        { id: 'mobo-1', cat: 'Motherboard', name: 'B650 ATX Wi-Fi (Est.)', maker: 'AMD AM5', spec: 'DDR5 · 2× M.2', perf: 85, ron: 820, socket: 'AM5', ram: 'DDR5' },
+        { id: 'mobo-2', cat: 'Motherboard', name: 'B760M mATX (Est.)', maker: 'Intel LGA1700', spec: 'DDR4/DDR5 options', perf: 78, ron: 620, socket: 'LGA1700', ram: 'DDR5' },
+        { id: 'psu-1', cat: 'PSU', name: '750W 80+ Gold Modular (Est.)', maker: 'ATX 3.0 Ready', spec: '10-yr warranty class', perf: 92, ron: 520 },
+        { id: 'psu-2', cat: 'PSU', name: '650W 80+ Bronze (Est.)', maker: 'Budget Mainstream', spec: 'Good for 1080p builds', perf: 76, ron: 325 }
       ];
 
       /* ================= GUIDES DATA ================= */
@@ -1714,17 +1750,18 @@
       const $ = (sel, ctx = document) => ctx.querySelector(sel);
       const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
 
-      function formatMoney(eurAmount, curr = activeCurrency) {
-        const val = eurAmount * RATES[curr];
-        if (curr === 'RON') return `${val.toFixed(0)} RON`;
+      // ronAmount is stored in RON; RATES[curr] converts RON -> active currency
+      function formatMoney(ronAmount, curr = activeCurrency) {
+        const val = ronAmount * RATES[curr];
+        if (curr === 'EUR') return `€${val.toFixed(0)}`;
         if (curr === 'USD') return `$${val.toFixed(0)}`;
-        return `€${val.toFixed(0)}`;
+        return `${Math.round(val).toLocaleString()} RON`;
       }
 
       function formatMoneyExact(val, curr = activeCurrency) {
-        if (curr === 'RON') return `${val.toFixed(2)} RON`;
+        if (curr === 'EUR') return `€${val.toFixed(2)}`;
         if (curr === 'USD') return `$${val.toFixed(2)}`;
-        return `€${val.toFixed(2)}`;
+        return `${val.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })} RON`;
       }
 
       function toast(msg) {
@@ -1863,7 +1900,7 @@
 
       $('#btnResetBuild').addEventListener('click', () => {
         const factor = RATES[activeCurrency];
-        const defaults = { 'b-cpu': 195, 'b-gpu': 310, 'b-mobo': 130, 'b-ram': 95, 'b-ssd': 72, 'b-psu': 75, 'b-case': 85, 'b-other': 0, 'b-limit': 1050 };
+        const defaults = { 'b-cpu': 970, 'b-gpu': 1540, 'b-mobo': 650, 'b-ram': 560, 'b-ssd': 360, 'b-psu': 375, 'b-case': 425, 'b-other': 0, 'b-limit': 5250 };
         Object.entries(defaults).forEach(([id, v]) => $(`#${id}`).value = Math.round(v * factor));
         updateBudget();
         toast('Reset to example build.');
@@ -1998,13 +2035,15 @@
         const amt = parseFloat($('#fxAmount').value) || 0;
         const from = $('#fxFrom').value;
         const to = $('#fxTo').value;
-        const inEur = amt / RATES[from];
-        const out = inEur * RATES[to];
+        const inRon = amt / RATES[from];
+        const out = inRon * RATES[to];
         $('#fxOutputVal').textContent = `${out.toFixed(2)} ${to}`;
         $('#fxOutputSub').textContent = `${amt.toFixed(2)} ${from} = ${out.toFixed(2)} ${to}`;
-        $('#qEurRon').textContent = `${RATES.RON.toFixed(2)} lei`;
-        $('#qEurUsd').textContent = `$${RATES.USD.toFixed(2)}`;
-        $('#qUsdRon').textContent = `${(RATES.RON / RATES.USD).toFixed(2)} lei`;
+        const eurInRon = 1 / RATES.EUR;
+        const usdInRon = 1 / RATES.USD;
+        $('#qEurRon').textContent = `${eurInRon.toFixed(2)} lei`;
+        $('#qEurUsd').textContent = `$${(eurInRon / usdInRon).toFixed(2)}`;
+        $('#qUsdRon').textContent = `${usdInRon.toFixed(2)} lei`;
       }
 
       async function fetchLiveRates() {
@@ -2015,8 +2054,12 @@
           if (!res.ok) throw new Error('HTTP ' + res.status);
           const data = await res.json();
           if (data.rates && data.rates.RON && data.rates.USD) {
-            RATES.RON = data.rates.RON;
-            RATES.USD = data.rates.USD;
+            // Frankfurter returns rates relative to 1 EUR: ronPerEur and usdPerEur
+            const ronPerEur = data.rates.RON;
+            const usdPerEur = data.rates.USD;
+            const ronPerUsd = ronPerEur / usdPerEur;
+            RATES.EUR = 1 / ronPerEur;
+            RATES.USD = 1 / ronPerUsd;
             $('#fxStatus').textContent = `● Live rates updated (${data.date})`;
             $('#fxStatus').className = 'rate-status ok';
             $('#qSource').textContent = 'Frankfurter Live';
@@ -2056,24 +2099,25 @@
         if (!p) return;
         const fieldMap = { CPU: 'b-cpu', GPU: 'b-gpu', RAM: 'b-ram', SSD: 'b-ssd', Motherboard: 'b-mobo', PSU: 'b-psu' };
         const target = fieldMap[p.cat];
-        if (target) $(`#${target}`).value = Math.round(p.eur * RATES[activeCurrency]);
+        if (target) $(`#${target}`).value = Math.round(p.ron * RATES[activeCurrency]);
         if (p.cat === 'CPU' && p.watts) { $('#p-cpu').value = p.watts; }
         if (p.cat === 'GPU' && p.watts) { $('#p-gpu').value = p.watts; }
         if (p.socket) { $('#c-cpu-sock').value = p.socket; }
         if (p.ram) { $('#c-ram').value = p.ram; }
         updateBudget(); updatePsu(); updateCompat();
-        toast(`Added ${p.name} (${formatMoney(p.eur)}) to your build!`);
+        toast(`Added ${p.name} (${formatMoney(p.ron)}) to your build!`);
       }
 
       /* ================= PERFORMANCE INDEX TABLE ================= */
       function renderRankings() {
         const q = ($('#rankSearch').value || '').toLowerCase();
         const sort = $('#rankSort').value;
-        let items = PARTS.filter(p => p.cat === currentRankCat && (p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q)));
-        items = items.map(p => ({ ...p, value: Math.round((p.perf / p.eur) * 100) }));
+        let items = PARTS.filter(p => p.cat === currentRankCat && (p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.maker.toLowerCase().includes(q)));
+        // Value score normalized cleanly for RON estimates
+        items = items.map(p => ({ ...p, value: Math.round((p.perf / Math.max(p.ron, 1)) * 500) }));
         if (sort === 'perf') items.sort((a, b) => b.perf - a.perf);
         if (sort === 'value') items.sort((a, b) => b.value - a.value);
-        if (sort === 'price') items.sort((a, b) => a.eur - b.eur);
+        if (sort === 'price') items.sort((a, b) => a.ron - b.ron);
 
         const body = $('#rankTableBody');
         if (!items.length) {
@@ -2086,7 +2130,7 @@
             <td><div class="compare-part-name">${p.name}</div><span class="compare-maker">${p.maker}</span></td>
             <td>${p.spec}</td>
             <td><strong>${p.perf}/100</strong><div class="compare-track"><span style="width:${p.perf}%"></span></div></td>
-            <td class="compare-price">${formatMoney(p.eur)}</td>
+            <td class="compare-price">${formatMoney(p.ron)}</td>
             <td class="compare-value">${p.value} pts</td>
             <td><button class="btn small primary" data-add-part="${p.id}">+ Add</button></td>
           </tr>
@@ -2105,7 +2149,7 @@
       /* ================= COMPONENT PRICE GUIDE GRID ================= */
       function renderPriceGrid() {
         const q = ($('#priceSearch').value || '').toLowerCase();
-        const items = PARTS.filter(p => (currentPriceCat === 'All' || p.cat === currentPriceCat) && (p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
+        const items = PARTS.filter(p => (currentPriceCat === 'All' || p.cat === currentPriceCat) && (p.name.toLowerCase().includes(q) || p.spec.toLowerCase().includes(q) || p.maker.toLowerCase().includes(q) || p.cat.toLowerCase().includes(q)));
         const grid = $('#priceGrid');
         if (!items.length) {
           grid.innerHTML = `<div class="card" style="grid-column:1/-1;padding:24px;text-align:center;color:var(--muted)">No components match your filter.</div>`;
@@ -2119,10 +2163,10 @@
             </div>
             <h3>${p.name}</h3>
             <div class="price-subtitle">${p.maker} · ${p.spec}</div>
-            <div class="price-value">${formatMoney(p.eur)}</div>
-            <div class="price-base">Base ref: €${p.eur}</div>
+            <div class="price-value">${formatMoney(p.ron)}</div>
+            <div class="price-base">Est. RO base: ${p.ron.toLocaleString()} RON</div>
             <div class="price-card-foot">
-              <span class="tag">Dec 2026 RO</span>
+              <span class="tag">Est. RON · Dec 2026</span>
               <button class="btn small primary" data-add-grid="${p.id}">Add to Build</button>
             </div>
           </article>
